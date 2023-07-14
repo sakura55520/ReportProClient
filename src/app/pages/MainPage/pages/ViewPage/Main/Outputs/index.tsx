@@ -19,22 +19,20 @@
 import { Alert, Button, Popover, Spin } from 'antd';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import useResizeObserver from 'app/hooks/useResizeObserver';
-import { selectSystemInfo } from 'app/slice/selectors';
 import { transparentize } from 'polished';
-import React, { memo, useCallback } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { memo } from 'react';
+import { useSelector } from 'react-redux';
 import styled from 'styled-components/macro';
 import { SPACE_MD, SPACE_TIMES, SPACE_XS } from 'styles/StyleConstants';
 import { ViewViewModelStages } from '../../constants';
-import { useViewSlice } from '../../slice';
 import { selectCurrentEditingViewAttr } from '../../slice/selectors';
 import { Error } from './Error';
 import { Results } from './Results';
 
 export const Outputs = memo(() => {
-  const { actions } = useViewSlice();
-  const dispatch = useDispatch();
-  const systemInfo = useSelector(selectSystemInfo);
+  // const { actions } = useViewSlice();
+  // const dispatch = useDispatch();
+  // const systemInfo = useSelector(selectSystemInfo);
   const t = useI18NPrefix('view');
 
   const error = useSelector(state =>
@@ -52,13 +50,13 @@ export const Outputs = memo(() => {
     refreshRate: 200,
   });
 
-  const removeViewWarnings = useCallback(() => {
-    dispatch(
-      actions.changeCurrentEditingView({
-        warnings: null,
-      }),
-    );
-  }, [dispatch, actions]);
+  // const removeViewWarnings = useCallback(() => {
+  //   dispatch(
+  //     actions.changeCurrentEditingView({
+  //       warnings: null,
+  //     }),
+  //   );
+  // }, [dispatch, actions]);
 
   // const submitIssue = useCallback(
   //   type => {
