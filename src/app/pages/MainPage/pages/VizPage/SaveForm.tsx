@@ -6,8 +6,8 @@ import { fetchCheckName } from 'app/utils/fetch';
 import debounce from 'debounce-promise';
 import {
   CommonFormTypes,
-  ReportXFileSuffixes,
   DEFAULT_DEBOUNCE_WAIT,
+  ReportXFileSuffixes,
 } from 'globalConstants';
 import { useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';

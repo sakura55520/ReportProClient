@@ -16,8 +16,7 @@
  * limitations under the License.
  */
 
-import { GithubOutlined } from '@ant-design/icons';
-import { Alert, Button, Popover, Space, Spin } from 'antd';
+import { Alert, Button, Popover, Spin } from 'antd';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import useResizeObserver from 'app/hooks/useResizeObserver';
 import { selectSystemInfo } from 'app/slice/selectors';
