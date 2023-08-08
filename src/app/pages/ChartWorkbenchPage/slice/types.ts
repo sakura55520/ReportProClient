@@ -40,6 +40,7 @@ export type WorkbenchState = {
   backendChart?: ChartDTO;
   backendChartId?: string;
   aggregation?: boolean;
+  useSql?: boolean;
   datasetLoading: boolean;
   chartEditorDownloadPolling: boolean;
   availableSourceFunctions?: string[];

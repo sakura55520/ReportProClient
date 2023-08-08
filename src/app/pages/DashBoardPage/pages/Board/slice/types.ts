@@ -380,6 +380,7 @@ export interface DataChart {
 }
 export interface DataChartConfig {
   aggregation: boolean | undefined;
+  useSql: boolean | undefined;
   chartConfig: ChartConfig;
   chartGraphId: string;
   computedFields: any[];

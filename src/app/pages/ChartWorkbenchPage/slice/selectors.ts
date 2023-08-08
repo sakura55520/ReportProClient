@@ -83,6 +83,11 @@ export const aggregationSelector = createSelector(
   wb => wb.aggregation,
 );
 
+export const useSqlSelector = createSelector(
+  workbenchSelector,
+  wb => wb.useSql,
+);
+
 export const datasetLoadingSelector = createSelector(
   workbenchSelector,
   wb => wb.datasetLoading,

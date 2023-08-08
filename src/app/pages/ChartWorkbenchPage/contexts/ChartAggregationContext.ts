@@ -21,9 +21,13 @@ import { createContext } from 'react';
 const ChartAggregationContext = createContext<{
   aggregation: boolean | undefined;
   onChangeAggregation?: () => void;
+  useSql: boolean | undefined;
+  onChangeSql?: () => void;
 }>({
+  useSql: false,
   aggregation: true,
   onChangeAggregation: () => {},
+  onChangeSql: () => {},
 });
 
 export default ChartAggregationContext;

@@ -47,7 +47,7 @@ import {
   SPACE_MD,
 } from 'styles/StyleConstants';
 import { cond, isEmptyArray } from 'utils/object';
-import ChartToolbar from '../ChartToolbar';
+import ChartToolbar from '../ChartToolbarAgg';
 import ChartDataConfigPanel from './ChartDataConfigPanel';
 import ChartStyleConfigPanel from './ChartStyleConfigPanel';
 

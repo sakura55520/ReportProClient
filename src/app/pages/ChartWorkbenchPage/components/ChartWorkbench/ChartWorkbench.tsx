@@ -39,6 +39,7 @@ const ChartWorkbench: FC<{
   chartConfig?: ChartConfig;
   chart?: IChart;
   aggregation?: boolean;
+  useSql?: boolean;
   drillOption?: IChartDrillOption;
   selectedItems?: SelectedItem[];
   defaultViewId?: string;
@@ -53,6 +54,7 @@ const ChartWorkbench: FC<{
     onSaveChartToDashBoard?: (dashboardId, dashboardType) => void;
     onGoBack?: () => void;
     onChangeAggregation?: () => void;
+    onChangeSql?: () => void;
   };
   onChartChange: (c: IChart) => void;
   onChartConfigChange: (type, payload) => void;
@@ -68,6 +70,7 @@ const ChartWorkbench: FC<{
     chartConfig,
     chart,
     aggregation,
+    useSql,
     drillOption,
     selectedItems,
     header,
@@ -89,8 +92,10 @@ const ChartWorkbench: FC<{
     return (
       <ChartAggregationContext.Provider
         value={{
+          useSql,
           aggregation,
           onChangeAggregation: header?.onChangeAggregation,
+          onChangeSql: header?.onChangeSql,
         }}
       >
         <ChartDrillContext.Provider

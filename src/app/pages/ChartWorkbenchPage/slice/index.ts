@@ -151,6 +151,9 @@ const workbenchSlice = createSlice({
     updateChartAggregation: (state, action: PayloadAction<boolean>) => {
       state.aggregation = action.payload;
     },
+    updateChartUseSql: (state, action: PayloadAction<boolean>) => {
+      state.useSql = action.payload;
+    },
     resetWorkbenchState: (state, action) => {
       return initState;
     },

@@ -34,6 +34,7 @@ import {
   selectAvailableSourceFunctions,
   selectSelectedItems,
   shadowChartConfigSelector,
+  useSqlSelector,
 } from 'app/pages/ChartWorkbenchPage/slice/selectors';
 import {
   fetchAvailableSourceFunctionsForChart,
@@ -134,6 +135,7 @@ export const ChartEditor: FC<ChartEditorProps> = ({
   const shadowChartConfig = useSelector(shadowChartConfigSelector);
   const backendChart = useSelector(backendChartSelector);
   const aggregation = useSelector(aggregationSelector);
+  const useSql = useSelector(useSqlSelector);
   const availableSourceFunctions = useSelector(selectAvailableSourceFunctions);
   const selectedItems = useSelector(selectSelectedItems);
   const [chart, setChart] = useState<IChart>();
@@ -419,12 +421,17 @@ export const ChartEditor: FC<ChartEditorProps> = ({
     clearDataConfig();
   }, [clearDataConfig]);
 
+  const handleChangeSql = useCallback(() => {
+    clearDataConfig();
+  }, [clearDataConfig]);
+
   const buildDataChart = useCallback(() => {
     const dataChartConfig: DataChartConfig = {
       chartConfig: chartConfig!,
       chartGraphId: chart?.meta.id!,
       computedFields: dataview?.computedFields || [],
       aggregation,
+      useSql,
     };
 
     const dataChart: DataChart = {
@@ -445,6 +452,7 @@ export const ChartEditor: FC<ChartEditorProps> = ({
     dataview,
     orgId,
     aggregation,
+    useSql,
   ]);
 
   const saveToWidget = useCallback(() => {
@@ -648,10 +656,12 @@ export const ChartEditor: FC<ChartEditorProps> = ({
               onClose?.();
             },
             onChangeAggregation: handleAggregationState,
+            onChangeSql: handleChangeSql,
           }}
           drillOption={drillOptionRef?.current}
           selectedItems={selectedItems}
           aggregation={aggregation}
+          useSql={useSql}
           chart={chart}
           dataset={dataset}
           dataview={dataview}

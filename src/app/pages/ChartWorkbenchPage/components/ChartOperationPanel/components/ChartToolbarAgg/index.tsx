@@ -21,21 +21,34 @@ import styled from 'styled-components/macro';
 import { BORDER_RADIUS, SPACE_MD } from 'styles/StyleConstants';
 import ChartAggregationContext from '../../../../contexts/ChartAggregationContext';
 import Aggregation from './Aggregation';
+import ToolbarSql from './ToolbarSql';
 
 const ChartToolbar: FC<{}> = memo(() => {
-  const { aggregation, onChangeAggregation } = useContext(
+  const { useSql, aggregation, onChangeAggregation, onChangeSql } = useContext(
     ChartAggregationContext,
   );
 
   return (
-    <Toolbar>
-      <Aggregation
-        defaultValue={aggregation}
-        onChangeAggregation={() => {
-          onChangeAggregation?.();
-        }}
-      ></Aggregation>
-    </Toolbar>
+    <>
+      <Toolbar>
+        <ToolbarSql
+          defaultValue={useSql}
+          onChangeSql={() => {
+            onChangeSql?.();
+          }}
+        ></ToolbarSql>
+      </Toolbar>
+      {!useSql && (
+        <Toolbar>
+          <Aggregation
+            defaultValue={aggregation}
+            onChangeAggregation={() => {
+              onChangeAggregation?.();
+            }}
+          ></Aggregation>
+        </Toolbar>
+      )}
+    </>
   );
 });
 
