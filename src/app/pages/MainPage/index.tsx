@@ -20,7 +20,7 @@ import ChartEditor, { ChartEditorBaseProps } from 'app/components/ChartEditor';
 import useMount from 'app/hooks/useMount';
 import ChartManager from 'app/models/ChartManager';
 import { useAppSlice } from 'app/slice';
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   Redirect,
@@ -35,7 +35,8 @@ import { StoryEditor } from '../StoryBoardPage/Editor';
 import { StoryPlayer } from '../StoryBoardPage/Player';
 import { AccessRoute } from './AccessRoute';
 import { Background } from './Background';
-import { Navbar } from './Navbar';
+import Headbar from './Navbar/Headbar';
+import Asidebar from './Navbar/Asidebar';
 import { ConfirmInvitePage } from './pages/ConfirmInvitePage';
 import { MemberPage } from './pages/MemberPage';
 import { OrgSettingPage } from './pages/OrgSettingPage';
@@ -58,9 +59,12 @@ import {
   getUserSettings,
 } from './slice/thunks';
 import { MainPageRouteParams } from './types';
+import { Layout } from 'antd'
+const { Content } = Layout
 
 export function MainPage() {
   useAppSlice();
+  const [collapsed, setCollapsed] = useState<boolean>(false);
   const { actions } = useMainSlice();
   const { actions: vizActions } = useVizSlice();
   const { actions: viewActions } = useViewSlice();
@@ -103,7 +107,7 @@ export function MainPage() {
           orgId,
         }),
       );
-      history.push(`/organizations/${orgId}/vizs/${backendChartId}`);
+      history.push(`/vizs/${backendChartId}`);
     },
     [dispatch, history],
   );
@@ -111,150 +115,153 @@ export function MainPage() {
   return (
     <AppContainer>
       <Background />
-      <Navbar />
-      {orgId && (
-        <Switch>
-          <Route path="/" exact>
-            <Redirect to={`/organizations/${orgId}`} />
-          </Route>
-          <Route path="/confirminvite" component={ConfirmInvitePage} />
-          <Route path="/organizations/:orgId" exact>
-            <Redirect
-              to={`/organizations/${organizationMatch?.params.orgId}/vizs`}
-            />
-          </Route>
-          <Route
-            path="/organizations/:orgId/vizs/chartEditor"
-            render={res => {
-              const hisSearch = new URLSearchParams(res.location.search);
-              const hisState = {
-                dataChartId: hisSearch.get('dataChartId') || '',
-                chartType: hisSearch.get('chartType') || 'dataChart',
-                container: hisSearch.get('container') || 'dataChart',
-                defaultViewId: hisSearch.get('defaultViewId') || '',
-              } as ChartEditorBaseProps;
-              return (
-                <AccessRoute module={ResourceTypes.Viz}>
-                  <ChartEditor
-                    dataChartId={hisState.dataChartId}
-                    orgId={orgId}
-                    chartType={hisState.chartType}
-                    container={hisState.container}
-                    defaultViewId={hisState.defaultViewId}
-                    onClose={() => history.go(-1)}
-                    onSaveInDataChart={onSaveInDataChart}
-                  />
-                </AccessRoute>
-              );
-            }}
-          />
+      <Asidebar collapsed={collapsed}/>
+      <Layout>
+        <Headbar collapsed={collapsed} setCollapsed={setCollapsed}/>
+        <Contentbar>
+          {orgId && (
+            <Switch>
+              <Route path="/" exact>
+                <Redirect to={`/vizs`} />
+              </Route>
+              <Route path="/confirminvite" component={ConfirmInvitePage} />
+              <Route
+                path="/vizs/chartEditor"
+                render={res => {
+                  const hisSearch = new URLSearchParams(res.location.search);
+                  const hisState = {
+                    dataChartId: hisSearch.get('dataChartId') || '',
+                    chartType: hisSearch.get('chartType') || 'dataChart',
+                    container: hisSearch.get('container') || 'dataChart',
+                    defaultViewId: hisSearch.get('defaultViewId') || '',
+                  } as ChartEditorBaseProps;
+                  return (
+                    <AccessRoute module={ResourceTypes.Viz}>
+                      <ChartEditor
+                        dataChartId={hisState.dataChartId}
+                        orgId={orgId}
+                        chartType={hisState.chartType}
+                        container={hisState.container}
+                        defaultViewId={hisState.defaultViewId}
+                        onClose={() => history.go(-1)}
+                        onSaveInDataChart={onSaveInDataChart}
+                      />
+                    </AccessRoute>
+                  );
+                }}
+              />
 
-          <Route
-            path="/organizations/:orgId/vizs/storyPlayer/:storyId"
-            render={() => <StoryPlayer />}
-          />
-          <Route
-            path="/organizations/:orgId/vizs/storyEditor/:storyId"
-            render={() => <StoryEditor />}
-          />
-          <Route
-            path="/organizations/:orgId/vizs/:vizId?"
-            render={() => (
-              <AccessRoute module={ResourceTypes.Viz}>
-                <VizPage />
-              </AccessRoute>
-            )}
-          />
-          <Route
-            path="/organizations/:orgId/views/:viewId?"
-            render={() => (
-              <AccessRoute module={ResourceTypes.View}>
-                <ViewPage />
-              </AccessRoute>
-            )}
-          />
-          <Route
-            path="/organizations/:orgId/sources"
-            render={() => (
-              <AccessRoute module={ResourceTypes.Source}>
-                <SourcePage />
-              </AccessRoute>
-            )}
-          />
-          <Route
-            path="/organizations/:orgId/schedules"
-            render={() => (
-              <AccessRoute module={ResourceTypes.Schedule}>
-                <SchedulePage />
-              </AccessRoute>
-            )}
-          />
-          <Route
-            path="/organizations/:orgId/members"
-            render={() => (
-              <AccessRoute module={ResourceTypes.User}>
-                <MemberPage />
-              </AccessRoute>
-            )}
-          />
-          <Route
-            path="/organizations/:orgId/roles"
-            render={() => (
-              <AccessRoute module={ResourceTypes.User}>
-                <MemberPage />
-              </AccessRoute>
-            )}
-          />
-          <Route path="/organizations/:orgId/permissions" exact>
-            <Redirect
-              to={`/organizations/${organizationMatch?.params.orgId}/permissions/subject`}
-            />
-          </Route>
-          <Route
-            path="/organizations/:orgId/permissions/:viewpoint"
-            render={() => (
-              <AccessRoute module={ResourceTypes.Manager}>
-                <PermissionPage />
-              </AccessRoute>
-            )}
-          />
-          <Route
-            path="/organizations/:orgId/variables"
-            render={() => (
-              <AccessRoute module={ResourceTypes.Manager}>
-                <VariablePage />
-              </AccessRoute>
-            )}
-          />
-          <Route
-            path="/organizations/:orgId/orgSettings"
-            render={() => (
-              <AccessRoute module={ResourceTypes.Manager}>
-                <OrgSettingPage />
-              </AccessRoute>
-            )}
-          />
-          <Route
-            path="/organizations/:orgId/resourceMigration"
-            render={() => (
-              <AccessRoute module={ResourceTypes.Manager}>
-                <ResourceMigrationPage />
-              </AccessRoute>
-            )}
-          />
-          <Route path="*" component={NotFoundPage} />
-        </Switch>
-      )}
+              <Route
+                path="/vizs/storyPlayer/:storyId"
+                render={() => <StoryPlayer />}
+              />
+              <Route
+                path="/vizs/storyEditor/:storyId"
+                render={() => <StoryEditor />}
+              />
+              <Route
+                path="/vizs/:vizId?"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.Viz}>
+                    <VizPage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/views/:viewId?"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.View}>
+                    <ViewPage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/sources"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.Source}>
+                    <SourcePage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/schedules"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.Schedule}>
+                    <SchedulePage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/members"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.User}>
+                    <MemberPage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/roles"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.User}>
+                    <MemberPage />
+                  </AccessRoute>
+                )}
+              />
+              <Route path="/permissions" exact>
+                <Redirect
+                  to={`/permissions/subject`}
+                />
+              </Route>
+              <Route
+                path="/permissions/:viewpoint"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.Manager}>
+                    <PermissionPage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/settings/variables"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.Manager}>
+                    <VariablePage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/settings/orgSettings"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.Manager}>
+                    <OrgSettingPage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/settings/resourceMigration"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.Manager}>
+                    <ResourceMigrationPage />
+                  </AccessRoute>
+                )}
+              />
+              <Route path="*" component={NotFoundPage} />
+            </Switch>
+          )}
+        </Contentbar>
+      </Layout>
     </AppContainer>
   );
 }
 
-const AppContainer = styled.main`
+const AppContainer = styled(Layout)`
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
-  display: flex;
   background-color: ${p => p.theme.bodyBackground};
+`;
+
+const Contentbar = styled(Content)`
+  margin: 24px;
 `;

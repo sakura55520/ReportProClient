@@ -26,6 +26,7 @@ export function Avatar(props: AvatarProps) {
 
 const StyledAvatar = styled(AntdAvatar)`
   &.ant-avatar {
+    cursor: pointer;
     color: ${p => p.theme.textColorLight};
     background-color: ${p => p.theme.emphasisBackground};
   }

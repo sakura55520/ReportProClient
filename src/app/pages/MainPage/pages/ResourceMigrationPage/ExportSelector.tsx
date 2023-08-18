@@ -92,7 +92,7 @@ export const ExportSelector: FC<{
 });
 const StyledWrapper = styled.div`
   flex: 1;
-  padding: ${SPACE_LG};
+  margin-bottom: 20px;
   overflow-y: auto;
 
   .ant-card {
