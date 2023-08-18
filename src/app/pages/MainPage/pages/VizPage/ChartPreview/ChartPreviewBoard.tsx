@@ -446,7 +446,7 @@ const ChartPreviewBoard: FC<{
 
     const handleGotoWorkbenchPage = () => {
       history.push({
-        pathname: `/organizations/${orgId}/vizs/chartEditor`,
+        pathname: `/vizs/chartEditor`,
         search: `dataChartId=${backendChartId}&chartType=dataChart&container=dataChart`,
       });
     };
@@ -578,7 +578,7 @@ const ChartPreviewBoard: FC<{
 
         try {
           history.push({
-            pathname: `/organizations/${orgId}/vizs/${dashboardId}/boardEditor`,
+            pathname: `/vizs/${dashboardId}/boardEditor`,
             state: {
               widgetInfo: JSON.stringify({
                 chartType: '',
@@ -598,9 +598,9 @@ const ChartPreviewBoard: FC<{
     const redirect = useCallback(
       tabKey => {
         if (tabKey) {
-          history.push(`/organizations/${orgId}/vizs/${tabKey}`);
+          history.push(`/vizs/${tabKey}`);
         } else {
-          history.push(`/organizations/${orgId}/vizs`);
+          history.push(`/vizs`);
         }
       },
       [history, orgId],

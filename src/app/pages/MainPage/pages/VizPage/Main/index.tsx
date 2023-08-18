@@ -110,7 +110,7 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
 
   useEffect(() => {
     if (selectedTab && !vizId) {
-      history.push(`/organizations/${orgId}/vizs/${selectedTab.id}`);
+      history.push(`/vizs/${selectedTab.id}`);
     }
   }, [history, selectedTab, orgId, vizId]);
 
@@ -119,7 +119,7 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
       const activeTab = tabs.find(v => v.id === activeKey);
       if (activeTab) {
         history.push(
-          `/organizations/${orgId}/vizs/${activeKey}${activeTab.search || ''}`,
+          `/vizs/${activeKey}${activeTab.search || ''}`,
         );
       }
       setTimeout(() => {
@@ -140,12 +140,12 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
                 const activeTab = tabs.find(v => v.id === activeKey);
                 if (activeTab) {
                   history.push(
-                    `/organizations/${orgId}/vizs/${activeKey}${
+                    `/vizs/${activeKey}${
                       activeTab.search || ''
                     }`,
                   );
                 } else {
-                  history.push(`/organizations/${orgId}/vizs`);
+                  history.push(`/vizs`);
                 }
               },
             }),
@@ -164,7 +164,7 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
       dispatch(
         closeAllTabs({
           resolve() {
-            history.push(`/organizations/${orgId}/vizs`);
+            history.push(`/vizs`);
           },
         }),
       );
@@ -177,12 +177,12 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
           const activeTab = tabs.find(v => v.id === activeKey);
           if (activeTab) {
             history.push(
-              `/organizations/${orgId}/vizs/${activeKey}${
+              `/vizs/${activeKey}${
                 activeTab.search || ''
               }`,
             );
           } else {
-            history.push(`/organizations/${orgId}/vizs`);
+            history.push(`/vizs`);
           }
         },
       }),
@@ -245,7 +245,7 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
 
       <Switch>
         <Route
-          path="/organizations/:orgId/vizs/:vizId?/boardEditor"
+          path="/vizs/:vizId?/boardEditor"
           render={() => <BoardEditor boardId={vizId} />}
         />
       </Switch>

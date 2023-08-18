@@ -187,7 +187,7 @@ export const widgetClickJumpAction =
           [jumpConfig?.filter?.filterId]: rowDataValue,
         });
         history.push(
-          `/organizations/${orgId}/vizs/${targetId}?${searchParamsStr}`,
+          `/vizs/${targetId}?${searchParamsStr}`,
         );
       }
     }

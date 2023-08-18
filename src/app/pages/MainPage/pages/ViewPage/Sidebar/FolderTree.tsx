@@ -96,9 +96,9 @@ export const FolderTree = memo(({ treeData }: FolderTreeProps) => {
   const redirect = useCallback(
     currentEditingViewKey => {
       if (currentEditingViewKey) {
-        history.push(`/organizations/${orgId}/views/${currentEditingViewKey}`);
+        history.push(`/views/${currentEditingViewKey}`);
       } else {
-        history.push(`/organizations/${orgId}/views`);
+        history.push(`/views`);
       }
     },
     [history, orgId],
@@ -268,7 +268,7 @@ export const FolderTree = memo(({ treeData }: FolderTreeProps) => {
         }
       }
       if (!node.isFolder && node.id !== currentEditingViewKey) {
-        history.push(`/organizations/${orgId}/views/${node.id}`);
+        history.push(`/views/${node.id}`);
       }
     },
     [history, orgId, currentEditingViewKey, expandedKeys],

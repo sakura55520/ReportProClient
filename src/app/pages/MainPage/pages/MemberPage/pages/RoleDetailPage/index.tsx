@@ -143,7 +143,7 @@ export function RoleDetailPage() {
         id: editingRole!.info.id,
         resolve: () => {
           message.success(tg('operation.deleteSuccess'));
-          history.replace(`/organizations/${orgId}/roles`);
+          history.replace(`/roles`);
         },
       }),
     );

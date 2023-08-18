@@ -54,7 +54,7 @@ export const MemberList = memo(() => {
   const listLoading = useSelector(selectMemberListLoading);
   const inviteLoading = useSelector(selectInviteMemberLoading);
   const matchRoleDetail = useRouteMatch<{ memberId: string }>(
-    '/organizations/:orgId/members/:memberId',
+    '/members/:memberId',
   );
   const memberId = matchRoleDetail?.params.memberId;
   const t = useI18NPrefix('member.sidebar');
@@ -126,7 +126,7 @@ export const MemberList = memo(() => {
 
   const toDetail = useCallback(
     id => () => {
-      history.push(`/organizations/${orgId}/members/${id}`);
+      history.push(`/members/${id}`);
     },
     [history, orgId],
   );

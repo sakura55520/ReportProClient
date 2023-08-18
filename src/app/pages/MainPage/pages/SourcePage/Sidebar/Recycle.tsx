@@ -66,7 +66,7 @@ export const Recycle = memo(({ sourceId, list }: RecycleProps) => {
 
   const toDetail = useCallback(
     id => () => {
-      history.push(`/organizations/${orgId}/sources/${id}`);
+      history.push(`/sources/${id}`);
     },
     [history, orgId],
   );
@@ -114,7 +114,7 @@ export const Recycle = memo(({ sourceId, list }: RecycleProps) => {
   const treeSelect = useCallback(
     (_, { node }) => {
       if (!node.isFolder && node.id !== sourceId) {
-        history.push(`/organizations/${orgId}/sources/${node.id}`);
+        history.push(`/sources/${node.id}`);
       }
     },
     [history, orgId, sourceId],

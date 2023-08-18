@@ -87,7 +87,7 @@ export const StoryPagePreview: React.FC<{
   );
 
   const toggleEdit = useCallback(() => {
-    history.push(`/organizations/${orgId}/vizs/storyEditor/${storyId}`);
+    history.push(`/vizs/storyEditor/${storyId}`);
   }, [history, orgId, storyId]);
 
   const playStory = useCallback(() => {

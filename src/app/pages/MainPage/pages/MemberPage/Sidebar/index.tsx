@@ -54,7 +54,7 @@ export const Sidebar = memo(() => {
 
   const switchSelect = useCallback(
     key => {
-      history.push(`/organizations/${orgId}/${key}`);
+      history.push(`/${key}`);
     },
     [history, orgId],
   );

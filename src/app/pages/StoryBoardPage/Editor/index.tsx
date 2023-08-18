@@ -169,7 +169,7 @@ export const StoryEditor: React.FC<{}> = memo(() => {
   }, [dispatch, currentPageIndex, sortedPages, storyId]);
 
   const onCloseEditor = useCallback(() => {
-    history.push(`/organizations/${orgId}/vizs/${storyId}`);
+    history.push(`/vizs/${storyId}`);
   }, [history, orgId, storyId]);
   useEffect(() => {
     if (sortedPages.length > 0) {

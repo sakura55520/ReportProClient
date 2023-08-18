@@ -34,9 +34,9 @@ export const useRecycleViz = (orgId: string, vizId: string, type: VizType) => {
   const redirect = useCallback(
     tabKey => {
       if (tabKey) {
-        history.push(`/organizations/${orgId}/vizs/${tabKey}`);
+        history.push(`/vizs/${tabKey}`);
       } else {
-        history.push(`/organizations/${orgId}/vizs`);
+        history.push(`/vizs`);
       }
     },
     [history, orgId],

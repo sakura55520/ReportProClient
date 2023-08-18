@@ -41,9 +41,9 @@ export const Recycle = memo(
     const redirect = useCallback(
       vizId => {
         if (vizId) {
-          history.push(`/organizations/${orgId}/vizs/${vizId}`);
+          history.push(`/vizs/${vizId}`);
         } else {
-          history.push(`/organizations/${orgId}/vizs`);
+          history.push(`/vizs`);
         }
       },
       [history, orgId],
@@ -109,7 +109,7 @@ export const Recycle = memo(
     const treeSelect = useCallback(
       (_, { node }) => {
         if (node.id !== selectedId) {
-          history.push(`/organizations/${orgId}/vizs/${node.id}`);
+          history.push(`/vizs/${node.id}`);
         }
       },
       [history, orgId, selectedId],

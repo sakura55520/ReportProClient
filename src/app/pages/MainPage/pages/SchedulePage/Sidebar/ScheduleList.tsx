@@ -331,7 +331,7 @@ export const ScheduleList: FC<{
           setExpandedKeys([node.key].concat(expandedKeys));
         }
       } else {
-        history.push(`/organizations/${orgId}/schedules/${node.id}`);
+        history.push(`/schedules/${node.id}`);
       }
     },
     [expandedKeys, history, orgId],

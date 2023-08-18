@@ -44,9 +44,9 @@ export const List = memo(({ list, selectedId }: StoryboardListProps) => {
   const redirect = useCallback(
     tabKey => {
       if (tabKey) {
-        history.push(`/organizations/${orgId}/vizs/${tabKey}`);
+        history.push(`/vizs/${tabKey}`);
       } else {
-        history.push(`/organizations/${orgId}/vizs`);
+        history.push(`/vizs`);
       }
     },
     [history, orgId],
@@ -170,7 +170,7 @@ export const List = memo(({ list, selectedId }: StoryboardListProps) => {
           setExpandedKeys([node.key].concat(expandedKeys));
         }
       } else {
-        history.push(`/organizations/${orgId}/vizs/${node.id}`);
+        history.push(`/vizs/${node.id}`);
       }
     },
     [expandedKeys, history, orgId],

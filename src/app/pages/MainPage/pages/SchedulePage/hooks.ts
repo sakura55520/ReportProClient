@@ -4,9 +4,9 @@ export const useToScheduleDetails = () => {
   return {
     toDetails: (orgId: string, scheduleId?: string) => {
       if (scheduleId) {
-        history.push(`/organizations/${orgId}/schedules/${scheduleId}`);
+        history.push(`/schedules/${scheduleId}`);
       } else {
-        history.replace(`/organizations/${orgId}/schedules`);
+        history.replace(`/schedules`);
       }
     },
   };

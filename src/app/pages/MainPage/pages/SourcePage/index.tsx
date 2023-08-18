@@ -85,7 +85,7 @@ export function SourcePage() {
         />
         <DetailPageWrapper className={sliderVisible ? 'close' : ''}>
           <Route
-            path="/organizations/:orgId/sources/:sourceId"
+            path="/sources/:sourceId"
             component={SourceDetailPage}
           />
         </DetailPageWrapper>
@@ -106,7 +106,7 @@ const Container = styled(Split)<{ sliderVisible: boolean }>`
   display: flex;
   flex: 1;
   min-width: 0;
-  min-height: 0;
+  min-height: 100%;
   .gutter-horizontal {
     display: ${p => (p.sliderVisible ? 'none' : 'block')};
   }

@@ -297,7 +297,7 @@ export function SourceDetailPage() {
                   },
                   resolve: (id: string) => {
                     message.success(t('createSuccess'));
-                    history.push(`/organizations/${orgId}/sources/${id}`);
+                    history.push(`/sources/${id}`);
                     onClose();
                   },
                 }),
@@ -339,7 +339,7 @@ export function SourceDetailPage() {
                 ? tg('operation.archiveSuccess')
                 : tg('operation.deleteSuccess'),
             );
-            history.replace(`/organizations/${orgId}/sources`);
+            history.replace(`/sources`);
           },
         }),
       );
@@ -368,7 +368,7 @@ export function SourceDetailPage() {
             },
             resolve: () => {
               message.success(tg('operation.restoreSuccess'));
-              history.replace(`/organizations/${orgId}/sources`);
+              history.replace(`/sources`);
               onClose();
             },
           }),
@@ -393,7 +393,7 @@ export function SourceDetailPage() {
 
   const addNewView = useCallback(() => {
     history.push({
-      pathname: `/organizations/${orgId}/views/${`${UNPERSISTED_ID_PREFIX}${uuidv4()}`}`,
+      pathname: `/views/${`${UNPERSISTED_ID_PREFIX}${uuidv4()}`}`,
       state: {
         sourcesId: editingSource?.id,
       },

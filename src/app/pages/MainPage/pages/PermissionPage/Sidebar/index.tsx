@@ -51,7 +51,7 @@ export const Sidebar = memo(
 
     const changeViewpoint = useCallback(
       key => {
-        history.push(`/organizations/${orgId}/permissions/${key}`);
+        history.push(`/permissions/${key}`);
       },
       [history, orgId],
     );
@@ -68,7 +68,7 @@ export const Sidebar = memo(
     const toDetail = useCallback(
       (id, type) => () => {
         history.push(
-          `/organizations/${orgId}/permissions/${viewpoint}/${type}/${id}`,
+          `/permissions/${viewpoint}/${type}/${id}`,
         );
       },
       [history, orgId, viewpoint],

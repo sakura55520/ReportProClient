@@ -164,7 +164,7 @@ export function MemberDetailPage() {
         orgId,
         resolve: () => {
           message.success(t('removeSuccess'));
-          history.replace(`/organizations/${orgId}/members`);
+          history.replace(`/members`);
         },
       }),
     );
@@ -177,7 +177,7 @@ export function MemberDetailPage() {
         orgId,
         resolve: () => {
           message.success(t('deleteSuccess'));
-          history.replace(`/organizations/${orgId}/members`);
+          history.replace(`/members`);
         },
       }),
     );

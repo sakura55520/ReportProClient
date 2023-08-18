@@ -108,7 +108,7 @@ export const Sidebar = memo(
         switch (key) {
           case 'view':
             history.push(
-              `/organizations/${orgId}/views/${`${UNPERSISTED_ID_PREFIX}${uuidv4()}`}`,
+              `/views/${`${UNPERSISTED_ID_PREFIX}${uuidv4()}`}`,
             );
             break;
           case 'folder':

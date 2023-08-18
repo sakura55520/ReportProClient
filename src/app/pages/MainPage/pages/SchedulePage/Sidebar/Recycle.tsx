@@ -144,7 +144,7 @@ export const Recycle = memo(({ scheduleId, list }: RecycleProps) => {
   const treeSelect = useCallback(
     (_, { node }) => {
       if (!node.isFolder && node.id !== scheduleId) {
-        history.push(`/organizations/${orgId}/schedules/${node.id}`);
+        history.push(`/schedules/${node.id}`);
       }
     },
     [history, orgId, scheduleId],

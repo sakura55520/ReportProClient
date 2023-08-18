@@ -72,7 +72,7 @@ export const TitleHeader: FC = memo(() => {
   const saveToStoryOk = useCallback(
     (storyId: string) => {
       history.push({
-        pathname: `/organizations/${orgId}/vizs/storyEditor/${storyId}`,
+        pathname: `/vizs/storyEditor/${storyId}`,
         state: {
           addDashboardId: boardId,
         },

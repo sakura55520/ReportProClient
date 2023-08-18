@@ -67,9 +67,9 @@ export const Tabs = memo(() => {
   const redirect = useCallback(
     (currentEditingViewKey?: string) => {
       if (currentEditingViewKey) {
-        history.push(`/organizations/${orgId}/views/${currentEditingViewKey}`);
+        history.push(`/views/${currentEditingViewKey}`);
       } else {
-        history.push(`/organizations/${orgId}/views`);
+        history.push(`/views`);
       }
     },
     [history, orgId],
@@ -78,7 +78,7 @@ export const Tabs = memo(() => {
   const tabChange = useCallback(
     activeKey => {
       if (id !== activeKey) {
-        history.push(`/organizations/${orgId}/views/${activeKey}`);
+        history.push(`/views/${activeKey}`);
       }
     },
     [history, id, orgId],

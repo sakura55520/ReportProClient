@@ -72,7 +72,7 @@ export const SourceList = memo(({ sourceId, list }: SourceListProps) => {
 
   const toDetails = useCallback(
     id => () => {
-      history.push(`/organizations/${orgId}/sources/${id}`);
+      history.push(`/sources/${id}`);
     },
     [history, orgId],
   );
@@ -114,7 +114,7 @@ export const SourceList = memo(({ sourceId, list }: SourceListProps) => {
             break;
           case 'addNewView':
             history.push({
-              pathname: `/organizations/${orgId}/views/${`${UNPERSISTED_ID_PREFIX}${uuidv4()}`}`,
+              pathname: `/views/${`${UNPERSISTED_ID_PREFIX}${uuidv4()}`}`,
               state: {
                 sourcesId: id,
               },
@@ -142,7 +142,7 @@ export const SourceList = memo(({ sourceId, list }: SourceListProps) => {
                 ? tg('operation.archiveSuccess')
                 : tg('operation.deleteSuccess'),
             );
-            history.replace(`/organizations/${orgId}/sources`);
+            history.replace(`/sources`);
           },
         }),
       );
@@ -262,7 +262,7 @@ export const SourceList = memo(({ sourceId, list }: SourceListProps) => {
           setExpandedKeys([node.key].concat(expandedKeys));
         }
       } else {
-        history.push(`/organizations/${orgId}/sources/${node.id}`);
+        history.push(`/sources/${node.id}`);
       }
     },
     [expandedKeys, history, orgId],

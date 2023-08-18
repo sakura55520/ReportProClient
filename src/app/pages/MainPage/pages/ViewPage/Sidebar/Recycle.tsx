@@ -69,9 +69,9 @@ export const Recycle = memo(({ list }: RecycleProps) => {
   const redirect = useCallback(
     currentEditingViewKey => {
       if (currentEditingViewKey) {
-        history.push(`/organizations/${orgId}/views/${currentEditingViewKey}`);
+        history.push(`/views/${currentEditingViewKey}`);
       } else {
-        history.push(`/organizations/${orgId}/views`);
+        history.push(`/views`);
       }
     },
     [history, orgId],
@@ -178,7 +178,7 @@ export const Recycle = memo(({ list }: RecycleProps) => {
   const treeSelect = useCallback(
     (_, { node }) => {
       if (!node.isFolder && node.key !== currentEditingViewKey) {
-        history.push(`/organizations/${orgId}/views/${node.key}`);
+        history.push(`/views/${node.key}`);
       }
     },
     [history, orgId, currentEditingViewKey],

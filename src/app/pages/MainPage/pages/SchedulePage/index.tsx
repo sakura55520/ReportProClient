@@ -70,7 +70,7 @@ export function SchedulePage() {
         />
         <EditorPageWrapper className={sliderVisible ? 'close' : ''}>
           <Route
-            path="/organizations/:orgId/schedules/:scheduleId"
+            path="/schedules/:scheduleId"
             component={EditorPage}
           />
         </EditorPageWrapper>

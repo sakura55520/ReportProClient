@@ -112,7 +112,7 @@ export const Folders = memo(
       ({ key }) => {
         if (key === 'DATACHART') {
           history.push({
-            pathname: `/organizations/${orgId}/vizs/chartEditor`,
+            pathname: `/vizs/chartEditor`,
             search: `dataChartId=&chartType=dataChart&container=dataChart`,
           });
           return false;

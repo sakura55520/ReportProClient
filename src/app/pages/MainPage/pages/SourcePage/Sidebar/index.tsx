@@ -106,7 +106,7 @@ export const Sidebar = memo(
       ({ key }) => {
         switch (key) {
           case 'add':
-            history.push(`/organizations/${orgId}/sources/add`);
+            history.push(`/sources/add`);
             break;
           case 'folder':
             showSaveForm({

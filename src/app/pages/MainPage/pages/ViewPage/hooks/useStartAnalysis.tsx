@@ -27,7 +27,7 @@ export function useStartAnalysis() {
   const startAnalysis = useCallback(
     viewId => {
       history.push({
-        pathname: `/organizations/${orgId}/vizs/chartEditor`,
+        pathname: `/vizs/chartEditor`,
         search: `dataChartId=&chartType=dataChart&container=dataChart&defaultViewId=${viewId}`,
       });
     },

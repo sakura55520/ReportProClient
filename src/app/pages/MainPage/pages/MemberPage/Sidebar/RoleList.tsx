@@ -36,7 +36,7 @@ export const RoleList = memo(() => {
   const listLoading = useSelector(selectRoleListLoading);
   const orgId = useSelector(selectOrgId);
   const matchRoleDetail = useRouteMatch<{ roleId: string }>(
-    '/organizations/:orgId/roles/:roleId',
+    '/roles/:roleId',
   );
   const roleId = matchRoleDetail?.params.roleId;
   const t = useI18NPrefix('member.sidebar');
@@ -51,12 +51,12 @@ export const RoleList = memo(() => {
   }, [dispatch, orgId]);
 
   const toAdd = useCallback(() => {
-    history.push(`/organizations/${orgId}/roles/add`);
+    history.push(`/roles/add`);
   }, [history, orgId]);
 
   const toDetail = useCallback(
     id => () => {
-      history.push(`/organizations/${orgId}/roles/${id}`);
+      history.push(`/roles/${id}`);
     },
     [history, orgId],
   );

@@ -44,7 +44,7 @@ export function PermissionPage() {
   const matchDetail = useRouteMatch<{
     type: ResourceTypes | SubjectTypes;
     id: string;
-  }>('/organizations/:orgId/permissions/:viewpoint/:type/:id');
+  }>('/permissions/:viewpoint/:type/:id');
   const t = useI18NPrefix('permission');
   const { sizes, setSizes } = useSplitSizes({
     limitedSide: 0,
@@ -74,7 +74,7 @@ export function PermissionPage() {
       />
       {matchDetail ? (
         <Route
-          path={`/organizations/:orgId/permissions/:viewpoint/:type/:id`}
+          path={`/permissions/:viewpoint/:type/:id`}
           component={Main}
         />
       ) : (

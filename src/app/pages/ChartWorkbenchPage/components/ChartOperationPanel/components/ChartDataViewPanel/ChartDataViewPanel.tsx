@@ -417,7 +417,7 @@ const ChartDataViewPanel: FC<{
   const editView = useCallback(() => {
     let orgId = dataView?.orgId as string;
     let viewId = dataView?.id as string;
-    history.push(`/organizations/${orgId}/views/${viewId}`);
+    history.push(`/views/${viewId}`);
   }, [dataView?.id, dataView?.orgId, history]);
 
   const handleConfirmVisible = useCallback(() => {

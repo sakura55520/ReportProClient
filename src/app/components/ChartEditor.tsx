@@ -497,7 +497,7 @@ export const ChartEditor: FC<ChartEditorProps> = ({
             },
             callback: folder => {
               folder &&
-                history.push(`/organizations/${orgId}/vizs/${folder.relId}`);
+                history.push(`/vizs/${folder.relId}`);
             },
           });
         } catch (error) {
@@ -556,7 +556,7 @@ export const ChartEditor: FC<ChartEditorProps> = ({
       const dataChart = buildDataChart();
       try {
         history.push({
-          pathname: `/organizations/${orgId}/vizs/${dashboardId}/boardEditor`,
+          pathname: `/vizs/${dashboardId}/boardEditor`,
           state: {
             widgetInfo: JSON.stringify({
               chartType,

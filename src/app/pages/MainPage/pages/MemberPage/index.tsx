@@ -31,11 +31,11 @@ export function MemberPage() {
       <Sidebar />
       <Switch>
         <Route
-          path="/organizations/:orgId/members/:memberId"
+          path="/members/:memberId"
           component={MemberDetailPage}
         />
         <Route
-          path="/organizations/:orgId/roles/:roleId"
+          path="/roles/:roleId"
           component={RoleDetailPage}
         />
       </Switch>

@@ -264,4 +264,7 @@ const AppContainer = styled(Layout)`
 
 const Contentbar = styled(Content)`
   margin: 24px;
+  > div {
+    min-height: 100%;
+  }
 `;

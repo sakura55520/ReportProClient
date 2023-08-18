@@ -46,11 +46,11 @@ const useDrillThrough = () => {
   };
 
   const openNewTab = (orgId, relId, params?: string) => {
-    history.push(`/organizations/${orgId}/vizs/${relId}?${params}`);
+    history.push(`/vizs/${relId}?${params}`);
   };
 
   const openBrowserTab = (orgId, relId, params?: string) => {
-    const url = `/organizations/${orgId}/vizs/${relId}?${params}`;
+    const url = `/vizs/${relId}?${params}`;
     window.open(url, url);
   };
 
