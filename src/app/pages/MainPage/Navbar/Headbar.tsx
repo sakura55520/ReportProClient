@@ -276,7 +276,7 @@ const Headerbar = styled(Header)`
   height: 48px;
   line-height: 48px;
   padding: 0 16px;
-  background: #fff;
+  background: #fff !important;
   box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
   z-index: 1;
 `;
