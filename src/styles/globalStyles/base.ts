@@ -71,7 +71,7 @@ export const Base = createGlobalStyle`
 
   /* 滚定条滑块 */
   ::-webkit-scrollbar-thumb {
-    border-radius: 30px;
     background-color: rgba(144,147,153,.5);
+    border-radius: 30px;
   }
 `;

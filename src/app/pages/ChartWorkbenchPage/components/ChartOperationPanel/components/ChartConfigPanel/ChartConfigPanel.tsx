@@ -300,10 +300,6 @@ const ConfigBlock = styled.div`
     padding: 0 ${SPACE_MD};
     font-weight: ${FONT_WEIGHT_MEDIUM};
     color: ${p => p.theme.textColorSnd};
-
-    // .ant-tabs-tab + .ant-tabs-tab {
-    //   margin: 0 0 0 ${SPACE_MD};
-    // }
   }
 `;
 

@@ -104,6 +104,7 @@ describe('Test getQueryData', () => {
         functionColumns: [{ alias: 'chartAge', snippet: '[age]' }],
         columns: [],
         script: false,
+        useSql: false,
       },
     ]);
   });
@@ -192,6 +193,7 @@ describe('Test getQueryData', () => {
         ],
         columns: [],
         script: false,
+        useSql: false,
       },
     ]);
   });

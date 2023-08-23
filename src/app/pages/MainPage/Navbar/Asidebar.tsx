@@ -248,17 +248,12 @@ const Brand = styled.a`
   align-content: center;
   height: 44px;
   padding-left: 16px;
-  white-space: nowrap;
   line-height: 44px;
+  white-space: nowrap;
   h1 {
     color: rgba(0, 0, 0, 0.85);
   }
   .ant-layout-sider-collapsed & {
     padding-left: 26px;
   }
-  //display: flex;
-  //flex-shrink: 0;
-  //align-items: center;
-  //justify-content: center;
-  //cursor: pointer;
 `;

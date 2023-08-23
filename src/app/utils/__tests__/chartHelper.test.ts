@@ -762,7 +762,7 @@ describe('Chart Helper ', () => {
             currency: 'CNY',
           },
         },
-        '¥0.003 K',
+        'CN¥ 0.003 K',
       ],
       [
         NaN,

@@ -375,15 +375,7 @@ export function SourceDetailPage() {
         );
       },
     });
-  }, [
-    editingSource,
-    showSaveForm,
-    t,
-    sourceData,
-    dispatch,
-    tg,
-    history,
-  ]);
+  }, [editingSource, showSaveForm, t, sourceData, dispatch, tg, history]);
 
   const titleLabelPrefix = useMemo(
     () => (isArchived ? t('archived') : tg(`modal.title.${formType}`)),

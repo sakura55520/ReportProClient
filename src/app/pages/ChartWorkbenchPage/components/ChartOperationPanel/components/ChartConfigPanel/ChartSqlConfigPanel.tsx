@@ -31,7 +31,7 @@ import MonacoEditor, { monaco } from 'react-monaco-editor';
 import { useSelector } from 'react-redux';
 import { format } from 'sql-formatter';
 import styled from 'styled-components/macro';
-import { FONT_SIZE_BASE, INFO, SPACE_XS } from 'styles/StyleConstants';
+import { FONT_SIZE_BASE, INFO } from 'styles/StyleConstants';
 import { selectThemeKey } from 'styles/theme/slice/selectors';
 import { ToolbarButton } from '../../../../../../components';
 import { ViewViewModelStages } from '../../../../../MainPage/pages/ViewPage/constants';
@@ -163,14 +163,10 @@ const StyledChartDataConfigPanel = styled.div`
   display: flex;
   flex: 1;
   flex-direction: column;
-  //padding: ${SPACE_XS} 0;
-  //padding: ${SPACE_XS} 0;
 `;
 
 const Toolbar = styled.div`
   padding-left: 19px;
-  //border-bottom: 1px solid #EFF2F5;
-  //margin-bottom: 4px;
 `;
 
 const TipTitle = ({ title }: { title: string[] }) => {

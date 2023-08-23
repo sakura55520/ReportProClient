@@ -272,18 +272,18 @@ const Headbar = function (props: HeadbarProps) {
 export default Headbar;
 
 const Headerbar = styled(Header)`
+  z-index: 1;
   display: flex;
   height: 48px;
-  line-height: 48px;
   padding: 0 16px;
+  line-height: 48px;
   background: #fff !important;
   box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
-  z-index: 1;
 `;
 
 const Titlebar = styled.h1`
-  font-weight: 600;
   font-size: 18px;
+  font-weight: 600;
   line-height: 32px;
   color: rgba(0, 0, 0, 0.85);
 `;

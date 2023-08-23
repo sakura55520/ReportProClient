@@ -46,7 +46,14 @@ describe('ChartDataRequestBuild Test', () => {
 
     expect(requestParams).toEqual({
       aggregators: [],
+      cache: undefined,
+      cacheExpires: undefined,
       columns: [],
+      concurrencyControl: undefined,
+      concurrencyControlMode: undefined,
+      params: undefined,
+      sql: '',
+      useSql: false,
       filters: [],
       functionColumns: [],
       groups: [],

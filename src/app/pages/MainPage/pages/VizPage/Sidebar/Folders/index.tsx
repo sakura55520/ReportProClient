@@ -258,8 +258,8 @@ export const Folders = memo(
 
 const Wrapper = styled.div`
   display: flex;
-  flex-direction: column;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
 `;
 
@@ -284,8 +284,8 @@ const Searchbar = styled.div`
 `;
 
 const ListNavbar = styled(ListNav)`
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-height: 0;
 `;
