@@ -16,10 +16,10 @@
  * limitations under the License.
  */
 
+import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 import { FC, memo, useContext } from 'react';
 import styled from 'styled-components/macro';
 import { BORDER_RADIUS, SPACE_MD } from 'styles/StyleConstants';
-import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 import Aggregation from './Aggregation';
 
 const ChartToolbar: FC<{}> = memo(() => {

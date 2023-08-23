@@ -58,7 +58,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import styled from 'styled-components/macro';
-import {BORDER_RADIUS, SPACE_LG, SPACE_SM} from 'styles/StyleConstants';
+import { BORDER_RADIUS, SPACE_SM } from 'styles/StyleConstants';
 import { isEmptyArray } from 'utils/object';
 import { urlSearchTransfer } from 'utils/urlSearchTransfer';
 import useDisplayJumpVizDialog from '../hooks/useDisplayJumpVizDialog';

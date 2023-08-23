@@ -24,9 +24,9 @@ import {
 } from '@ant-design/icons';
 import { Tabs } from 'antd';
 import { PaneWrapper } from 'app/components';
-import useComputedState from 'app/hooks/useComputedState';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import ChartI18NContext from 'app/pages/ChartWorkbenchPage/contexts/Chart18NContext';
+import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 import ChartPaletteContext from 'app/pages/ChartWorkbenchPage/contexts/ChartPaletteContext';
 import { ChartConfigReducerActionType } from 'app/pages/ChartWorkbenchPage/slice/constant';
 import { currentDataViewSelector } from 'app/pages/ChartWorkbenchPage/slice/selectors';
@@ -46,12 +46,11 @@ import {
   FONT_WEIGHT_MEDIUM,
   SPACE_MD,
 } from 'styles/StyleConstants';
-import { cond, isEmptyArray } from 'utils/object';
+import { isEmptyArray } from 'utils/object';
 import ChartToolbar from '../ChartToolbarAgg';
-import ChartSqlConfigPanel from './ChartSqlConfigPanel';
 import ChartDataConfigPanel from './ChartDataConfigPanel';
+import ChartSqlConfigPanel from './ChartSqlConfigPanel';
 import ChartStyleConfigPanel from './ChartStyleConfigPanel';
-import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 
 const { TabPane } = Tabs;
 
@@ -74,11 +73,9 @@ const ChartConfigPanel: FC<{
     const t = useI18NPrefix(`viz.palette`);
     const vizs = useSelector(selectVizs);
     const dataview = useSelector(currentDataViewSelector);
-    const { useSql } = useContext(
-      ChartAggregationContext,
-    );
+    const { useSql } = useContext(ChartAggregationContext);
 
-    const [tabActiveKey, setTabActiveKey] = useState(CONFIG_PANEL_TABS.SQL)
+    const [tabActiveKey, setTabActiveKey] = useState(CONFIG_PANEL_TABS.SQL);
     /*const [tabActiveKey, setTabActiveKey] = useComputedState(
       () => {
         return cond(
@@ -111,11 +108,11 @@ const ChartConfigPanel: FC<{
 
     useEffect(() => {
       if (!useSql && tabActiveKey === CONFIG_PANEL_TABS.SQL) {
-        setTabActiveKey(CONFIG_PANEL_TABS.DATA)
+        setTabActiveKey(CONFIG_PANEL_TABS.DATA);
       } else if (useSql && tabActiveKey === CONFIG_PANEL_TABS.DATA) {
-        setTabActiveKey(CONFIG_PANEL_TABS.SQL)
+        setTabActiveKey(CONFIG_PANEL_TABS.SQL);
       }
-    }, [useSql])
+    }, [useSql]);
 
     const onSqlConfigChanged = (
       ancestors,
@@ -170,9 +167,9 @@ const ChartConfigPanel: FC<{
                   <TabPane
                     tab={
                       <span>
-                          <DatabaseOutlined/>
+                        <DatabaseOutlined />
                         {t('title.sql')}
-                        </span>
+                      </span>
                     }
                     key={CONFIG_PANEL_TABS.SQL}
                   />

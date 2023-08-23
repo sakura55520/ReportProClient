@@ -68,7 +68,7 @@ export const Recycle = memo(({ sourceId, list }: RecycleProps) => {
     id => () => {
       history.push(`/sources/${id}`);
     },
-    [history, orgId],
+    [history],
   );
 
   const moreMenuClick = useCallback(
@@ -117,7 +117,7 @@ export const Recycle = memo(({ sourceId, list }: RecycleProps) => {
         history.push(`/sources/${node.id}`);
       }
     },
-    [history, orgId, sourceId],
+    [history, sourceId],
   );
 
   const del = useCallback(

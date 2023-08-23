@@ -72,7 +72,7 @@ export const Tabs = memo(() => {
         history.push(`/views`);
       }
     },
-    [history, orgId],
+    [history],
   );
 
   const tabChange = useCallback(
@@ -81,7 +81,7 @@ export const Tabs = memo(() => {
         history.push(`/views/${activeKey}`);
       }
     },
-    [history, id, orgId],
+    [history, id],
   );
 
   const tabEdit = useCallback(

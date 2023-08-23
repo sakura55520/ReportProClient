@@ -344,7 +344,7 @@ export function SourceDetailPage() {
         }),
       );
     },
-    [dispatch, history, orgId, editingSource, tg],
+    [dispatch, history, editingSource, tg],
   );
 
   const unarchive = useCallback(() => {
@@ -383,7 +383,6 @@ export function SourceDetailPage() {
     dispatch,
     tg,
     history,
-    orgId,
   ]);
 
   const titleLabelPrefix = useMemo(
@@ -398,7 +397,7 @@ export function SourceDetailPage() {
         sourcesId: editingSource?.id,
       },
     });
-  }, [history, orgId, editingSource]);
+  }, [history, editingSource]);
 
   const handleSyncDatabase = async () => {
     if (!editingSource?.id) {

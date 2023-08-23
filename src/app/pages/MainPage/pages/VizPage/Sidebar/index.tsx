@@ -3,7 +3,6 @@ import {
   FundProjectionScreenOutlined,
   MenuUnfoldOutlined,
 } from '@ant-design/icons';
-import { ListSwitch } from 'app/components';
 import useI18NPrefix, { I18NComponentProps } from 'app/hooks/useI18NPrefix';
 import classnames from 'classnames';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
@@ -14,7 +13,6 @@ import { LEVEL_5, SPACE_TIMES } from 'styles/StyleConstants';
 import { selectStoryboards, selectVizs } from '../slice/selectors';
 import { Folder } from '../slice/types';
 import { Folders } from './Folders';
-import { Storyboards } from './Storyboards';
 
 interface SidebarProps extends I18NComponentProps {
   isDragging: boolean;

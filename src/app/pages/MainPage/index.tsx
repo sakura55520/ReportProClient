@@ -31,6 +31,7 @@ import {
   useRouteMatch,
 } from 'react-router';
 import styled from 'styled-components/macro';
+import { SPACE_MD } from 'styles/StyleConstants';
 import { NotFoundPage } from '../NotFoundPage';
 import { StoryEditor } from '../StoryBoardPage/Editor';
 import { StoryPlayer } from '../StoryBoardPage/Player';
@@ -60,7 +61,6 @@ import {
   getUserSettings,
 } from './slice/thunks';
 import { MainPageRouteParams } from './types';
-import { SPACE_MD } from 'styles/StyleConstants';
 const { Content } = Layout;
 
 export function MainPage() {

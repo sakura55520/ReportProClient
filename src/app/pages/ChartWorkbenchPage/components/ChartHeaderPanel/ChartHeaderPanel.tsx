@@ -15,17 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { DownloadOutlined } from '@ant-design/icons';
 import { Button, Radio, Space } from 'antd';
 import SaveToDashboard from 'app/components/SaveToDashboard';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import useMount from 'app/hooks/useMount';
+import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 import { useWorkbenchSlice } from 'app/pages/ChartWorkbenchPage/slice';
-import { DownloadListPopup } from 'app/pages/MainPage/Navbar/DownloadListPopup';
-import { loadTasks } from 'app/pages/MainPage/Navbar/service';
 import { selectHasVizFetched } from 'app/pages/MainPage/pages/VizPage/slice/selectors';
 import { getFolders } from 'app/pages/MainPage/pages/VizPage/slice/thunks';
-import { downloadFile } from 'app/utils/fetch';
 import { FC, memo, useCallback, useContext, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components/macro';
@@ -41,7 +38,6 @@ import {
   backendChartSelector,
   selectChartEditorDownloadPolling,
 } from '../../slice/selectors';
-import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 
 const ChartHeaderPanel: FC<{
   chartName?: string;
@@ -67,16 +63,14 @@ const ChartHeaderPanel: FC<{
     const dispatch = useDispatch();
     const { actions } = useWorkbenchSlice();
 
-    const { useSql, onChangeSql } = useContext(
-      ChartAggregationContext,
-    );
-    const [operationMode, setOperationMode] = useState(useSql ? 'sql' : 'vizs')
-    const handleOperationModeChange = useCallback((e) => {
-      const mode = e.target.value
-      setOperationMode(mode)
-      onChangeSql?.()
-      dispatch(actions.updateChartUseSql(mode === 'sql'))
-    }, [])
+    const { useSql, onChangeSql } = useContext(ChartAggregationContext);
+    const [operationMode, setOperationMode] = useState(useSql ? 'sql' : 'vizs');
+    const handleOperationModeChange = useCallback(e => {
+      const mode = e.target.value;
+      setOperationMode(mode);
+      onChangeSql?.();
+      dispatch(actions.updateChartUseSql(mode === 'sql'));
+    }, []);
 
     const handleModalOk = useCallback(
       (dashboardId: string, dashboardType: string) => {
@@ -112,7 +106,10 @@ const ChartHeaderPanel: FC<{
       <Wrapper>
         <h1>{chartName}</h1>
         <Space>
-          <Radio.Group value={operationMode} onChange={handleOperationModeChange}>
+          <Radio.Group
+            value={operationMode}
+            onChange={handleOperationModeChange}
+          >
             <Radio.Button value="sql">SQL</Radio.Button>
             <Radio.Button value="vizs">{t('vizs')}</Radio.Button>
           </Radio.Group>

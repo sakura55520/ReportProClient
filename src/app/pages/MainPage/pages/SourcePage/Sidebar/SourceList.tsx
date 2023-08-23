@@ -74,7 +74,7 @@ export const SourceList = memo(({ sourceId, list }: SourceListProps) => {
     id => () => {
       history.push(`/sources/${id}`);
     },
-    [history, orgId],
+    [history],
   );
 
   const moreMenuClick = useCallback(
@@ -147,7 +147,7 @@ export const SourceList = memo(({ sourceId, list }: SourceListProps) => {
         }),
       );
     },
-    [deleteLoading, dispatch, tg, history, orgId],
+    [deleteLoading, dispatch, tg, history],
   );
 
   const renderTreeTitle = useCallback(
@@ -265,7 +265,7 @@ export const SourceList = memo(({ sourceId, list }: SourceListProps) => {
         history.push(`/sources/${node.id}`);
       }
     },
-    [expandedKeys, history, orgId],
+    [expandedKeys, history],
   );
 
   const handleExpandTreeNode = expandedKeys => {

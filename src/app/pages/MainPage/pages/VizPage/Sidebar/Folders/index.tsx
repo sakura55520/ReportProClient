@@ -1,25 +1,16 @@
+import { MoreOutlined, SearchOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Input, Menu, Space } from 'antd';
-import {
-  BarChartOutlined,
-  DeleteOutlined,
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
-  MoreOutlined,
-  PlusOutlined,
-  SearchOutlined
-} from '@ant-design/icons';
 import { ListNav, ListPane, ListTitle } from 'app/components';
 import { useDebouncedSearch } from 'app/hooks/useDebouncedSearch';
 import useGetVizIcon from 'app/hooks/useGetVizIcon';
 import useI18NPrefix, { I18NComponentProps } from 'app/hooks/useI18NPrefix';
 import { selectOrgId } from 'app/pages/MainPage/slice/selectors';
-import { dispatchResize } from 'app/utils/dispatchResize';
 import { CommonFormTypes } from 'globalConstants';
 import React, { memo, useCallback, useContext, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router';
 import styled from 'styled-components/macro';
-import {SPACE, SPACE_MD, SPACE_TIMES, SPACE_XS} from 'styles/StyleConstants';
+import { SPACE, SPACE_MD, SPACE_TIMES, SPACE_XS } from 'styles/StyleConstants';
 import { useAddViz } from '../../hooks/useAddViz';
 import { SaveFormContext } from '../../SaveFormContext';
 import {
@@ -34,7 +25,6 @@ import {
   getArchivedDatacharts,
 } from '../../slice/thunks';
 import { ArchivedViz, FolderViewModel } from '../../slice/types';
-import { Recycle } from '../Recycle';
 import { FolderTree } from './FolderTree';
 
 interface FoldersProps extends I18NComponentProps {
@@ -190,23 +180,27 @@ export const Folders = memo(
     );
 
     const addFolder = useCallback(() => {
-      add({ key: 'FOLDER' })
-    }, [])
+      add({ key: 'FOLDER' });
+    }, []);
 
     const addZone = useCallback(() => {
-      add({ key: 'DATACHART' })
-    }, [])
+      add({ key: 'DATACHART' });
+    }, []);
 
-    const onMenuClick = useCallback((a) => {
-      add({ key: 'DASHBOARD' })
-    }, [])
+    const onMenuClick = useCallback(a => {
+      add({ key: 'DASHBOARD' });
+    }, []);
 
     return (
       <Wrapper>
         <Toolbar>
           <Btns>
-            <Button type="primary" ghost onClick={addFolder}>{t('folders.folder')}</Button>
-            <Button type="primary" onClick={addZone}>{t('folders.zone')}</Button>
+            <Button type="primary" ghost onClick={addFolder}>
+              {t('folders.folder')}
+            </Button>
+            <Button type="primary" onClick={addZone}>
+              {t('folders.zone')}
+            </Button>
             <Dropdown
               overlay={
                 <Menu>
@@ -225,7 +219,7 @@ export const Folders = memo(
           <Searchbar>
             <Input
               className="search-input"
-              prefix={<SearchOutlined className="icon"/>}
+              prefix={<SearchOutlined className="icon" />}
               placeholder={t('folders.searchValue')}
               bordered={false}
               onChange={treeSearch}
@@ -234,7 +228,6 @@ export const Folders = memo(
         </Toolbar>
 
         <ListNavbar className={className} defaultActiveKey="list">
-
           {/* 所有报表 */}
           <ListPane key="list">
             <ListTitle {...titles[0]} />

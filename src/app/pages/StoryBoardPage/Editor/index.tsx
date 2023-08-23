@@ -170,7 +170,7 @@ export const StoryEditor: React.FC<{}> = memo(() => {
 
   const onCloseEditor = useCallback(() => {
     history.push(`/vizs/${storyId}`);
-  }, [history, orgId, storyId]);
+  }, [history, storyId]);
   useEffect(() => {
     if (sortedPages.length > 0) {
       revealRef.current = new Reveal(document.getElementById(domId), {

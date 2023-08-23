@@ -16,27 +16,25 @@
  * limitations under the License.
  */
 
-import useI18NPrefix from 'app/hooks/useI18NPrefix';
-import {ChartDataConfig} from 'app/types/ChartConfig';
-import {FC, memo, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {
   AlignCenterOutlined,
   CaretRightOutlined,
   PauseOutlined,
 } from '@ant-design/icons';
-import { format } from 'sql-formatter';
 import { Space, Tooltip } from 'antd';
+import useI18NPrefix from 'app/hooks/useI18NPrefix';
+import { ChartDataConfig } from 'app/types/ChartConfig';
+import { language } from 'monaco-editor/esm/vs/basic-languages/sql/sql';
+import { FC, memo, useCallback, useEffect, useRef, useState } from 'react';
+import { useHotkeys } from 'react-hotkeys-hook';
+import MonacoEditor, { monaco } from 'react-monaco-editor';
+import { useSelector } from 'react-redux';
+import { format } from 'sql-formatter';
 import styled from 'styled-components/macro';
-import {FONT_SIZE_BASE, INFO, SPACE_XS, WARNING} from 'styles/StyleConstants';
-import {useHotkeys} from 'react-hotkeys-hook';
-import MonacoEditor, {monaco} from 'react-monaco-editor';
-import {useDispatch, useSelector} from 'react-redux';
-import {selectThemeKey} from 'styles/theme/slice/selectors';
-import debounce from 'lodash/debounce';
-import {language} from 'monaco-editor/esm/vs/basic-languages/sql/sql';
-import {EditorContext} from "app/pages/ChartWorkbenchPage/contexts/EditorContext"
-import {ToolbarButton} from "../../../../../../components";
-import {ViewViewModelStages} from "../../../../../MainPage/pages/ViewPage/constants";
+import { FONT_SIZE_BASE, INFO, SPACE_XS } from 'styles/StyleConstants';
+import { selectThemeKey } from 'styles/theme/slice/selectors';
+import { ToolbarButton } from '../../../../../../components';
+import { ViewViewModelStages } from '../../../../../MainPage/pages/ViewPage/constants';
 
 const ChartDataConfigPanel: FC<{
   onChange: (
@@ -44,135 +42,120 @@ const ChartDataConfigPanel: FC<{
     config: ChartDataConfig,
     needRefresh?: boolean,
   ) => void;
-}> = memo(
-  ({ onChange }) => {
-    const editorInstanceRef = useRef<monaco.editor.IStandaloneCodeEditor>()
-    const theme = useSelector(selectThemeKey);
-    const t = useI18NPrefix('view.editor');
+}> = memo(({ onChange }) => {
+  const editorInstanceRef = useRef<monaco.editor.IStandaloneCodeEditor>();
+  const theme = useSelector(selectThemeKey);
+  const t = useI18NPrefix('view.editor');
 
-    // Toolbar
-    const [stage, setState] = useState(0)
-    const formatSQL = useCallback(() => {
-      let value = editorInstanceRef.current?.getValue() as string
-      value = format(value, {
-        denseOperators: true,
-        logicalOperatorNewline: 'before',
-      })
-      editorInstanceRef.current?.setValue(value)
-    }, [editorInstanceRef]);
+  // Toolbar
+  const [stage, setState] = useState(0);
+  const formatSQL = useCallback(() => {
+    let value = editorInstanceRef.current?.getValue() as string;
+    value = format(value, {
+      denseOperators: true,
+      logicalOperatorNewline: 'before',
+    });
+    editorInstanceRef.current?.setValue(value);
+  }, [editorInstanceRef]);
 
+  // Editor
+  const run = useCallback(() => {
+    const sql = editorInstanceRef.current?.getValue();
+    console.log('run fn: sql', sql);
 
-    // Editor
-    const run = useCallback(() => {
-      const sql = editorInstanceRef.current?.getValue()
-      console.log('run fn: sql', sql)
-
-      onChange?.(
-        [0],
-        {
-          key: 'key',
-          useSql: true,
-          sql
-        },
-        true
-      )
-
-    }, [editorInstanceRef]);
-
-    const editorWillMount = useCallback(
-      editor => {
-        editor.languages.register({ id: 'sql' });
-        editor.languages.setMonarchTokensProvider('sql', language);
+    onChange?.(
+      [0],
+      {
+        key: 'key',
+        useSql: true,
+        sql,
       },
-      [],
+      true,
     );
+  }, [editorInstanceRef]);
 
-    const editorDidMount = useCallback(
-      (editor: monaco.editor.IStandaloneCodeEditor) => {
-        console.log('editorDidMount', editor)
-        editorInstanceRef.current = editor;
+  const editorWillMount = useCallback(editor => {
+    editor.languages.register({ id: 'sql' });
+    editor.languages.setMonarchTokensProvider('sql', language);
+  }, []);
 
-        // Removing the tooltip on the read-only editor
-        // https://github.com/microsoft/monaco-editor/issues/1742
-        const messageContribution = editor.getContribution(
-          'editor.contrib.messageController',
-        );
-        editor.onDidAttemptReadOnlyEdit(() => {
-          (messageContribution as any).showMessage(
-            t('readonlyTip'),
-            editor.getPosition(),
-          );
-        });
-      },
-      [t],
-    );
+  const editorDidMount = useCallback(
+    (editor: monaco.editor.IStandaloneCodeEditor) => {
+      console.log('editorDidMount', editor);
+      editorInstanceRef.current = editor;
 
-    useEffect(() => {
-      editorInstanceRef.current?.addCommand(
-        monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter,
-        run,
+      // Removing the tooltip on the read-only editor
+      // https://github.com/microsoft/monaco-editor/issues/1742
+      const messageContribution = editor.getContribution(
+        'editor.contrib.messageController',
       );
-    }, [editorInstanceRef]);
+      editor.onDidAttemptReadOnlyEdit(() => {
+        (messageContribution as any).showMessage(
+          t('readonlyTip'),
+          editor.getPosition(),
+        );
+      });
+    },
+    [t],
+  );
 
-    useHotkeys(
-      'ctrl+enter,command+enter',
-      () => {
-        run();
-      },
-      [run],
+  useEffect(() => {
+    editorInstanceRef.current?.addCommand(
+      monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter,
+      run,
     );
+  }, [editorInstanceRef]);
 
+  useHotkeys(
+    'ctrl+enter,command+enter',
+    () => {
+      run();
+    },
+    [run],
+  );
 
-    return (
-      <StyledChartDataConfigPanel>
-        <Toolbar>
-          <Space>
-            <Tooltip
-              title={
-                <TipTitle
-                  title={[
-                    `${t('run')}`,
-                    t('runWinTip'),
-                    t('runMacTip'),
-                  ]}
-                />
+  return (
+    <StyledChartDataConfigPanel>
+      <Toolbar>
+        <Space>
+          <Tooltip
+            title={
+              <TipTitle
+                title={[`${t('run')}`, t('runWinTip'), t('runMacTip')]}
+              />
+            }
+            placement="bottom"
+          >
+            <ToolbarButton
+              icon={
+                stage === ViewViewModelStages.Running ? (
+                  <PauseOutlined />
+                ) : (
+                  <CaretRightOutlined />
+                )
               }
-              placement="bottom"
-            >
-              <ToolbarButton
-                icon={
-                  stage === ViewViewModelStages.Running ? (
-                    <PauseOutlined />
-                  ) : (
-                    <CaretRightOutlined />
-                  )
-                }
-                color={INFO}
-                onClick={run}
-              />
-            </Tooltip>
-            <Tooltip title={t('beautify')} placement="bottom">
-              <ToolbarButton
-                icon={<AlignCenterOutlined />}
-                onClick={formatSQL}
-              />
-            </Tooltip>
-          </Space>
-        </Toolbar>
-        <MonacoEditor
-          language="sql"
-          theme={`vs-${theme}`}
-          options={{
-            fontSize: FONT_SIZE_BASE * 0.875,
-            minimap: { enabled: false },
-          }}
-          editorWillMount={editorWillMount}
-          editorDidMount={editorDidMount}
-        />
-      </StyledChartDataConfigPanel>
-    );
-  },
-);
+              color={INFO}
+              onClick={run}
+            />
+          </Tooltip>
+          <Tooltip title={t('beautify')} placement="bottom">
+            <ToolbarButton icon={<AlignCenterOutlined />} onClick={formatSQL} />
+          </Tooltip>
+        </Space>
+      </Toolbar>
+      <MonacoEditor
+        language="sql"
+        theme={`vs-${theme}`}
+        options={{
+          fontSize: FONT_SIZE_BASE * 0.875,
+          minimap: { enabled: false },
+        }}
+        editorWillMount={editorWillMount}
+        editorDidMount={editorDidMount}
+      />
+    </StyledChartDataConfigPanel>
+  );
+});
 
 export default ChartDataConfigPanel;
 

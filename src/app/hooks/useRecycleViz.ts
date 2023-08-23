@@ -39,7 +39,7 @@ export const useRecycleViz = (orgId: string, vizId: string, type: VizType) => {
         history.push(`/vizs`);
       }
     },
-    [history, orgId],
+    [history],
   );
   const recycleViz = useCallback(() => {
     dispatch(

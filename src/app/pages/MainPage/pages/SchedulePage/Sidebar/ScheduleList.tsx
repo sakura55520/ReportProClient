@@ -334,7 +334,7 @@ export const ScheduleList: FC<{
         history.push(`/schedules/${node.id}`);
       }
     },
-    [expandedKeys, history, orgId],
+    [expandedKeys, history],
   );
 
   const onDrop = info => {

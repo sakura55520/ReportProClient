@@ -496,8 +496,7 @@ export const ChartEditor: FC<ChartEditorProps> = ({
               avatar: chart?.meta?.id,
             },
             callback: folder => {
-              folder &&
-                history.push(`/vizs/${folder.relId}`);
+              folder && history.push(`/vizs/${folder.relId}`);
             },
           });
         } catch (error) {
@@ -570,7 +569,7 @@ export const ChartEditor: FC<ChartEditorProps> = ({
         throw error;
       }
     },
-    [history, buildDataChart, chartType, dataview, orgId],
+    [history, buildDataChart, chartType, dataview],
   );
 
   const handleRefreshDataset = useCallback(async () => {

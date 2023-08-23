@@ -22,8 +22,8 @@ import ChartDataView from 'app/types/ChartDataView';
 import { RootState } from 'types';
 import { listToTree } from 'utils/utils';
 import { initState } from '.';
-import {ViewViewModel} from "../../MainPage/pages/ViewPage/slice/types";
-import {selectCurrentEditingView} from "../../MainPage/pages/ViewPage/slice/selectors";
+import { selectCurrentEditingView } from '../../MainPage/pages/ViewPage/slice/selectors';
+import { ViewViewModel } from '../../MainPage/pages/ViewPage/slice/types';
 
 const workbenchSelector = (state: RootState) => state.workbench || initState;
 

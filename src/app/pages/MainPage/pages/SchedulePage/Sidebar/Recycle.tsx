@@ -147,7 +147,7 @@ export const Recycle = memo(({ scheduleId, list }: RecycleProps) => {
         history.push(`/schedules/${node.id}`);
       }
     },
-    [history, orgId, scheduleId],
+    [history, scheduleId],
   );
 
   return (
