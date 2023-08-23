@@ -73,10 +73,7 @@ export function PermissionPage() {
         viewpointId={matchDetail?.params.id}
       />
       {matchDetail ? (
-        <Route
-          path={`/permissions/:viewpoint/:type/:id`}
-          component={Main}
-        />
+        <Route path={`/permissions/:viewpoint/:type/:id`} component={Main} />
       ) : (
         <EmptyFiller
           title={`${t('empty1')}${

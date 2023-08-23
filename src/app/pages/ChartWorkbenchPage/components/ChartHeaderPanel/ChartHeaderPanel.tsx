@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 import { DownloadOutlined } from '@ant-design/icons';
-import { Button, Space } from 'antd';
+import { Button, Radio, Space } from 'antd';
 import SaveToDashboard from 'app/components/SaveToDashboard';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import useMount from 'app/hooks/useMount';
@@ -26,7 +26,7 @@ import { loadTasks } from 'app/pages/MainPage/Navbar/service';
 import { selectHasVizFetched } from 'app/pages/MainPage/pages/VizPage/slice/selectors';
 import { getFolders } from 'app/pages/MainPage/pages/VizPage/slice/thunks';
 import { downloadFile } from 'app/utils/fetch';
-import { FC, memo, useCallback, useState } from 'react';
+import { FC, memo, useCallback, useContext, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components/macro';
 import {
@@ -41,6 +41,7 @@ import {
   backendChartSelector,
   selectChartEditorDownloadPolling,
 } from '../../slice/selectors';
+import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 
 const ChartHeaderPanel: FC<{
   chartName?: string;
@@ -65,6 +66,17 @@ const ChartHeaderPanel: FC<{
     const downloadPolling = useSelector(selectChartEditorDownloadPolling);
     const dispatch = useDispatch();
     const { actions } = useWorkbenchSlice();
+
+    const { useSql, onChangeSql } = useContext(
+      ChartAggregationContext,
+    );
+    const [operationMode, setOperationMode] = useState(useSql ? 'sql' : 'vizs')
+    const handleOperationModeChange = useCallback((e) => {
+      const mode = e.target.value
+      setOperationMode(mode)
+      onChangeSql?.()
+      dispatch(actions.updateChartUseSql(mode === 'sql'))
+    }, [])
 
     const handleModalOk = useCallback(
       (dashboardId: string, dashboardType: string) => {
@@ -100,25 +112,33 @@ const ChartHeaderPanel: FC<{
       <Wrapper>
         <h1>{chartName}</h1>
         <Space>
-          <DownloadListPopup
-            polling={downloadPolling}
-            setPolling={onSetPolling}
-            onLoadTasks={loadTasks}
-            onDownloadFile={item => {
-              if (item.id) {
-                downloadFile(item.id).then(() => {
-                  dispatch(actions.setChartEditorDownloadPolling(true));
-                });
-              }
-            }}
-            renderDom={
-              <Button icon={<DownloadOutlined />}>{t('downloadList')}</Button>
-            }
-          />
+          <Radio.Group value={operationMode} onChange={handleOperationModeChange}>
+            <Radio.Button value="sql">SQL</Radio.Button>
+            <Radio.Button value="vizs">{t('vizs')}</Radio.Button>
+          </Radio.Group>
+
+          {/* 下载列表 */}
+          {/*<DownloadListPopup*/}
+          {/*  polling={downloadPolling}*/}
+          {/*  setPolling={onSetPolling}*/}
+          {/*  onLoadTasks={loadTasks}*/}
+          {/*  onDownloadFile={item => {*/}
+          {/*    if (item.id) {*/}
+          {/*      downloadFile(item.id).then(() => {*/}
+          {/*        dispatch(actions.setChartEditorDownloadPolling(true));*/}
+          {/*      });*/}
+          {/*    }*/}
+          {/*  }}*/}
+          {/*  renderDom={*/}
+          {/*    <Button icon={<DownloadOutlined />}>{t('downloadList')}</Button>*/}
+          {/*  }*/}
+          {/*/>*/}
           <Button onClick={onGoBack}>{t('cancel')}</Button>
           <Button type="primary" onClick={onSaveChart}>
             {t('save')}
           </Button>
+
+          {/* 保存到仪表板 */}
           {!(container === 'widget') && (
             <Button
               type="primary"

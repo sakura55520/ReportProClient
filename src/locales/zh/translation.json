@@ -403,11 +403,12 @@
     "workbench": {
       "goBack": "返回管理页面",
       "header": {
+        "vizs": "拖拽",
         "goBack": "返回",
         "run": "执行",
         "save": "保存",
         "saveToDashboard": "保存到仪表板",
-        "login": "登陆",
+        "login": "登录",
         "aggregationSwitch": "数据聚合",
         "sqlSwitch": "使用SQL作图",
         "aggregationUseSqlTip": "开启/关闭SQL作图之前将会清空所有图表配置，确认继续？",
@@ -426,7 +427,7 @@
         }
       },
       "dataview": {
-        "plsSelectDataView": "请选择",
+        "plsSelectDataView": "请选择数据源",
         "createComputedFields": "新建计算字段",
         "createVariableFields": "新建查询变量",
         "fieldName": "名称",
@@ -460,6 +461,7 @@
     },
     "palette": {
       "title": {
+        "sql": "SQL",
         "content": "数据",
         "design": "样式",
         "setting": "分析",
@@ -1121,7 +1123,10 @@
         "recycle": "回收站",
         "open": "展开",
         "close": "收起",
-        "startAnalysis": "开始分析"
+        "startAnalysis": "开始分析",
+        "reportTitle": "所有报表",
+        "zone": "新建报表空间",
+        "searchValue": "报表/目录名称"
       },
       "storyboards": {
         "title": "故事板列表",

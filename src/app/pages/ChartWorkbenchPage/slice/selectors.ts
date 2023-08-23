@@ -22,6 +22,8 @@ import ChartDataView from 'app/types/ChartDataView';
 import { RootState } from 'types';
 import { listToTree } from 'utils/utils';
 import { initState } from '.';
+import {ViewViewModel} from "../../MainPage/pages/ViewPage/slice/types";
+import {selectCurrentEditingView} from "../../MainPage/pages/ViewPage/slice/selectors";
 
 const workbenchSelector = (state: RootState) => state.workbench || initState;
 
@@ -106,4 +108,13 @@ export const selectAvailableSourceFunctions = createSelector(
 export const selectSelectedItems = createSelector(
   workbenchSelector,
   wb => wb.selectedItems,
+);
+
+// 我的
+export const selectCurrentEditingViewAttr = createSelector(
+  [
+    selectCurrentEditingView,
+    (_, props: { name: keyof ViewViewModel }) => props.name,
+  ],
+  (currentEditingView, name) => currentEditingView && currentEditingView[name],
 );

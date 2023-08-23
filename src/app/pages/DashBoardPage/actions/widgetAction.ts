@@ -186,9 +186,7 @@ export const widgetClickJumpAction =
         const searchParamsStr = urlSearchTransfer.toUrlString({
           [jumpConfig?.filter?.filterId]: rowDataValue,
         });
-        history.push(
-          `/vizs/${targetId}?${searchParamsStr}`,
-        );
+        history.push(`/vizs/${targetId}?${searchParamsStr}`);
       }
     }
   };

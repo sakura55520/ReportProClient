@@ -67,4 +67,6 @@ export type ChartDataRequest = {
   vizName?: string;
   vizType?: string;
   analytics?: Boolean;
+  useSql?: boolean;
+  sql?: string;
 };

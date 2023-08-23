@@ -1,11 +1,11 @@
 //@ts-ignore
-import { pathToRegexp } from '../path-to-regexp';
-import type { MenuDataItem } from '../types';
 import getFlatMenu from '../getFlatMenus/getFlatMenus';
+import { pathToRegexp } from '../path-to-regexp';
 import {
   isUrl,
   stripQueryStringAndHashFromPath,
 } from '../transformRoute/transformRoute';
+import type { MenuDataItem } from '../types';
 
 export const getMenuMatches = (
   flatMenuKeys: string[] = [],
@@ -13,7 +13,7 @@ export const getMenuMatches = (
   exact?: boolean,
 ): string[] | undefined =>
   flatMenuKeys
-    .filter((item) => {
+    .filter(item => {
       if (item === '/' && path === '/') {
         return true;
       }
@@ -76,7 +76,7 @@ export const getMatchMenu = (
     menuPathKeys = [menuPathKeys[menuPathKeys.length - 1]];
   }
   return menuPathKeys
-    .map((menuPathKey) => {
+    .map(menuPathKey => {
       const menuItem = flatMenus[menuPathKey] || {
         pro_layout_parentKeys: '',
         key: '',
@@ -85,14 +85,14 @@ export const getMatchMenu = (
       // 去重
       const map = new Map();
       const parentItems = (menuItem.pro_layout_parentKeys || [])
-        .map((key) => {
+        .map(key => {
           if (map.has(key)) {
             return null;
           }
           map.set(key, true);
           return flatMenus[key];
         })
-        .filter((item) => item) as MenuDataItem[];
+        .filter(item => item) as MenuDataItem[];
       if (menuItem.key) {
         parentItems.push(menuItem);
       }

@@ -405,6 +405,7 @@
     "workbench": {
       "goBack": "Go back",
       "header": {
+        "vizs": "Visualizations",
         "goBack": "Back",
         "run": "Run",
         "save": "Save",
@@ -428,7 +429,7 @@
         }
       },
       "dataview": {
-        "plsSelectDataView": "Please Select",
+        "plsSelectDataView": "Please Select Source",
         "createComputedFields": "Create Computed Field",
         "createVariableFields": "Create Variable Field",
         "fieldName": "Name",
@@ -462,6 +463,7 @@
     },
     "palette": {
       "title": {
+        "sql": "SQL",
         "content": "Data",
         "design": "Style",
         "setting": "Analytics",
@@ -1123,7 +1125,10 @@
         "recycle": "Recycle",
         "open": "Open",
         "close": "Close",
-        "startAnalysis": "Start Analysis"
+        "startAnalysis": "Start Analysis",
+        "reportTitle": "Datacharts",
+        "zone": "Create Zone",
+        "searchValue": "Report/Folder"
       },
       "storyboards": {
         "title": "Storyboards",

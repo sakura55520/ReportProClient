@@ -69,10 +69,7 @@ export function SchedulePage() {
           handleSliderVisible={handleSliderVisible}
         />
         <EditorPageWrapper className={sliderVisible ? 'close' : ''}>
-          <Route
-            path="/schedules/:scheduleId"
-            component={EditorPage}
-          />
+          <Route path="/schedules/:scheduleId" component={EditorPage} />
         </EditorPageWrapper>
         <SaveForm
           formProps={{

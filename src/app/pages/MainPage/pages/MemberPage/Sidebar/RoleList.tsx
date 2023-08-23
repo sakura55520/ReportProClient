@@ -35,9 +35,7 @@ export const RoleList = memo(() => {
   const list = useSelector(selectRoles);
   const listLoading = useSelector(selectRoleListLoading);
   const orgId = useSelector(selectOrgId);
-  const matchRoleDetail = useRouteMatch<{ roleId: string }>(
-    '/roles/:roleId',
-  );
+  const matchRoleDetail = useRouteMatch<{ roleId: string }>('/roles/:roleId');
   const roleId = matchRoleDetail?.params.roleId;
   const t = useI18NPrefix('member.sidebar');
 

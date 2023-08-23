@@ -38,7 +38,7 @@ import {
   ChartStyleConfig,
 } from 'app/types/ChartConfig';
 import ChartDataView from 'app/types/ChartDataView';
-import { FC, memo } from 'react';
+import { FC, memo, useContext, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components/macro';
 import {
@@ -48,12 +48,15 @@ import {
 } from 'styles/StyleConstants';
 import { cond, isEmptyArray } from 'utils/object';
 import ChartToolbar from '../ChartToolbarAgg';
+import ChartSqlConfigPanel from './ChartSqlConfigPanel';
 import ChartDataConfigPanel from './ChartDataConfigPanel';
 import ChartStyleConfigPanel from './ChartStyleConfigPanel';
+import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 
 const { TabPane } = Tabs;
 
 const CONFIG_PANEL_TABS = {
+  SQL: 'sql',
   DATA: 'data',
   STYLE: 'style',
   SETTING: 'setting',
@@ -71,11 +74,27 @@ const ChartConfigPanel: FC<{
     const t = useI18NPrefix(`viz.palette`);
     const vizs = useSelector(selectVizs);
     const dataview = useSelector(currentDataViewSelector);
-    const [tabActiveKey, setTabActiveKey] = useComputedState(
+    const { useSql } = useContext(
+      ChartAggregationContext,
+    );
+
+    const [tabActiveKey, setTabActiveKey] = useState(CONFIG_PANEL_TABS.SQL)
+    /*const [tabActiveKey, setTabActiveKey] = useComputedState(
       () => {
         return cond(
-          [config => !isEmptyArray(config?.datas), CONFIG_PANEL_TABS.DATA],
-          [config => !isEmptyArray(config?.styles), CONFIG_PANEL_TABS.STYLE],
+          // [
+          //   config => !!config?.sql,
+          //   config => !isEmptyArray(config?.datas),
+          //   CONFIG_PANEL_TABS.SQL
+          // ],
+          [
+            config => !isEmptyArray(config?.datas),
+            CONFIG_PANEL_TABS.DATA
+          ],
+          [
+            config => !isEmptyArray(config?.styles),
+            CONFIG_PANEL_TABS.STYLE
+          ],
           [
             config => !isEmptyArray(config?.settings),
             CONFIG_PANEL_TABS.SETTING,
@@ -88,7 +107,27 @@ const ChartConfigPanel: FC<{
       },
       (prev, next) => prev !== next,
       chartId,
-    );
+    );*/
+
+    useEffect(() => {
+      if (!useSql && tabActiveKey === CONFIG_PANEL_TABS.SQL) {
+        setTabActiveKey(CONFIG_PANEL_TABS.DATA)
+      } else if (useSql && tabActiveKey === CONFIG_PANEL_TABS.DATA) {
+        setTabActiveKey(CONFIG_PANEL_TABS.SQL)
+      }
+    }, [useSql])
+
+    const onSqlConfigChanged = (
+      ancestors,
+      config: ChartDataConfig,
+      needRefresh?: boolean,
+    ) => {
+      onChange?.(ChartConfigReducerActionType.SQL, {
+        ancestors: ancestors,
+        value: config,
+        needRefresh,
+      });
+    };
 
     const onDataConfigChanged = (
       ancestors,
@@ -127,7 +166,18 @@ const ChartConfigPanel: FC<{
                 className="tabs"
                 onChange={setTabActiveKey}
               >
-                {!isEmptyArray(chartConfig?.datas) && (
+                {useSql && (
+                  <TabPane
+                    tab={
+                      <span>
+                          <DatabaseOutlined/>
+                        {t('title.sql')}
+                        </span>
+                    }
+                    key={CONFIG_PANEL_TABS.SQL}
+                  />
+                )}
+                {!useSql && !isEmptyArray(chartConfig?.datas) && (
                   <TabPane
                     tab={
                       <span>
@@ -172,6 +222,14 @@ const ChartConfigPanel: FC<{
                   />
                 )}
               </Tabs>
+              <Pane selected={tabActiveKey === CONFIG_PANEL_TABS.SQL}>
+                <ChartSqlConfigPanel
+                  // selected={tabActiveKey === CONFIG_PANEL_TABS.SQL}
+                  // dataConfigs={chartConfig?.datas}
+                  // expensiveQuery={expensiveQuery}
+                  onChange={onSqlConfigChanged}
+                />
+              </Pane>
               <Pane selected={tabActiveKey === CONFIG_PANEL_TABS.DATA}>
                 <ChartDataConfigPanel
                   dataConfigs={chartConfig?.datas}
@@ -246,9 +304,9 @@ const ConfigBlock = styled.div`
     font-weight: ${FONT_WEIGHT_MEDIUM};
     color: ${p => p.theme.textColorSnd};
 
-    .ant-tabs-tab + .ant-tabs-tab {
-      margin: 0 0 0 ${SPACE_MD};
-    }
+    // .ant-tabs-tab + .ant-tabs-tab {
+    //   margin: 0 0 0 ${SPACE_MD};
+    // }
   }
 `;
 

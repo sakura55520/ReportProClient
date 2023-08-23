@@ -58,4 +58,20 @@ export const Base = createGlobalStyle`
       -webkit-overflow-scrolling: touch;
     }
   }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* 滚动条轨道 */
+  ::-webkit-scrollbar-track {
+    background-color: #ffffff;
+  }
+
+  /* 滚定条滑块 */
+  ::-webkit-scrollbar-thumb {
+    border-radius: 30px;
+    background-color: rgba(144,147,153,.5);
+  }
 `;

@@ -19,25 +19,16 @@
 import { FC, memo, useContext } from 'react';
 import styled from 'styled-components/macro';
 import { BORDER_RADIUS, SPACE_MD } from 'styles/StyleConstants';
-import ChartAggregationContext from '../../../../contexts/ChartAggregationContext';
+import ChartAggregationContext from 'app/pages/ChartWorkbenchPage/contexts/ChartAggregationContext';
 import Aggregation from './Aggregation';
-import ToolbarSql from './ToolbarSql';
 
 const ChartToolbar: FC<{}> = memo(() => {
-  const { useSql, aggregation, onChangeAggregation, onChangeSql } = useContext(
+  const { useSql, aggregation, onChangeAggregation } = useContext(
     ChartAggregationContext,
   );
 
   return (
     <>
-      <Toolbar>
-        <ToolbarSql
-          defaultValue={useSql}
-          onChangeSql={() => {
-            onChangeSql?.();
-          }}
-        ></ToolbarSql>
-      </Toolbar>
       {!useSql && (
         <Toolbar>
           <Aggregation

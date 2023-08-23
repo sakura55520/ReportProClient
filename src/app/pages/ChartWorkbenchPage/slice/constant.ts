@@ -23,6 +23,7 @@ const prefix = 'viz.workbench.dataview.';
 export const ChartConfigReducerActionType = {
   INIT: 'init',
   STYLE: 'style',
+  SQL: 'sql',
   DATA: 'data',
   SETTING: 'setting',
   INTERACTION: 'interaction',

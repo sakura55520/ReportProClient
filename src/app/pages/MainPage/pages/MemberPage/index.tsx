@@ -30,14 +30,8 @@ export function MemberPage() {
     <Container>
       <Sidebar />
       <Switch>
-        <Route
-          path="/members/:memberId"
-          component={MemberDetailPage}
-        />
-        <Route
-          path="/roles/:roleId"
-          component={RoleDetailPage}
-        />
+        <Route path="/members/:memberId" component={MemberDetailPage} />
+        <Route path="/roles/:roleId" component={RoleDetailPage} />
       </Switch>
     </Container>
   );

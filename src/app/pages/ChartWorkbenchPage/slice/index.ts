@@ -47,6 +47,7 @@ export const initState: WorkbenchState = {
   dataviews: [],
   dataset: {},
   aggregation: true,
+  useSql: true,
   datasetLoading: false,
   chartEditorDownloadPolling: false,
   selectedItems: [],
@@ -93,6 +94,14 @@ const workbenchSlice = createSlice({
             return {
               ...state,
               styles: updateCollectionByAction(state.styles || [], {
+                ancestors: action.payload.ancestors!,
+                value: action.payload.value,
+              }),
+            };
+          case ChartConfigReducerActionType.SQL:
+            return {
+              ...state,
+              datas: updateCollectionByAction(state.datas || [], {
                 ancestors: action.payload.ancestors!,
                 value: action.payload.value,
               }),

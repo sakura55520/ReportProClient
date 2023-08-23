@@ -1,7 +1,7 @@
 //@ts-ignore
 import { pathToRegexp } from '../path-to-regexp';
 import sha265 from '../sha265';
-import type { MenuDataItem, Route, MessageDescriptor } from '../types';
+import type { MenuDataItem, MessageDescriptor, Route } from '../types';
 
 export const childrenPropsName = 'routes';
 
@@ -162,7 +162,7 @@ function formatter(
     return [];
   }
   return data
-    .filter((item) => {
+    .filter(item => {
       if (!item) return false;
       if (notNullArray(item.children)) return true;
       if (item.path) return true;
@@ -173,7 +173,7 @@ function formatter(
       if (item.unaccessible) return false;
       return false;
     })
-    .filter((item) => {
+    .filter(item => {
       if (item?.menu?.name || item?.flatMenu || item?.menu?.flatMenu) {
         return true;
       }
@@ -184,7 +184,7 @@ function formatter(
       }
       return true;
     })
-    .map((finallyItem) => {
+    .map(finallyItem => {
       const item = {
         ...finallyItem,
         path: finallyItem.path || finallyItem.originPath,
@@ -252,7 +252,7 @@ function formatter(
         locale,
         key: item.key || getKeyByPath({ ...item, path }),
         pro_layout_parentKeys: Array.from(item_pro_layout_parentKeys).filter(
-          (key) => key && key !== '/',
+          key => key && key !== '/',
         ),
       };
 
@@ -313,7 +313,7 @@ const defaultFilterMenuData = (menuData: MenuDataItem[] = []): MenuDataItem[] =>
       }
       return { ...item };
     })
-    .filter((item) => item);
+    .filter(item => item);
 
 /**
  * support pathToRegexp get string
@@ -350,7 +350,7 @@ const getBreadcrumbNameMap = (
   // Map is used to ensure the order of keys
   const routerMap = new RouteListMap<MenuDataItem>();
   const flattenMenuData = (data: MenuDataItem[], parent?: MenuDataItem) => {
-    data.forEach((menuItem) => {
+    data.forEach(menuItem => {
       const routerChildren =
         menuItem.children || menuItem[childrenPropsName] || [];
       if (notNullArray(routerChildren)) {
@@ -378,7 +378,7 @@ const clearChildren = (menuData: MenuDataItem[] = []): MenuDataItem[] => {
       delete finallyItem.children;
       return finallyItem;
     })
-    .filter((item) => item);
+    .filter(item => item);
 };
 
 /**

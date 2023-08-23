@@ -107,9 +107,7 @@ export const Sidebar = memo(
       ({ key }) => {
         switch (key) {
           case 'view':
-            history.push(
-              `/views/${`${UNPERSISTED_ID_PREFIX}${uuidv4()}`}`,
-            );
+            history.push(`/views/${`${UNPERSISTED_ID_PREFIX}${uuidv4()}`}`);
             break;
           case 'folder':
             showSaveForm({

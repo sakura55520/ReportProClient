@@ -241,6 +241,28 @@ export class ChartDataRequestBuilder {
     );
   }
 
+  private buildUseSql() {
+    /**
+     * If aggregation is off, do not add values to gruop
+     */
+    let useSql = false
+    if (this.chartDataConfigs && this.chartDataConfigs[0]) {
+      useSql = Boolean(this.chartDataConfigs[0]?.useSql)
+    }
+    return useSql
+  }
+
+  private buildSql() {
+    /**
+     * If aggregation is off, do not add values to gruop
+     */
+    let sql: (string | undefined) = ''
+    if (this.chartDataConfigs && this.chartDataConfigs[0]) {
+      sql = this.chartDataConfigs[0]?.sql
+    }
+    return sql
+  }
+
   private buildFilters(): ChartDataRequestFilter[] {
     const fields: ChartDataSectionField[] = this.chartDataConfigs
       .reduce<ChartDataSectionField[]>((acc, cur) => {
@@ -626,6 +648,8 @@ export class ChartDataRequestBuilder {
       columns: this.buildSelectColumns(),
       script: this.script,
       params: this.variableParams,
+      useSql: this.buildUseSql(),
+      sql: this.buildSql(),
     };
   }
 

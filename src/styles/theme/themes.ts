@@ -70,7 +70,7 @@ const lightTheme = {
   shadow1: `0 1px 3px 0 ${rgba(lighten(0.15, BLACK), 0.1)}`,
   shadow2: `0 4px 16px 0 ${rgba(lighten(0.15, BLACK), 0.12)}`,
   shadow3: `0 12px 32px 0 ${rgba(lighten(0.15, BLACK), 0.16)}`,
-  shadowSider: `0px 0 32px 0px ${rgba(G70, 0.075)}`,
+  shadowSider: `0px 0 32px 0px ${rgba(G70, 0.1)}`,
   shadowBlock: `0px 0 32px 0px ${rgba(G70, 0.025)}`,
   ...common,
 };

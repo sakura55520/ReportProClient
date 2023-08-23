@@ -16,6 +16,7 @@
  * limitations under the License.
  */
 
+import { Layout } from 'antd';
 import ChartEditor, { ChartEditorBaseProps } from 'app/components/ChartEditor';
 import useMount from 'app/hooks/useMount';
 import ChartManager from 'app/models/ChartManager';
@@ -35,8 +36,8 @@ import { StoryEditor } from '../StoryBoardPage/Editor';
 import { StoryPlayer } from '../StoryBoardPage/Player';
 import { AccessRoute } from './AccessRoute';
 import { Background } from './Background';
-import Headbar from './Navbar/Headbar';
 import Asidebar from './Navbar/Asidebar';
+import Headbar from './Navbar/Headbar';
 import { ConfirmInvitePage } from './pages/ConfirmInvitePage';
 import { MemberPage } from './pages/MemberPage';
 import { OrgSettingPage } from './pages/OrgSettingPage';
@@ -59,8 +60,8 @@ import {
   getUserSettings,
 } from './slice/thunks';
 import { MainPageRouteParams } from './types';
-import { Layout } from 'antd'
-const { Content } = Layout
+import { SPACE_MD } from 'styles/StyleConstants';
+const { Content } = Layout;
 
 export function MainPage() {
   useAppSlice();
@@ -115,9 +116,9 @@ export function MainPage() {
   return (
     <AppContainer>
       <Background />
-      <Asidebar collapsed={collapsed}/>
+      <Asidebar collapsed={collapsed} />
       <Layout>
-        <Headbar collapsed={collapsed} setCollapsed={setCollapsed}/>
+        <Headbar collapsed={collapsed} setCollapsed={setCollapsed} />
         <Contentbar>
           {orgId && (
             <Switch>
@@ -208,9 +209,7 @@ export function MainPage() {
                 )}
               />
               <Route path="/permissions" exact>
-                <Redirect
-                  to={`/permissions/subject`}
-                />
+                <Redirect to={`/permissions/subject`} />
               </Route>
               <Route
                 path="/permissions/:viewpoint"
@@ -263,7 +262,8 @@ const AppContainer = styled(Layout)`
 `;
 
 const Contentbar = styled(Content)`
-  margin: 24px;
+  display: flex;
+  margin: ${SPACE_MD};
   > div {
     min-height: 100%;
   }

@@ -178,6 +178,7 @@ export const refreshDatasetAction = createAsyncThunk(
     }
     const datas = arg?.dataOption || workbenchState.chartConfig?.datas;
 
+    // 请求参数
     const builder = new ChartDataRequestBuilder(
       workbenchState.currentDataView,
       datas,

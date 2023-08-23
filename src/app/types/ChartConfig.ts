@@ -194,6 +194,8 @@ export type ChartDataConfig = ChartConfigBase & {
   fieldRelation?: FilterCondition;
   // Runtime filters
   [RUNTIME_FILTER_KEY]?: PendingChartDataRequestFilter[];
+  useSql?: boolean;
+  sql?: string;
 };
 
 export type ChartStyleSectionTemplate = {
@@ -277,6 +279,7 @@ export type ChartI18NSectionConfig = {
 };
 
 export type ChartConfig = {
+  sql?: string;
   datas?: ChartDataConfig[];
   styles?: ChartStyleConfig[];
   settings?: ChartStyleConfig[];

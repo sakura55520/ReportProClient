@@ -16,41 +16,34 @@
  * limitations under the License.
  */
 
-import logo from 'app/assets/images/logo.svg';
-
-
 import {
-  BankFilled,
   ExportOutlined,
   FormOutlined,
   GlobalOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   ProfileOutlined,
-  SkinOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import {Layout, Menu, Space, Tooltip} from 'antd';
-import {Avatar, MenuListItem, Popup} from 'app/components';
-import {TenantManagementMode} from 'app/constants';
+import { Layout, Menu, Space } from 'antd';
+import { Avatar, MenuListItem, Popup } from 'app/components';
+import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import {
   selectCurrentOrganization,
   selectDownloadPolling,
   selectOrganizationListLoading,
 } from 'app/pages/MainPage/slice/selectors';
-import {getOrganizations} from 'app/pages/MainPage/slice/thunks';
-import {selectLoggedInUser, selectSystemInfo} from 'app/slice/selectors';
-import {logout} from 'app/slice/thunks';
-import {downloadFile} from 'app/utils/fetch';
-import {BASE_RESOURCE_URL} from 'globalConstants';
-import {changeLang, getLang} from 'locales/i18n';
-import React, {useCallback, useState} from 'react';
-import {useTranslation} from 'react-i18next';
-import {useDispatch, useSelector} from 'react-redux';
-import {useHistory} from 'react-router-dom';
+import { getOrganizations } from 'app/pages/MainPage/slice/thunks';
+import { selectLoggedInUser, selectSystemInfo } from 'app/slice/selectors';
+import { logout } from 'app/slice/thunks';
+import { BASE_RESOURCE_URL } from 'globalConstants';
+import { changeLang, getLang } from 'locales/i18n';
+import React, { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
 import styled from 'styled-components/macro';
 import {
-  BLACK,
   BORDER_RADIUS,
   FONT_SIZE_ICON_SM,
   SPACE_LG,
@@ -60,24 +53,20 @@ import {
   WHITE,
 } from 'styles/StyleConstants';
 import themeSlice from 'styles/theme/slice';
-import {selectThemeKey} from 'styles/theme/slice/selectors';
-import {ThemeKeyType} from 'styles/theme/slice/types';
-import {changeAntdTheme, saveTheme} from 'styles/theme/utils';
-import {useMainSlice} from '../slice';
-import {DownloadListPopup} from './DownloadListPopup';
-import {ModifyPassword} from './ModifyPassword';
-import {OrganizationList} from './OrganizationList';
-import {Profile} from './Profile';
-import {loadTasks} from './service';
-import useI18NPrefix from 'app/hooks/useI18NPrefix';
-import {RouteComponentProps} from 'react-router-dom';
-const { Header } = Layout
+import { selectThemeKey } from 'styles/theme/slice/selectors';
+import { ThemeKeyType } from 'styles/theme/slice/types';
+import { changeAntdTheme, saveTheme } from 'styles/theme/utils';
+import { useMainSlice } from '../slice';
+import { ModifyPassword } from './ModifyPassword';
+import { Profile } from './Profile';
+
+const { Header } = Layout;
 
 type HeadbarProps = {
   collapsed: boolean;
   setCollapsed: any;
 };
-const Headbar = function(props: HeadbarProps) {
+const Headbar = function (props: HeadbarProps) {
   const { collapsed, setCollapsed } = props;
   const t = useI18NPrefix('main');
   const { actions } = useMainSlice();
@@ -93,9 +82,6 @@ const Headbar = function(props: HeadbarProps) {
   const dispatch = useDispatch();
   const { i18n } = useTranslation();
   const history = useHistory();
-  const brandClick = useCallback(() => {
-    history.push('/');
-  }, [history]);
 
   const hideProfile = useCallback(() => {
     setProfileVisible(false);
@@ -164,14 +150,16 @@ const Headbar = function(props: HeadbarProps) {
     [dispatch, actions],
   );
 
-
   return (
     <Headerbar>
       <HeaderFlex>
-        {React.createElement(collapsed ? MenuUnfoldOutlined : MenuFoldOutlined, {
-          className: 'trigger',
-          onClick: () => setCollapsed(!collapsed),
-        })}
+        {React.createElement(
+          collapsed ? MenuUnfoldOutlined : MenuFoldOutlined,
+          {
+            className: 'trigger',
+            onClick: () => setCollapsed(!collapsed),
+          },
+        )}
       </HeaderFlex>
 
       <div>
@@ -240,7 +228,7 @@ const Headbar = function(props: HeadbarProps) {
                 {/*    {t('nav.account.switchTheme.dark')}*/}
                 {/*  </MenuListItem>*/}
                 {/*</MenuListItem>*/}
-                <Menu.Divider />
+                {/*<Menu.Divider />*/}
                 <MenuListItem
                   key="profile"
                   prefix={<ProfileOutlined className="icon" />}
@@ -278,10 +266,10 @@ const Headbar = function(props: HeadbarProps) {
         />
       </div>
     </Headerbar>
-  )
-}
+  );
+};
 
-export default Headbar
+export default Headbar;
 
 const Headerbar = styled(Header)`
   display: flex;
@@ -289,7 +277,7 @@ const Headerbar = styled(Header)`
   line-height: 48px;
   padding: 0 16px;
   background: #fff;
-  box-shadow: 0 1px 4px rgba(0,21,41,.08);
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
   z-index: 1;
 `;
 
@@ -297,7 +285,7 @@ const Titlebar = styled.h1`
   font-weight: 600;
   font-size: 18px;
   line-height: 32px;
-  color: rgba(0,0,0,.85);
+  color: rgba(0, 0, 0, 0.85);
 `;
 
 const HeaderFlex = styled.div`

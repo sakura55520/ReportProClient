@@ -23,16 +23,16 @@ import {
   SettingFilled,
   SettingOutlined,
 } from '@ant-design/icons';
-import {Layout, Menu, Space} from 'antd';
-import useI18NPrefix from 'app/hooks/useI18NPrefix';
-import {selectOrgId,} from 'app/pages/MainPage/slice/selectors';
-import {useEffect, useMemo, useState} from 'react';
-import {useSelector} from 'react-redux';
-import {Link, withRouter, RouteComponentProps} from 'react-router-dom';
-import styled from 'styled-components/macro';
-import {LEVEL_10,} from 'styles/StyleConstants';
-import {ResourceTypes,} from '../pages/PermissionPage/constants';
+import { Layout, Menu } from 'antd';
 import logo from 'app/assets/images/logo.svg';
+import useI18NPrefix from 'app/hooks/useI18NPrefix';
+import { selectOrgId } from 'app/pages/MainPage/slice/selectors';
+import { useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { Link, RouteComponentProps, withRouter } from 'react-router-dom';
+import styled from 'styled-components/macro';
+import { LEVEL_10 } from 'styles/StyleConstants';
+import { ResourceTypes } from '../pages/PermissionPage/constants';
 
 type AsidebarProps = RouteComponentProps<any> & {
   collapsed: boolean;
@@ -43,7 +43,7 @@ interface IMenu {
   selectedKey: string;
 }
 
-const { Sider } = Layout
+const { Sider } = Layout;
 const Asidebar = function (props: AsidebarProps) {
   const { location, collapsed } = props;
   const orgId = useSelector(selectOrgId);
@@ -136,7 +136,7 @@ const Asidebar = function (props: AsidebarProps) {
             icon: <ExportOutlined />,
             module: ResourceTypes.Manager,
           },
-        ]
+        ],
       },
     ],
     [subNavs, t, orgId],
@@ -159,21 +159,23 @@ const Asidebar = function (props: AsidebarProps) {
     };
     const getOpenAndSelectKeys = () => {
       return {
-        openKeys: recombineOpenKeys(location.pathname.match(/[/](\w+)/gi) || []),
+        openKeys: recombineOpenKeys(
+          location.pathname.match(/[/](\w+)/gi) || [],
+        ),
         selectedKey: location.pathname,
       };
     };
-    const menu = getOpenAndSelectKeys()
+    const menu = getOpenAndSelectKeys();
 
-    setMenu(menu)
-  }, [location.pathname])
+    setMenu(menu);
+  }, [location.pathname]);
 
   const menuClick = (e: any) => {
-    setMenu((state) => ({ ...state, selectedKey: e.name }));
+    setMenu(state => ({ ...state, selectedKey: e.name }));
   };
 
   const openMenu: any = (v: string[]) => {
-    setMenu((state) => ({ ...state, openKeys: v }));
+    setMenu(state => ({ ...state, openKeys: v }));
   };
 
   const renderMenuItem = item => (
@@ -184,7 +186,7 @@ const Asidebar = function (props: AsidebarProps) {
     </Menu.Item>
   );
 
-  const renderSubMenu = item=> {
+  const renderSubMenu = item => {
     return (
       <Menu.SubMenu
         key={item.name}
@@ -195,7 +197,9 @@ const Asidebar = function (props: AsidebarProps) {
         }
         icon={item.icon}
       >
-        {item.children!.map((sub) => (sub.children ? renderSubMenu(sub) : renderMenuItem(sub)))}
+        {item.children!.map(sub =>
+          sub.children ? renderSubMenu(sub) : renderMenuItem(sub),
+        )}
       </Menu.SubMenu>
     );
   };
@@ -205,35 +209,29 @@ const Asidebar = function (props: AsidebarProps) {
       <MainNav>
         <Brand href="/">
           <img src={logo} width="28" alt="报表系统" />
-          {
-            collapsed ? '' : <h1>报表系统</h1>
-          }
+          {collapsed ? '' : <h1>报表系统</h1>}
         </Brand>
 
         <Menu
           mode="inline"
           inlineCollapsed={collapsed}
-          selectedKeys={[menu.selectedKey]}
+          selectedKeys={menu.openKeys}
           openKeys={menu.openKeys}
           onOpenChange={openMenu}
           onClick={menuClick}
         >
-          {
-            navs.map((item) => {
-              return item.children && item.children.length
-                ? renderSubMenu(item)
-                : renderMenuItem(item)
-            })
-          }
+          {navs.map(item => {
+            return item.children && item.children.length
+              ? renderSubMenu(item)
+              : renderMenuItem(item);
+          })}
         </Menu>
-
-
       </MainNav>
     </Sider>
   );
-}
+};
 
-export default withRouter(Asidebar)
+export default withRouter(Asidebar);
 
 const MainNav = styled.div`
   z-index: ${LEVEL_10};
@@ -253,7 +251,7 @@ const Brand = styled.a`
   white-space: nowrap;
   line-height: 44px;
   h1 {
-    color: rgba(0,0,0,.85);
+    color: rgba(0, 0, 0, 0.85);
   }
   .ant-layout-sider-collapsed & {
     padding-left: 26px;
@@ -263,6 +261,4 @@ const Brand = styled.a`
   //align-items: center;
   //justify-content: center;
   //cursor: pointer;
-
-
 `;

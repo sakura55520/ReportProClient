@@ -118,9 +118,7 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
     activeKey => {
       const activeTab = tabs.find(v => v.id === activeKey);
       if (activeTab) {
-        history.push(
-          `/vizs/${activeKey}${activeTab.search || ''}`,
-        );
+        history.push(`/vizs/${activeKey}${activeTab.search || ''}`);
       }
       setTimeout(() => {
         dispatchResize();
@@ -139,11 +137,7 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
               resolve: activeKey => {
                 const activeTab = tabs.find(v => v.id === activeKey);
                 if (activeTab) {
-                  history.push(
-                    `/vizs/${activeKey}${
-                      activeTab.search || ''
-                    }`,
-                  );
+                  history.push(`/vizs/${activeKey}${activeTab.search || ''}`);
                 } else {
                   history.push(`/vizs`);
                 }
@@ -176,11 +170,7 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
         resolve: activeKey => {
           const activeTab = tabs.find(v => v.id === activeKey);
           if (activeTab) {
-            history.push(
-              `/vizs/${activeKey}${
-                activeTab.search || ''
-              }`,
-            );
+            history.push(`/vizs/${activeKey}${activeTab.search || ''}`);
           } else {
             history.push(`/vizs`);
           }

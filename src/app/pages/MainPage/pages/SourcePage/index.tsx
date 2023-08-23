@@ -84,10 +84,7 @@ export function SourcePage() {
           handleSliderVisible={handleSliderVisible}
         />
         <DetailPageWrapper className={sliderVisible ? 'close' : ''}>
-          <Route
-            path="/sources/:sourceId"
-            component={SourceDetailPage}
-          />
+          <Route path="/sources/:sourceId" component={SourceDetailPage} />
         </DetailPageWrapper>
         <SaveForm
           formProps={{

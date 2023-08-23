@@ -81,16 +81,21 @@ export const Sidebar = memo(
         isDragging={isDragging}
         width={width}
       >
+        {/* 折叠/展开 */}
         {sliderVisible ? (
           <MenuUnfoldOutlined className="menuUnfoldOutlined" />
         ) : (
           ''
         )}
-        <ListSwitch
-          titles={listTitles}
-          selectedKey={selectedKey}
-          onSelect={switchSelect}
-        />
+
+        {/* 切换 目录/演示 */}
+        {/*<ListSwitch*/}
+        {/*  titles={listTitles}*/}
+        {/*  selectedKey={selectedKey}*/}
+        {/*  onSelect={switchSelect}*/}
+        {/*/>*/}
+
+        {/* 目录 - 所有报表 */}
         <Folders
           sliderVisible={sliderVisible}
           handleSliderVisible={handleSliderVisible}
@@ -98,13 +103,15 @@ export const Sidebar = memo(
           i18nPrefix={i18nPrefix}
           className={classnames({ hidden: selectedKey !== 'folder' })}
         />
-        <Storyboards
-          sliderVisible={sliderVisible}
-          handleSliderVisible={handleSliderVisible}
-          selectedId={vizId}
-          className={classnames({ hidden: selectedKey !== 'presentation' })}
-          i18nPrefix={i18nPrefix}
-        />
+
+        {/* 演示 - 故事板列表 */}
+        {/*<Storyboards*/}
+        {/*  sliderVisible={sliderVisible}*/}
+        {/*  handleSliderVisible={handleSliderVisible}*/}
+        {/*  selectedId={vizId}*/}
+        {/*  className={classnames({ hidden: selectedKey !== 'presentation' })}*/}
+        {/*  i18nPrefix={i18nPrefix}*/}
+        {/*/>*/}
       </Wrapper>
     );
   },

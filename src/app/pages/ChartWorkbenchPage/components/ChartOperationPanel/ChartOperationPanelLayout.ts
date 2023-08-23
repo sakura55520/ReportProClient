@@ -51,7 +51,7 @@ const layoutConfig: IJsonModel = {
       {
         type: 'tabset',
         id: 'config',
-        width: 360,
+        width: 500,
         children: [
           {
             type: 'tab',

@@ -1,8 +1,8 @@
-import type { MenuDataItem } from '../types';
 import {
-  stripQueryStringAndHashFromPath,
   childrenPropsName,
+  stripQueryStringAndHashFromPath,
 } from '../transformRoute/transformRoute';
+import type { MenuDataItem } from '../types';
 
 /**
  * 获取打平的 menuData
@@ -13,7 +13,7 @@ export const getFlatMenus = (
   menuData: MenuDataItem[] = [],
 ): Record<string, MenuDataItem> => {
   let menus: Record<string, MenuDataItem> = {};
-  menuData.forEach((mapItem) => {
+  menuData.forEach(mapItem => {
     const item = { ...mapItem };
     if (!item || !item.key) {
       return;
