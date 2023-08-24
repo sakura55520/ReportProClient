@@ -28,19 +28,16 @@ import {
   DoughnutChart,
   LineChart,
   MingXiTableChart,
-  NormalOutlineMapChart,
   PercentageStackBarChart,
   PercentageStackColumnChart,
   PieChart,
   PivotSheetChart,
   RoseChart,
-  ScatterOutlineMapChart,
   Scorecard,
   StackAreaChart,
   StackBarChart,
   StackColumnChart,
   WaterfallChart,
-  WordCloudChart,
 } from 'app/components/ChartGraph';
 import { IChart } from 'app/types/Chart';
 import { getChartPluginPaths } from 'app/utils/fetch';

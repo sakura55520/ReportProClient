@@ -17,7 +17,6 @@
  */
 
 import {
-  BlockOutlined,
   DashboardOutlined,
   DatabaseOutlined,
   SettingOutlined,
