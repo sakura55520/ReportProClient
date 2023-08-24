@@ -47,7 +47,7 @@ export const initState: WorkbenchState = {
   dataviews: [],
   dataset: {},
   aggregation: true,
-  useSql: true,
+  useSql: false,
   datasetLoading: false,
   chartEditorDownloadPolling: false,
   selectedItems: [],

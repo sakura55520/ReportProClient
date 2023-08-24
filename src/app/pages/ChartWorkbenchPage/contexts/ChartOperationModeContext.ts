@@ -22,7 +22,7 @@ const ChartOperationModeContext = createContext<{
   useSql: string | undefined;
   onChangeSql?: () => void;
 }>({
-  useSql: 'sql',
+  useSql: 'vizs',
   onChangeSql: () => {},
 });
 
