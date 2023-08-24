@@ -8,7 +8,7 @@ interface VersionProps {
 
 export function Version({ version }: VersionProps) {
   const t = useI18NPrefix('global');
-  return null
+  return null;
 }
 
 const Title = styled.h3`

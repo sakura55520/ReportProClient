@@ -207,17 +207,17 @@ const ChartConfigPanel: FC<{
                     key={CONFIG_PANEL_TABS.SETTING}
                   />
                 )}
-                {!isEmptyArray(chartConfig?.interactions) && (
-                  <TabPane
-                    tab={
-                      <span>
-                        <BlockOutlined />
-                        {t('title.interaction')}
-                      </span>
-                    }
-                    key={CONFIG_PANEL_TABS.INTERACTION}
-                  />
-                )}
+                {/*{!isEmptyArray(chartConfig?.interactions) && (*/}
+                {/*  <TabPane*/}
+                {/*    tab={*/}
+                {/*      <span>*/}
+                {/*        <BlockOutlined />*/}
+                {/*        {t('title.interaction')}*/}
+                {/*      </span>*/}
+                {/*    }*/}
+                {/*    key={CONFIG_PANEL_TABS.INTERACTION}*/}
+                {/*  />*/}
+                {/*)}*/}
               </Tabs>
               <Pane selected={tabActiveKey === CONFIG_PANEL_TABS.SQL}>
                 <ChartSqlConfigPanel
@@ -254,17 +254,17 @@ const ChartConfigPanel: FC<{
                   )}
                 />
               </Pane>
-              <Pane selected={tabActiveKey === CONFIG_PANEL_TABS.INTERACTION}>
-                <ChartStyleConfigPanel
-                  i18nPrefix="viz.palette.interaction"
-                  configs={chartConfig?.interactions}
-                  dataConfigs={chartConfig?.datas}
-                  context={{ vizs, dataview }}
-                  onChange={handleConfigChangeByAction(
-                    ChartConfigReducerActionType.INTERACTION,
-                  )}
-                />
-              </Pane>
+              {/*<Pane selected={tabActiveKey === CONFIG_PANEL_TABS.INTERACTION}>*/}
+              {/*  <ChartStyleConfigPanel*/}
+              {/*    i18nPrefix="viz.palette.interaction"*/}
+              {/*    configs={chartConfig?.interactions}*/}
+              {/*    dataConfigs={chartConfig?.datas}*/}
+              {/*    context={{ vizs, dataview }}*/}
+              {/*    onChange={handleConfigChangeByAction(*/}
+              {/*      ChartConfigReducerActionType.INTERACTION,*/}
+              {/*    )}*/}
+              {/*  />*/}
+              {/*</Pane>*/}
             </ConfigBlock>
           </StyledChartDataViewPanel>
         </ChartPaletteContext.Provider>

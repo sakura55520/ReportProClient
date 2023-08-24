@@ -127,9 +127,9 @@ class ChartManager {
       new RoseChart(),
       new BasicFunnelChart(),
       new BasicDoubleYChart(),
-      new WordCloudChart(),
-      new NormalOutlineMapChart(),
-      new ScatterOutlineMapChart(),
+      // new WordCloudChart(),
+      // new NormalOutlineMapChart(),
+      // new ScatterOutlineMapChart(),
       new BasicGaugeChart(),
       new BasicRichText(),
     ];
