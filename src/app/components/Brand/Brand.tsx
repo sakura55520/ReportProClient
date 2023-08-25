@@ -12,7 +12,7 @@ export function Brand() {
   return (
     <Header>
       <img src={logo} alt="logo" />
-      <h1>报表系统</h1>
+      <h1>cReport</h1>
     </Header>
   );
 }
