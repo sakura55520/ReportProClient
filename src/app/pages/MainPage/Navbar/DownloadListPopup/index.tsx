@@ -92,7 +92,7 @@ export const DownloadListPopup: FC<DownloadListPopupProps> = ({
           placement="right"
           {...tooltipProps}
         >
-          <Badge count={downloadableNum}>
+          <Badge size="small" count={downloadableNum} offset={[0, 2]}>
             {renderDom || (
               <CloudDownloadOutlined
                 style={{ fontSize: 20, verticalAlign: -6 }}
