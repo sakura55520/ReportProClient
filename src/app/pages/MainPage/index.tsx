@@ -31,7 +31,7 @@ import {
   useRouteMatch,
 } from 'react-router';
 import styled from 'styled-components/macro';
-import { SPACE_MD } from 'styles/StyleConstants';
+import { SPACE_XS } from 'styles/StyleConstants';
 import { NotFoundPage } from '../NotFoundPage';
 import { StoryEditor } from '../StoryBoardPage/Editor';
 import { StoryPlayer } from '../StoryBoardPage/Player';
@@ -263,7 +263,7 @@ const AppContainer = styled(Layout)`
 
 const Contentbar = styled(Content)`
   display: flex;
-  margin: ${SPACE_MD};
+  margin: ${SPACE_XS};
   > div {
     min-height: 100%;
   }

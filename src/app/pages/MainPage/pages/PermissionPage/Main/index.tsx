@@ -21,7 +21,7 @@ import { memo } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouteMatch } from 'react-router';
 import styled from 'styled-components/macro';
-import { SPACE_LG } from 'styles/StyleConstants';
+import { SPACE_XS } from 'styles/StyleConstants';
 import { ResourceTypes, SubjectTypes, Viewpoints } from '../constants';
 import { ResourcesPermissionSetting } from './ResourcesPermissionSetting';
 import { SubjectPermissionSetting } from './SubjectsPermissionSetting';
@@ -59,7 +59,7 @@ export const Main = memo(() => {
 
 const Wrapper = styled.div`
   flex: 1;
-  padding: ${SPACE_LG};
+  padding: ${SPACE_XS};
   overflow-y: auto;
 
   .ant-card-head {

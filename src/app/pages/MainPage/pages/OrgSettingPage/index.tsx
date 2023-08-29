@@ -169,7 +169,6 @@ export function OrgSettingPage() {
 
 const Wrapper = styled.div`
   flex: 1;
-  padding: ${SPACE_LG};
   overflow-y: auto;
 
   .ant-card {

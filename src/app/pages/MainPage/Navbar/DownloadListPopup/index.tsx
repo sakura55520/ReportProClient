@@ -86,14 +86,18 @@ export const DownloadListPopup: FC<DownloadListPopupProps> = ({
       trigger={['click']}
       placement="rightBottom"
     >
-      <li>
+      <li style={{ marginRight: 5 }}>
         <Tooltip
           title={t('download.title')}
           placement="right"
           {...tooltipProps}
         >
           <Badge count={downloadableNum}>
-            {renderDom || <CloudDownloadOutlined style={{ fontSize: 20 }} />}
+            {renderDom || (
+              <CloudDownloadOutlined
+                style={{ fontSize: 20, verticalAlign: -6 }}
+              />
+            )}
           </Badge>
         </Tooltip>
       </li>

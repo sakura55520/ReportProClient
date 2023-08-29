@@ -305,6 +305,7 @@ const Wrapper = styled.div`
   &.selected {
     position: relative;
     display: block;
+    overflow: auto;
   }
 `;
 

@@ -49,6 +49,7 @@ import {
   SPACE_LG,
   SPACE_MD,
   SPACE_TIMES,
+  SPACE_XS,
 } from 'styles/StyleConstants';
 import { request2 } from 'utils/request';
 import {
@@ -564,7 +565,7 @@ const Wrapper = styled.div`
 
 const Content = styled.div`
   flex: 1;
-  padding: ${SPACE_LG};
+  padding: ${SPACE_XS};
   overflow-y: auto;
 
   .ant-card {

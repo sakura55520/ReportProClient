@@ -412,7 +412,6 @@ export function VariablePage() {
 
 const Wrapper = styled.div`
   flex: 1;
-  padding: ${SPACE_LG};
 
   .ant-card {
     background-color: ${p => p.theme.componentBackground};

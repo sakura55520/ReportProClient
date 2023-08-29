@@ -157,13 +157,13 @@ export const BoardDropdownList: FC<Props> = memo(
             >
               {tg('button.saveAs')}
             </Menu.Item>
-            <Menu.Item
-              key={'addToStory'}
-              onClick={openStoryList}
-              icon={<FileAddOutlined />}
-            >
-              {t('addToStory')}
-            </Menu.Item>
+            {/*<Menu.Item*/}
+            {/*  key={'addToStory'}*/}
+            {/*  onClick={openStoryList}*/}
+            {/*  icon={<FileAddOutlined />}*/}
+            {/*>*/}
+            {/*  {t('addToStory')}*/}
+            {/*</Menu.Item>*/}
             <Menu.Item
               key={'archive'}
               onClick={recycleViz}

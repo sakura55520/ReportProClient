@@ -58,7 +58,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import styled from 'styled-components/macro';
-import { BORDER_RADIUS, SPACE_SM } from 'styles/StyleConstants';
+import { BORDER_RADIUS, SPACE_XS } from 'styles/StyleConstants';
 import { isEmptyArray } from 'utils/object';
 import { urlSearchTransfer } from 'utils/urlSearchTransfer';
 import useDisplayJumpVizDialog from '../hooks/useDisplayJumpVizDialog';
@@ -735,7 +735,7 @@ const PreviewBlock = styled.div`
   flex: 1;
   flex-direction: column;
   height: 100%;
-  padding: ${SPACE_SM} 0 0 ${SPACE_SM};
+  padding: ${SPACE_XS} 0 0 ${SPACE_XS};
   overflow: hidden;
   box-shadow: ${p => p.theme.shadowBlock};
 `;

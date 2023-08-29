@@ -27,7 +27,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory, useRouteMatch } from 'react-router-dom';
 import styled from 'styled-components/macro';
-import { BORDER_RADIUS, SPACE_LG } from 'styles/StyleConstants';
+import { BORDER_RADIUS, SPACE_XS } from 'styles/StyleConstants';
 import { getPasswordValidator } from 'utils/validators';
 import { selectOrgId } from '../../../slice/selectors';
 import { useMemberSlice } from '../slice';
@@ -375,7 +375,7 @@ const Wrapper = styled.div`
 
 const Content = styled.div`
   flex: 1;
-  padding: ${SPACE_LG};
+  padding: ${SPACE_XS};
   overflow-y: auto;
 
   .ant-card {

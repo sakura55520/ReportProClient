@@ -17,7 +17,6 @@
  */
 
 import {
-  BankFilled,
   ExportOutlined,
   FormOutlined,
   GlobalOutlined,
@@ -26,7 +25,7 @@ import {
   ProfileOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import { Layout, Menu, Space, Tooltip } from 'antd';
+import { Layout, Menu, Space } from 'antd';
 import { Avatar, MenuListItem, Popup } from 'app/components';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import {
@@ -57,12 +56,10 @@ import themeSlice from 'styles/theme/slice';
 import { selectThemeKey } from 'styles/theme/slice/selectors';
 import { ThemeKeyType } from 'styles/theme/slice/types';
 import { changeAntdTheme, saveTheme } from 'styles/theme/utils';
-import { TenantManagementMode } from '../../../constants';
 import { downloadFile } from '../../../utils/fetch';
 import { useMainSlice } from '../slice';
 import { DownloadListPopup } from './DownloadListPopup';
 import { ModifyPassword } from './ModifyPassword';
-import { OrganizationList } from './OrganizationList';
 import { Profile } from './Profile';
 import { loadTasks } from './service';
 
@@ -182,25 +179,25 @@ const Headbar = function (props: HeadbarProps) {
               }
             }}
           />
-          {systemInfo?.tenantManagementMode ===
-            TenantManagementMode.Platform && (
-            <Popup
-              content={<OrganizationList />}
-              trigger={['click']}
-              placement="rightBottom"
-              onVisibleChange={organizationListVisibleChange}
-            >
-              <li>
-                <Tooltip title={t('nav.organization.title')} placement="right">
-                  <Avatar
-                    src={`${BASE_RESOURCE_URL}${currentOrganization?.avatar}`}
-                  >
-                    <BankFilled />
-                  </Avatar>
-                </Tooltip>
-              </li>
-            </Popup>
-          )}
+          {/*{systemInfo?.tenantManagementMode ===*/}
+          {/*  TenantManagementMode.Platform && (*/}
+          {/*  <Popup*/}
+          {/*    content={<OrganizationList />}*/}
+          {/*    trigger={['click']}*/}
+          {/*    placement="rightBottom"*/}
+          {/*    onVisibleChange={organizationListVisibleChange}*/}
+          {/*  >*/}
+          {/*    <li>*/}
+          {/*      <Tooltip title={t('nav.organization.title')} placement="right">*/}
+          {/*        <Avatar*/}
+          {/*          src={`${BASE_RESOURCE_URL}${currentOrganization?.avatar}`}*/}
+          {/*        >*/}
+          {/*          <BankFilled />*/}
+          {/*        </Avatar>*/}
+          {/*      </Tooltip>*/}
+          {/*    </li>*/}
+          {/*  </Popup>*/}
+          {/*)}*/}
           <Popup
             content={
               <Menu

@@ -39,7 +39,6 @@ import { BoardActionContext } from '../ActionProvider/BoardActionProvider';
 import { BoardDropdownList } from '../BoardDropdownList/BoardDropdownList';
 import { BoardContext } from '../BoardProvider/BoardProvider';
 import { MockDataPanel } from '../MockDataPanel';
-import SaveToStoryBoard from '../SaveToStoryBoard';
 
 export const TitleHeader: FC = memo(() => {
   const t = useI18NPrefix(`viz.action`);
@@ -118,15 +117,15 @@ export const TitleHeader: FC = memo(() => {
             <Button icon={<MoreOutlined />} />
           </Dropdown>
         )}
-        {!isArchived && allowManage && (
-          <SaveToStoryBoard
-            title={t('addToStory')}
-            orgId={orgId as string}
-            isModalVisible={showSaveToStory}
-            handleOk={saveToStoryOk}
-            handleCancel={() => setShowSaveToStory(false)}
-          ></SaveToStoryBoard>
-        )}
+        {/*{!isArchived && allowManage && (*/}
+        {/*  <SaveToStoryBoard*/}
+        {/*    title={t('addToStory')}*/}
+        {/*    orgId={orgId as string}*/}
+        {/*    isModalVisible={showSaveToStory}*/}
+        {/*    handleOk={saveToStoryOk}*/}
+        {/*    handleCancel={() => setShowSaveToStory(false)}*/}
+        {/*  ></SaveToStoryBoard>*/}
+        {/*)}*/}
         {!isArchived && allowShare && (
           <ShareManageModal
             vizId={boardId as string}

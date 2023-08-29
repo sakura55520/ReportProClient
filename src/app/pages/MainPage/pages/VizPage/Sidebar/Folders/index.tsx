@@ -198,15 +198,13 @@ export const Folders = memo(
             <Button type="primary" ghost onClick={addFolder}>
               {t('folders.folder')}
             </Button>
-            <Button type="primary" onClick={addZone}>
-              {t('folders.zone')}
+            <Button type="primary" onClick={onMenuClick}>
+              {t('folders.dashboard')}
             </Button>
             <Dropdown
               overlay={
                 <Menu>
-                  <Menu.Item onClick={onMenuClick}>
-                    {t('folders.dashboard')}
-                  </Menu.Item>
+                  <Menu.Item onClick={addZone}>{t('folders.zone')}</Menu.Item>
                 </Menu>
               }
               placement="bottomRight"
