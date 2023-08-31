@@ -25,6 +25,7 @@ import {
   getArchivedDatacharts,
 } from '../../slice/thunks';
 import { ArchivedViz, FolderViewModel } from '../../slice/types';
+import { Recycle } from '../Recycle';
 import { FolderTree } from './FolderTree';
 
 interface FoldersProps extends I18NComponentProps {
@@ -237,17 +238,17 @@ export const Folders = memo(
           </ListPane>
 
           {/* 回收站 */}
-          {/*<ListPane key="recycle">*/}
-          {/*  <ListTitle {...titles[1]} />*/}
-          {/*  <Recycle*/}
-          {/*    type="viz"*/}
-          {/*    orgId={orgId}*/}
-          {/*    list={filteredListData}*/}
-          {/*    listLoading={archivedDashboardLoading || archivedDataChartLoading}*/}
-          {/*    selectedId={selectedId}*/}
-          {/*    onInit={recycleInit}*/}
-          {/*  />*/}
-          {/*</ListPane>*/}
+          <ListPane key="recycle">
+            <ListTitle {...titles[1]} />
+            <Recycle
+              type="viz"
+              orgId={orgId}
+              list={filteredListData}
+              listLoading={archivedDashboardLoading || archivedDataChartLoading}
+              selectedId={selectedId}
+              onInit={recycleInit}
+            />
+          </ListPane>
         </ListNavbar>
       </Wrapper>
     );
