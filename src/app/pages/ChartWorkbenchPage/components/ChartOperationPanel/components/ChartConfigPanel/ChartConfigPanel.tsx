@@ -17,6 +17,7 @@
  */
 
 import {
+  BlockOutlined,
   DashboardOutlined,
   DatabaseOutlined,
   SettingOutlined,
@@ -37,7 +38,7 @@ import {
   ChartStyleConfig,
 } from 'app/types/ChartConfig';
 import ChartDataView from 'app/types/ChartDataView';
-import { FC, memo, useContext, useEffect, useState } from 'react';
+import React, { FC, memo, useContext, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import styled from 'styled-components/macro';
 import {
@@ -206,17 +207,17 @@ const ChartConfigPanel: FC<{
                     key={CONFIG_PANEL_TABS.SETTING}
                   />
                 )}
-                {/*{!isEmptyArray(chartConfig?.interactions) && (*/}
-                {/*  <TabPane*/}
-                {/*    tab={*/}
-                {/*      <span>*/}
-                {/*        <BlockOutlined />*/}
-                {/*        {t('title.interaction')}*/}
-                {/*      </span>*/}
-                {/*    }*/}
-                {/*    key={CONFIG_PANEL_TABS.INTERACTION}*/}
-                {/*  />*/}
-                {/*)}*/}
+                {!isEmptyArray(chartConfig?.interactions) && (
+                  <TabPane
+                    tab={
+                      <span>
+                        <BlockOutlined />
+                        {t('title.interaction')}
+                      </span>
+                    }
+                    key={CONFIG_PANEL_TABS.INTERACTION}
+                  />
+                )}
               </Tabs>
               <Pane selected={tabActiveKey === CONFIG_PANEL_TABS.SQL}>
                 <ChartSqlConfigPanel
