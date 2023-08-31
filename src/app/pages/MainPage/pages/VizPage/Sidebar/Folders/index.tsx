@@ -1,5 +1,9 @@
-import { MoreOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Input, Menu, Space } from 'antd';
+import {
+  DeleteOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+} from '@ant-design/icons';
+import { Button, Space } from 'antd';
 import { ListNav, ListPane, ListTitle } from 'app/components';
 import { useDebouncedSearch } from 'app/hooks/useDebouncedSearch';
 import useGetVizIcon from 'app/hooks/useGetVizIcon';
@@ -11,6 +15,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router';
 import styled from 'styled-components/macro';
 import { SPACE, SPACE_MD, SPACE_TIMES, SPACE_XS } from 'styles/StyleConstants';
+import { dispatchResize } from '../../../../../../utils/dispatchResize';
 import { useAddViz } from '../../hooks/useAddViz';
 import { SaveFormContext } from '../../SaveFormContext';
 import {
@@ -128,46 +133,46 @@ export const Folders = memo(
       () => [
         {
           subTitle: t('folders.reportTitle'),
-          // add: {
-          //   items: [
-          //     { key: 'DATACHART', text: t('folders.startAnalysis') },
-          //     { key: 'DASHBOARD', text: t('folders.dashboard') },
-          //     { key: 'FOLDER', text: t('folders.folder') },
-          //     { key: 'TEMPLATE', text: t('folders.template') },
-          //   ],
-          //   callback: add,
-          // },
-          // more: {
-          //   items: [
-          //     {
-          //       key: 'recycle',
-          //       text: t('folders.recycle'),
-          //       prefix: <DeleteOutlined className="icon" />,
-          //     },
-          //     {
-          //       key: 'collapse',
-          //       text: t(sliderVisible ? 'folders.open' : 'folders.close'),
-          //       prefix: sliderVisible ? (
-          //         <MenuUnfoldOutlined className="icon" />
-          //       ) : (
-          //         <MenuFoldOutlined className="icon" />
-          //       ),
-          //     },
-          //   ],
-          //   callback: (key, _, onNext) => {
-          //     switch (key) {
-          //       case 'recycle':
-          //         onNext();
-          //         break;
-          //       case 'collapse':
-          //         handleSliderVisible(!sliderVisible);
-          //         dispatchResize();
-          //         break;
-          //     }
-          //   },
-          // },
-          // search: true,
-          // onSearch: treeSearch,
+          add: {
+            items: [
+              { key: 'DATACHART', text: t('folders.startAnalysis') },
+              { key: 'DASHBOARD', text: t('folders.dashboard') },
+              { key: 'FOLDER', text: t('folders.folder') },
+              { key: 'TEMPLATE', text: t('folders.template') },
+            ],
+            callback: add,
+          },
+          more: {
+            items: [
+              {
+                key: 'recycle',
+                text: t('folders.recycle'),
+                prefix: <DeleteOutlined className="icon" />,
+              },
+              {
+                key: 'collapse',
+                text: t(sliderVisible ? 'folders.open' : 'folders.close'),
+                prefix: sliderVisible ? (
+                  <MenuUnfoldOutlined className="icon" />
+                ) : (
+                  <MenuFoldOutlined className="icon" />
+                ),
+              },
+            ],
+            callback: (key, _, onNext) => {
+              switch (key) {
+                case 'recycle':
+                  onNext();
+                  break;
+                case 'collapse':
+                  handleSliderVisible(!sliderVisible);
+                  dispatchResize();
+                  break;
+              }
+            },
+          },
+          search: true,
+          onSearch: treeSearch,
         },
         {
           key: 'recycle',
@@ -180,15 +185,15 @@ export const Folders = memo(
       [add, treeSearch, listSearch, t, sliderVisible, handleSliderVisible],
     );
 
-    const addFolder = useCallback(() => {
-      add({ key: 'FOLDER' });
-    }, []);
+    // const addFolder = useCallback(() => {
+    //   add({ key: 'FOLDER' });
+    // }, []);
 
-    const addZone = useCallback(() => {
+    const addChart = useCallback(() => {
       add({ key: 'DATACHART' });
     }, []);
 
-    const onMenuClick = useCallback(a => {
+    const addDashBoard = useCallback(a => {
       add({ key: 'DASHBOARD' });
     }, []);
 
@@ -196,34 +201,40 @@ export const Folders = memo(
       <Wrapper>
         <Toolbar>
           <Btns>
-            <Button type="primary" ghost onClick={addFolder}>
-              {t('folders.folder')}
+            <Button type="primary" ghost onClick={addChart}>
+              {t('folders.startAnalysis')}
             </Button>
-            <Button type="primary" onClick={onMenuClick}>
+            <Button type="primary" onClick={addDashBoard}>
               {t('folders.dashboard')}
             </Button>
-            <Dropdown
-              overlay={
-                <Menu>
-                  <Menu.Item onClick={addZone}>{t('folders.zone')}</Menu.Item>
-                </Menu>
-              }
-              placement="bottomRight"
-              arrow
-            >
-              <Button type="link" icon={<MoreOutlined />} />
-            </Dropdown>
+            {/*<Dropdown*/}
+            {/*  overlay={*/}
+            {/*    <Menu>*/}
+            {/*      <Menu.Item onClick={addFolder}>{t('folders.folder')}</Menu.Item>*/}
+            {/*      <Menu.Item onClick={addFolder}>{t('folders.recycle')}</Menu.Item>*/}
+            {/*      <Menu.Item onClick={addFolder}>{t('folders.template')}</Menu.Item>*/}
+            {/*      <Menu.Item onClick={()=>{*/}
+            {/*        handleSliderVisible(!sliderVisible);*/}
+            {/*        dispatchResize();*/}
+            {/*      }}>{t(sliderVisible ? 'folders.open' : 'folders.close')}</Menu.Item>*/}
+            {/*    </Menu>*/}
+            {/*  }*/}
+            {/*  placement="bottomRight"*/}
+            {/*  arrow*/}
+            {/*>*/}
+            {/*  <Button type="link" icon={<MoreOutlined />} />*/}
+            {/*</Dropdown>*/}
           </Btns>
 
-          <Searchbar>
-            <Input
-              className="search-input"
-              prefix={<SearchOutlined className="icon" />}
-              placeholder={t('folders.searchValue')}
-              bordered={false}
-              onChange={treeSearch}
-            />
-          </Searchbar>
+          {/*<Searchbar>*/}
+          {/*  <Input*/}
+          {/*    className="search-input"*/}
+          {/*    prefix={<SearchOutlined className="icon" />}*/}
+          {/*    placeholder={t('folders.searchValue')}*/}
+          {/*    bordered={false}*/}
+          {/*    onChange={treeSearch}*/}
+          {/*  />*/}
+          {/*</Searchbar>*/}
         </Toolbar>
 
         <ListNavbar className={className} defaultActiveKey="list">
