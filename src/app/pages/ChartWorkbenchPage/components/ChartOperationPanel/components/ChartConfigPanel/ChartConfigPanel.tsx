@@ -254,17 +254,17 @@ const ChartConfigPanel: FC<{
                   )}
                 />
               </Pane>
-              {/*<Pane selected={tabActiveKey === CONFIG_PANEL_TABS.INTERACTION}>*/}
-              {/*  <ChartStyleConfigPanel*/}
-              {/*    i18nPrefix="viz.palette.interaction"*/}
-              {/*    configs={chartConfig?.interactions}*/}
-              {/*    dataConfigs={chartConfig?.datas}*/}
-              {/*    context={{ vizs, dataview }}*/}
-              {/*    onChange={handleConfigChangeByAction(*/}
-              {/*      ChartConfigReducerActionType.INTERACTION,*/}
-              {/*    )}*/}
-              {/*  />*/}
-              {/*</Pane>*/}
+              <Pane selected={tabActiveKey === CONFIG_PANEL_TABS.INTERACTION}>
+                <ChartStyleConfigPanel
+                  i18nPrefix="viz.palette.interaction"
+                  configs={chartConfig?.interactions}
+                  dataConfigs={chartConfig?.datas}
+                  context={{ vizs, dataview }}
+                  onChange={handleConfigChangeByAction(
+                    ChartConfigReducerActionType.INTERACTION,
+                  )}
+                />
+              </Pane>
             </ConfigBlock>
           </StyledChartDataViewPanel>
         </ChartPaletteContext.Provider>
