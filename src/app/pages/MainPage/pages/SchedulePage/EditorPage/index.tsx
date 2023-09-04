@@ -25,7 +25,7 @@ import { useRouteMatch } from 'react-router-dom';
 import styled from 'styled-components/macro';
 import { BORDER_RADIUS, SPACE_LG, SPACE_SM } from 'styles/StyleConstants';
 import { getInsertedNodeIndex } from 'utils/utils';
-import { selectIsOrgOwner } from '../../../slice/selectors';
+import { selectIsOrgOwner, selectOrgId } from '../../../slice/selectors';
 import { DEFAULT_VALUES, FileTypes, JobTypes, TimeModes } from '../constants';
 import { useToScheduleDetails } from '../hooks';
 import { SaveFormContext } from '../SaveFormContext';
@@ -81,8 +81,9 @@ export const EditorPage: FC = () => {
   const isArchived = editingSchedule?.status === 0;
   const t = useI18NPrefix('schedule.editor.index');
   const isOwner = useSelector(selectIsOrgOwner);
+  const orgId = useSelector(selectOrgId);
   const { actions } = useScheduleSlice();
-  const { scheduleId, orgId } = params;
+  const { scheduleId } = params;
   const isAdd = useMemo(() => {
     return scheduleId === 'add';
   }, [scheduleId]);
