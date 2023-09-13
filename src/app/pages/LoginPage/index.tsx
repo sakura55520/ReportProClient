@@ -17,7 +17,6 @@
  */
 
 import { LayoutWithBrand } from 'app/components';
-import { Version } from 'app/components/Version';
 import {
   selectLoggedInUser,
   selectLoginLoading,
@@ -28,9 +27,12 @@ import { getOauth2Clients, login } from 'app/slice/thunks';
 import React, { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
+import { getExpired } from 'utils/auth';
+import { LicenseForm } from './LicenseForm';
 import { LoginForm } from './LoginForm';
 
 export function LoginPage() {
+  const expired = !!getExpired(); // 是否授权过期
   const dispatch = useDispatch();
   const history = useHistory();
   const systemInfo = useSelector(selectSystemInfo);
@@ -42,6 +44,22 @@ export function LoginPage() {
     dispatch(getOauth2Clients());
   }, [dispatch]);
 
+  // 提交授权码
+  const onLicense = useCallback(
+    values => {
+      // dispatch(
+      //   login({
+      //     params: values,
+      //     resolve: () => {
+      //       history.replace('/');
+      //     },
+      //   }),
+      // );
+    },
+    [dispatch, history],
+  );
+
+  // 提交登录
   const onLogin = useCallback(
     values => {
       dispatch(
@@ -57,14 +75,18 @@ export function LoginPage() {
   );
   return (
     <LayoutWithBrand>
-      <LoginForm
-        loading={loading}
-        loggedInUser={loggedInUser}
-        oauth2Clients={oauth2Clients}
-        registerEnable={systemInfo?.registerEnable}
-        onLogin={onLogin}
-      />
-      <Version version={systemInfo?.version} />
+      {/* 判断是否授权过期 */}
+      {expired ? (
+        <LicenseForm loading={loading} onLicense={onLicense} />
+      ) : (
+        <LoginForm
+          loading={loading}
+          loggedInUser={loggedInUser}
+          oauth2Clients={oauth2Clients}
+          registerEnable={systemInfo?.registerEnable}
+          onLogin={onLogin}
+        />
+      )}
     </LayoutWithBrand>
   );
 }

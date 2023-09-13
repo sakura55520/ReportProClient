@@ -14,6 +14,10 @@ export function getToken() {
   return Cookies.get(StorageKeys.AuthorizationToken);
 }
 
+export function getExpired() {
+  return Cookies.get(StorageKeys.AuthorizationExpired);
+}
+
 export function setToken(token: string) {
   Cookies.set(StorageKeys.AuthorizationToken, token, {
     expires: new Date(new Date().getTime() + tokenExpiration),

@@ -24,7 +24,7 @@ import {
   SettingOutlined,
 } from '@ant-design/icons';
 import { Layout, Menu } from 'antd';
-import logo from 'app/assets/images/logo.svg';
+import logo from 'app/assets/images/logo.png';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import { selectOrgId } from 'app/pages/MainPage/slice/selectors';
 import { useEffect, useMemo, useState } from 'react';
@@ -208,8 +208,8 @@ const Asidebar = function (props: AsidebarProps) {
     <Sider trigger={null} collapsible collapsed={collapsed} theme="light">
       <MainNav>
         <Brand href="/">
-          <img src={logo} width="28" alt="cReport" />
-          {collapsed ? '' : <h1>cReport</h1>}
+          <img src={logo} alt="cReport" height={44} />
+          {/*{collapsed ? '' : <h1>cReport</h1>}*/}
         </Brand>
 
         <Menu
@@ -244,16 +244,10 @@ const MainNav = styled.div`
 `;
 const Brand = styled.a`
   display: flex;
-  gap: 6px;
-  align-content: center;
-  height: 44px;
-  padding-left: 16px;
-  line-height: 44px;
-  white-space: nowrap;
-  h1 {
-    color: rgba(0, 0, 0, 0.85);
-  }
+  align-items: center;
+  height: 48px;
+  padding-left: 13px;
   .ant-layout-sider-collapsed & {
-    padding-left: 26px;
+    padding-left: 21px;
   }
 `;

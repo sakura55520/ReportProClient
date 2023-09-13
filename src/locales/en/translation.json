@@ -88,15 +88,18 @@
     "initialize": "Initialize"
   },
   "login": {
-    "username": "Username / Email",
+    "username": "Username",
     "password": "Password",
+    "remember": "Remember the password",
     "login": "Log in",
     "register": "Sign up for an account",
     "forgotPassword": "Can't log in?",
     "authTitle": "OR",
     "alreadyLoggedIn": "Your account is already logged in",
     "enter": "Click to enter",
-    "switch": "Switch account"
+    "switch": "Switch account",
+    "license": "Please input activation code",
+    "ok": "activate"
   },
   "register": {
     "sendSuccess": "Email sent successfully",

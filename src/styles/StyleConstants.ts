@@ -45,7 +45,7 @@ export const WHITE = '#FFFFFF';
 export const G10 = '#F5F8FA';
 export const G20 = '#EFF2F5';
 export const G30 = '#E4E6EF';
-export const G40 = '#B5B5C3';
+export const G40 = '#DDDDDD';
 export const G50 = '#A1A5B7';
 export const G60 = '#7E8299';
 export const G70 = '#5E6278';
@@ -109,4 +109,4 @@ export const FONT_WEIGHT_BOLD = 600;
 
 // border
 
-export const BORDER_RADIUS = '4px';
+export const BORDER_RADIUS = '6px';

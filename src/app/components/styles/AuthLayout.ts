@@ -30,15 +30,14 @@ import {
 } from 'styles/StyleConstants';
 
 export const Form = styled.div`
-  width: ${SPACE_TIMES(100)};
-  padding: ${SPACE_XL} ${SPACE_XL} ${SPACE_TIMES(8)};
-  margin-top: ${SPACE_TIMES(10)};
+  width: 460px;
+  padding: 50px 60px 65px;
   background-color: ${p => p.theme.componentBackground};
   border-radius: ${BORDER_RADIUS};
-  box-shadow: ${p => p.theme.shadowSider};
+  box-shadow: 0px 0px 8px 0px rgba(54, 78, 212, 0.2);
 
   .ant-form-item {
-    margin-bottom: ${SPACE_XL};
+    margin-bottom: 24px;
 
     &.last {
       margin-bottom: 0;
@@ -49,26 +48,35 @@ export const Form = styled.div`
     margin-bottom: ${SPACE_XS};
   }
 
+  .ant-input-affix-wrapper {
+    height: 44px;
+  }
+
+  input {
+    color: #fff;
+    background: transparent;
+    transition: color 1111111111s ease-out 1111111111s,
+      background-color 111111111111s ease-out 1111111111s;
+  }
+
+  .ant-input-prefix {
+    margin-right: 8px;
+  }
+
   .ant-input,
   .ant-input-affix-wrapper {
     color: ${p => p.theme.textColorSnd};
-    background-color: ${p => p.theme.bodyBackground};
-    border-color: ${p => p.theme.bodyBackground};
+    border-color: ${p => p.theme.borderColorBase};
 
     &:hover,
     &:focus {
-      border-color: ${p => p.theme.bodyBackground};
+      border-color: ${p => p.theme.borderColorBase};
       box-shadow: none;
-    }
-
-    &:focus {
-      background-color: ${p => p.theme.emphasisBackground};
     }
   }
 
   .ant-input-affix-wrapper:focus,
   .ant-input-affix-wrapper-focused {
-    background-color: ${p => p.theme.emphasisBackground};
     box-shadow: none;
   }
 `;

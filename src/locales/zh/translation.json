@@ -88,15 +88,18 @@
     "initialize": "初始化"
   },
   "login": {
-    "username": "用户名 / 邮箱",
+    "username": "用户名",
     "password": "密码",
+    "remember": "记住密码",
     "login": "登录",
     "register": "注册新账号",
     "forgotPassword": "忘记密码？",
     "authTitle": "第三方登录",
     "alreadyLoggedIn": "账号已登录",
     "enter": "点击进入",
-    "switch": "切换账号"
+    "switch": "切换账号",
+    "license": "请输入软件授权激活码",
+    "ok": "确认"
   },
   "register": {
     "sendSuccess": "发送成功",
