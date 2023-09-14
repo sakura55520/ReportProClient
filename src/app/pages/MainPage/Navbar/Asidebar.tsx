@@ -208,11 +208,10 @@ const Asidebar = function (props: AsidebarProps) {
     <Sider trigger={null} collapsible collapsed={collapsed} theme="light">
       <MainNav>
         <Brand href="/">
-          <img src={logo} alt="cReport" height={44} />
-          {/*{collapsed ? '' : <h1>cReport</h1>}*/}
+          <img src={logo} alt="C-report" height={40} />
         </Brand>
 
-        <Menu
+        <MenuBar
           mode="inline"
           inlineCollapsed={collapsed}
           selectedKeys={menu.openKeys}
@@ -225,7 +224,7 @@ const Asidebar = function (props: AsidebarProps) {
               ? renderSubMenu(item)
               : renderMenuItem(item);
           })}
-        </Menu>
+        </MenuBar>
       </MainNav>
     </Sider>
   );
@@ -233,6 +232,9 @@ const Asidebar = function (props: AsidebarProps) {
 
 export default withRouter(Asidebar);
 
+const MenuBar = styled(Menu)`
+  margin-top: -4px;
+`;
 const MainNav = styled.div`
   z-index: ${LEVEL_10};
   display: flex;
@@ -248,6 +250,6 @@ const Brand = styled.a`
   height: 48px;
   padding-left: 13px;
   .ant-layout-sider-collapsed & {
-    padding-left: 21px;
+    padding-left: 22px;
   }
 `;
