@@ -83,6 +83,9 @@ export const SetupForm: FC<RegisterFormProps> = ({ loading }) => {
         <Form.Item name="name">
           <Input placeholder={t('name')} size="large" />
         </Form.Item>
+        <Form.Item name="name">
+          <Input placeholder={t('license')} size="large" required />
+        </Form.Item>
         <Form.Item className="last" shouldUpdate>
           {() => (
             <Button

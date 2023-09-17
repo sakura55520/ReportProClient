@@ -41,6 +41,7 @@ export interface User {
   description: string;
   orgOwner?: boolean;
   timezone?: string;
+  license?: string;
 }
 
 export interface SystemInfo {
@@ -64,6 +65,7 @@ export interface SetupParams {
     username: string;
     password: string;
     name?: string;
+    license?: string;
   };
   resolve: () => void;
 }

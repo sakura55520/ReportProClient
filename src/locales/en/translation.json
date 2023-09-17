@@ -207,6 +207,9 @@
       "orgSettings": {
         "title": "Organization Settings"
       },
+      "licenseSettings": {
+        "title": "License Settings"
+      },
       "resourceMigration": {
         "title": "Resource Migration"
       },
@@ -1709,6 +1712,14 @@
     "cancel": "Cancel",
     "delete": "Delete",
     "enterOrgName": "Enter organization name to delete"
+  },
+  "licenseSetting": {
+    "info": "Info",
+    "name": "Name",
+    "description": "Description",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "license": "License"
   },
   "confirmInvite": {
     "join": "Join successful",

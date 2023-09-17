@@ -42,7 +42,7 @@ export const setup = createAsyncThunk<boolean, SetupParams>(
     const { data } = await request2<boolean>({
       url: '/sys/setup',
       method: 'POST',
-      data: { user: params },
+      data: { user: params, license: params?.license },
     });
     resolve();
     return data;
