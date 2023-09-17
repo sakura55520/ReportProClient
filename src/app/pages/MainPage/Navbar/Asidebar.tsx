@@ -208,7 +208,7 @@ const Asidebar = function (props: AsidebarProps) {
     <Sider trigger={null} collapsible collapsed={collapsed} theme="light">
       <MainNav>
         <Brand href="/">
-          <img src={logo} alt="C-report" height={40} />
+          <img src={logo} alt="C-Report" height={40} />
         </Brand>
 
         <MenuBar

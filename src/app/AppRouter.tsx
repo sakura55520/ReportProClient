@@ -67,11 +67,11 @@ export function AppRouter() {
     <ConfigProvider locale={antdLocales[i18n.language]}>
       <BrowserRouter>
         <Helmet
-          titleTemplate="%s - C-report"
-          defaultTitle="C-report"
+          titleTemplate="%s - C-Report"
+          defaultTitle="C-Report"
           htmlAttributes={{ lang: i18n.language }}
         >
-          <meta name="description" content="C-report" />
+          <meta name="description" content="C-Report" />
         </Helmet>
         <Switch>
           <Route path="/setup" component={LazySetupPage} />

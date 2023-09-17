@@ -113,7 +113,7 @@ export function LoginForm({
           <Form form={form} onFinish={onLogin}>
             <LoginTitle>
               用户登录
-              <span>Log into C-report</span>
+              <span>Log into C-Report</span>
             </LoginTitle>
             <Form.Item
               name="username"
