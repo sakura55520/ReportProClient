@@ -44,6 +44,11 @@ export const selectCurrentOrganization = createSelector(
   (organizations, orgId) => organizations.find(({ id }) => id === orgId),
 );
 
+export const selectCurrentLicense = createSelector(
+  [selectDomain],
+  mainState => mainState.isOwner,
+);
+
 export const selectIsOrgOwner = createSelector(
   [selectDomain],
   mainState => mainState.isOwner,
@@ -85,6 +90,11 @@ export const selectDataProviderDatabaseListLoading = createSelector(
 );
 
 export const selectSaveOrganizationLoading = createSelector(
+  [selectDomain],
+  mainState => mainState.saveOrganizationLoading,
+);
+
+export const selectSaveLicenseLoading = createSelector(
   [selectDomain],
   mainState => mainState.saveOrganizationLoading,
 );

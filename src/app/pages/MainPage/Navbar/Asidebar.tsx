@@ -18,6 +18,7 @@
 
 import {
   ExportOutlined,
+  FileTextOutlined,
   FunctionOutlined,
   SafetyCertificateFilled,
   SettingFilled,
@@ -128,6 +129,12 @@ const Asidebar = function (props: AsidebarProps) {
             name: `/settings/orgSettings`,
             title: t('subNavs.orgSettings.title'),
             icon: <SettingOutlined />,
+            module: ResourceTypes.Manager,
+          },
+          {
+            name: `/settings/licenseSettings`,
+            title: t('subNavs.licenseSettings.title'),
+            icon: <FileTextOutlined />,
             module: ResourceTypes.Manager,
           },
           {

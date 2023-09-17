@@ -40,6 +40,7 @@ import { Background } from './Background';
 import Asidebar from './Navbar/Asidebar';
 import Headbar from './Navbar/Headbar';
 import { ConfirmInvitePage } from './pages/ConfirmInvitePage';
+import { LicenseSettingPage } from './pages/LicenseSettingPage';
 import { MemberPage } from './pages/MemberPage';
 import { OrgSettingPage } from './pages/OrgSettingPage';
 import { PermissionPage } from './pages/PermissionPage';
@@ -232,6 +233,14 @@ export function MainPage() {
                 render={() => (
                   <AccessRoute module={ResourceTypes.Manager}>
                     <OrgSettingPage />
+                  </AccessRoute>
+                )}
+              />
+              <Route
+                path="/settings/licenseSettings"
+                render={() => (
+                  <AccessRoute module={ResourceTypes.Manager}>
+                    <LicenseSettingPage />
                   </AccessRoute>
                 )}
               />

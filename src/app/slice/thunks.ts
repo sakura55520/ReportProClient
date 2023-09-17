@@ -24,6 +24,7 @@ import { errorHandle } from 'utils/utils';
 import { appActions } from '.';
 import {
   ChangeLicense,
+  ChangeLicenseParams,
   LoginParams,
   LogoutParams,
   ModifyPasswordParams,
@@ -80,11 +81,31 @@ export const changeLicense = createAsyncThunk<ChangeLicense, LoginParams>(
       method: 'POST',
       data: params,
     });
-    localStorage.setItem(StorageKeys.LoggedInUser, JSON.stringify(data));
     resolve();
     return data;
   },
 );
+
+export const changeLoginedLicense = createAsyncThunk<
+  ChangeLicenseParams,
+  ChangeLicenseParams
+>('app/login', async ({ license, resolve, reject }) => {
+  const { data } = await request2<ChangeLicenseParams>(
+    {
+      url: '/licenses/change',
+      method: 'POST',
+      data: { license },
+    },
+    undefined,
+    {
+      onRejected(error) {
+        reject();
+      },
+    },
+  );
+  resolve();
+  return data;
+});
 
 export const login = createAsyncThunk<User, LoginParams>(
   'app/login',

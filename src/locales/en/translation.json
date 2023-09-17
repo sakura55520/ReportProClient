@@ -6,6 +6,7 @@
     "title": {
       "action": "Action"
     },
+    "fail": "Fail",
     "version": "Version",
     "button": {
       "create": "Create",

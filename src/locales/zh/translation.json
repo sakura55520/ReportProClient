@@ -6,6 +6,7 @@
     "title": {
       "action": "操作"
     },
+    "fail": "失败",
     "version": "版本",
     "button": {
       "create": "新建",

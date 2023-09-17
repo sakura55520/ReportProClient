@@ -78,6 +78,12 @@ export interface LoginParams {
   resolve: () => void;
 }
 
+export interface ChangeLicenseParams {
+  license: string;
+  resolve: () => void;
+  reject: () => void;
+}
+
 export interface UserInfoByTokenParams {
   token: string;
   resolve: () => void;

@@ -1,85 +1,49 @@
-import { Button, Card, Form, Input, message, Upload } from 'antd';
-import { Avatar } from 'app/components';
+import { Button, Card, Form, Input, message } from 'antd';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
-import { fetchCheckName } from 'app/utils/fetch';
-import debounce from 'debounce-promise';
-import {
-  BASE_API_URL,
-  BASE_RESOURCE_URL,
-  DEFAULT_DEBOUNCE_WAIT,
-} from 'globalConstants';
 import { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components/macro';
-import {
-  BORDER_RADIUS,
-  SPACE_LG,
-  SPACE_MD,
-  SPACE_UNIT,
-} from 'styles/StyleConstants';
-import { APIResponse } from 'types';
-import { getToken } from 'utils/auth';
+import { BORDER_RADIUS, SPACE_LG, SPACE_MD } from 'styles/StyleConstants';
+import { changeLoginedLicense } from '../../../../slice/thunks';
 import { useMainSlice } from '../../slice';
 import {
-  selectCurrentOrganization,
-  selectSaveOrganizationLoading,
+  selectCurrentLicense,
+  selectSaveLicenseLoading,
 } from '../../slice/selectors';
-import { editOrganization } from '../../slice/thunks';
-import { DeleteConfirm } from './DeleteConfirm';
 
-export function OrgSettingPage() {
+export function LicenseSettingPage() {
   const [deleteConfirmVisible, setDeleteConfirmVisible] = useState(false);
   const { actions } = useMainSlice();
   const [avatarLoading, setAvatarLoading] = useState(false);
   const dispatch = useDispatch();
-  const currentOrganization = useSelector(selectCurrentOrganization);
-  const saveOrganizationLoading = useSelector(selectSaveOrganizationLoading);
+  const currentLicense = useSelector(selectCurrentLicense);
+  const saveLicenseLoading = useSelector(selectSaveLicenseLoading);
   const [form] = Form.useForm();
-  const t = useI18NPrefix('orgSetting');
+  const t = useI18NPrefix('licenseSetting');
   const tg = useI18NPrefix('global');
 
   useEffect(() => {
-    if (currentOrganization) {
-      form.setFieldsValue(currentOrganization);
+    if (currentLicense) {
+      form.setFieldsValue(currentLicense);
     }
-  }, [form, currentOrganization]);
-
-  const avatarChange = useCallback(
-    ({ file }) => {
-      if (file.status === 'done') {
-        const response = file.response as APIResponse<string>;
-        if (response.success) {
-          dispatch(actions.setCurrentOrganizationAvatar(response.data));
-        }
-        setAvatarLoading(false);
-      } else {
-        setAvatarLoading(true);
-      }
-    },
-    [dispatch, actions],
-  );
+  }, [form, currentLicense]);
 
   const save = useCallback(
     values => {
       dispatch(
-        editOrganization({
-          organization: { id: currentOrganization?.id, ...values },
+        changeLoginedLicense({
+          license: values.license,
           resolve: () => {
             message.success(tg('operation.updateSuccess'));
+          },
+          reject: () => {
+            message.error(tg('fail'));
           },
         }),
       );
     },
-    [dispatch, currentOrganization, tg],
+    [dispatch, tg],
   );
-
-  const showDeleteConfirm = useCallback(() => {
-    setDeleteConfirmVisible(true);
-  }, []);
-
-  const hideDeleteConfirm = useCallback(() => {
-    setDeleteConfirmVisible(false);
-  }, []);
 
   return (
     <Wrapper>
@@ -92,76 +56,19 @@ export function OrgSettingPage() {
           wrapperCol={{ span: 16 }}
           onFinish={save}
         >
-          <Form.Item label={t('avatar')} className="avatar">
-            <Avatar
-              size={SPACE_UNIT * 20}
-              src={`${BASE_RESOURCE_URL}${currentOrganization?.avatar}`}
-            >
-              {currentOrganization?.name.substr(0, 1).toUpperCase()}
-            </Avatar>
-          </Form.Item>
-          <Form.Item label=" " colon={false}>
-            <Upload
-              accept=".jpg,.jpeg,.png,.gif"
-              method="post"
-              action={`${BASE_API_URL}/files/org/avatar?orgId=${currentOrganization?.id}`}
-              headers={{ authorization: getToken()! }}
-              className="uploader"
-              showUploadList={false}
-              onChange={avatarChange}
-            >
-              <Button type="link" loading={avatarLoading}>
-                {t('clickToUpload')}
-              </Button>
-            </Upload>
-          </Form.Item>
-          <Form.Item
-            name="name"
-            label={t('name')}
-            getValueFromEvent={event => event.target.value?.trim()}
-            rules={[
-              {
-                required: true,
-                message: `${t('name')}${tg('validation.required')}`,
-              },
-              {
-                validator: debounce((_, value) => {
-                  if (value === currentOrganization?.name) {
-                    return Promise.resolve();
-                  }
-                  const data = { name: value };
-                  return fetchCheckName('orgs', data);
-                }, DEFAULT_DEBOUNCE_WAIT),
-              },
-            ]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item name="description" label={t('description')}>
+          <Form.Item required name="license" label={t('license')}>
             <Input.TextArea autoSize={{ minRows: 4, maxRows: 8 }} />
           </Form.Item>
           <Form.Item label=" " colon={false}>
             <Button
               type="primary"
               htmlType="submit"
-              loading={saveOrganizationLoading}
+              loading={saveLicenseLoading}
             >
               {tg('button.save')}
             </Button>
           </Form.Item>
         </Form>
-      </Card>
-      <Card title={t('deleteOrg')}>
-        <h4 className="notice">{t('deleteOrgDesc')}</h4>
-        <Button danger onClick={showDeleteConfirm}>
-          {t('deleteOrg')}
-        </Button>
-        <DeleteConfirm
-          width={480}
-          title={t('deleteOrg')}
-          visible={deleteConfirmVisible}
-          onCancel={hideDeleteConfirm}
-        />
       </Card>
     </Wrapper>
   );
