@@ -23,9 +23,11 @@ import { request2 } from 'utils/request';
 import { errorHandle } from 'utils/utils';
 import { appActions } from '.';
 import {
+  ChangeLicense,
   LoginParams,
   LogoutParams,
   ModifyPasswordParams,
+  NotExpireInfoByTokenParams,
   RegisterParams,
   SaveProfileParams,
   SetupParams,
@@ -42,6 +44,43 @@ export const setup = createAsyncThunk<boolean, SetupParams>(
       method: 'POST',
       data: { user: params },
     });
+    resolve();
+    return data;
+  },
+);
+
+export const getNotExpireInfoByToken = createAsyncThunk<
+  void,
+  NotExpireInfoByTokenParams
+>('app/setup', async ({ notExpire, resolve, reject }) => {
+  // setToken(token);
+  const { data } = await request2<void>(
+    {
+      url: '/licenses/notExpire',
+      method: 'GET',
+    },
+    undefined,
+    {
+      onRejected(error) {
+        reject();
+        removeToken();
+      },
+    },
+  );
+  localStorage.setItem(StorageKeys.LoggedInUser, JSON.stringify(data));
+  resolve();
+  return data;
+});
+
+export const changeLicense = createAsyncThunk<ChangeLicense, LoginParams>(
+  'app/login',
+  async ({ params, resolve }) => {
+    const { data } = await request2<ChangeLicense>({
+      url: '/licenses/change',
+      method: 'POST',
+      data: params,
+    });
+    localStorage.setItem(StorageKeys.LoggedInUser, JSON.stringify(data));
     resolve();
     return data;
   },

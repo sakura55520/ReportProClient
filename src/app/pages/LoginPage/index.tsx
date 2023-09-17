@@ -23,7 +23,7 @@ import {
   selectOauth2Clients,
   selectSystemInfo,
 } from 'app/slice/selectors';
-import { getOauth2Clients, login } from 'app/slice/thunks';
+import { changeLicense, getOauth2Clients, login } from 'app/slice/thunks';
 import React, { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
@@ -47,14 +47,14 @@ export function LoginPage() {
   // 提交授权码
   const onLicense = useCallback(
     values => {
-      // dispatch(
-      //   login({
-      //     params: values,
-      //     resolve: () => {
-      //       history.replace('/');
-      //     },
-      //   }),
-      // );
+      dispatch(
+        changeLicense({
+          params: values,
+          resolve: () => {
+            history.replace('/');
+          },
+        }),
+      );
     },
     [dispatch, history],
   );

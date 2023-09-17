@@ -28,6 +28,10 @@ export interface AppState {
   oauth2Clients: Array<{ name: string; value: string }>;
 }
 
+export interface ChangeLicense {
+  license: string;
+}
+
 export interface User {
   id: string;
   username: string;
@@ -74,6 +78,12 @@ export interface LoginParams {
 
 export interface UserInfoByTokenParams {
   token: string;
+  resolve: () => void;
+  reject: () => void;
+}
+
+export interface NotExpireInfoByTokenParams {
+  notExpire: boolean;
   resolve: () => void;
   reject: () => void;
 }
