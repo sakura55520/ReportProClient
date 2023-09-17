@@ -160,6 +160,10 @@
           "failed": "Failed"
         }
       },
+      "license": {
+        "messages": "License Messages",
+        "title": "License Messages List"
+      },
       "organization": {
         "title": "Organizations",
         "create": "Create organization",

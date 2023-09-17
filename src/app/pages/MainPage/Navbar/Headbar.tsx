@@ -31,6 +31,7 @@ import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import {
   selectCurrentOrganization,
   selectDownloadPolling,
+  selectLicenseNoticePolling,
   selectOrganizationListLoading,
 } from 'app/pages/MainPage/slice/selectors';
 import { getOrganizations } from 'app/pages/MainPage/slice/thunks';
@@ -59,9 +60,10 @@ import { changeAntdTheme, saveTheme } from 'styles/theme/utils';
 import { downloadFile } from '../../../utils/fetch';
 import { useMainSlice } from '../slice';
 import { DownloadListPopup } from './DownloadListPopup';
+import { LicenseListPopup } from './LicenseListPopup';
 import { ModifyPassword } from './ModifyPassword';
 import { Profile } from './Profile';
-import { loadTasks } from './service';
+import { loadLicenseNotices, loadTasks } from './service';
 
 const { Header } = Layout;
 
@@ -80,6 +82,7 @@ const Headbar = function (props: HeadbarProps) {
   const loggedInUser = useSelector(selectLoggedInUser);
   const organizationListLoading = useSelector(selectOrganizationListLoading);
   const downloadPolling = useSelector(selectDownloadPolling);
+  const licenseNoticePolling = useSelector(selectLicenseNoticePolling);
   const themeKey = useSelector(selectThemeKey);
   const lang = getLang();
   const dispatch = useDispatch();
@@ -149,6 +152,7 @@ const Headbar = function (props: HeadbarProps) {
   const onSetPolling = useCallback(
     (polling: boolean) => {
       dispatch(actions.setDownloadPolling(polling));
+      dispatch(actions.setLicenseNoticePolling(polling));
     },
     [dispatch, actions],
   );
@@ -167,6 +171,22 @@ const Headbar = function (props: HeadbarProps) {
 
       <div>
         <Space>
+          <LicenseListPopup
+            polling={licenseNoticePolling}
+            setPolling={onSetPolling}
+            onLoadTasks={loadLicenseNotices}
+            onLicenseFile={
+              () => {
+                alert('onLicenseFile');
+              }
+              // if (item.id) {
+              //   downloadFile(item.id).then(() => {
+              //     dispatch(actions.setDownloadPolling(true));
+              //   });
+              // }
+            }
+          />
+
           <DownloadListPopup
             polling={downloadPolling}
             setPolling={onSetPolling}

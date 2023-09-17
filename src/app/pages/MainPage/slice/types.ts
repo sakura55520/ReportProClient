@@ -19,6 +19,7 @@
 import { TreeDataNode } from 'antd';
 import { UserSettingTypes } from '../constants';
 import { PermissionLevels } from '../pages/PermissionPage/constants';
+
 export interface MainState {
   userSettings: undefined | UserSetting[];
   organizations: Organization[];
@@ -36,6 +37,7 @@ export interface MainState {
   deleteOrganizationLoading: boolean;
   initializationError: boolean;
   downloadPolling: boolean;
+  licenseNoticePolling: boolean;
 }
 
 export interface DownloadManagement {
@@ -48,6 +50,10 @@ export interface DownloadTask {
   status: number;
   path: string;
   name: string;
+}
+
+export interface LicenseTask {
+  message: string;
 }
 
 export interface Organization {
@@ -149,6 +155,14 @@ export enum DownloadTaskState {
   DOWNLOADED = 2,
   FAILED = -1,
 }
+
+export enum LicenseTaskState {
+  CREATED = 0,
+  DONE = 1,
+  DOWNLOADED = 2,
+  FAILED = -1,
+}
+
 export interface LocalTreeDataNode extends TreeDataNode {
   index?: number | null;
   isFolder?: boolean;

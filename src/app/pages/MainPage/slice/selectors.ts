@@ -22,6 +22,8 @@ import { initialState } from '.';
 
 const selectDomain = (state: RootState) => state.main || initialState;
 
+const liecenseNoticeDomain = (state: RootState) => state.main || initialState;
+
 export const selectOrganizations = createSelector(
   [selectDomain],
   mainState => mainState.organizations,
@@ -105,4 +107,9 @@ export const selectInitializationError = createSelector(
 export const selectDownloadPolling = createSelector(
   [selectDomain],
   mainState => mainState.downloadPolling,
+);
+
+export const selectLicenseNoticePolling = createSelector(
+  [liecenseNoticeDomain],
+  mainState => mainState.licenseNoticePolling,
 );

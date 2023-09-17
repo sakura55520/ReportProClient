@@ -59,6 +59,7 @@ export const initialState: MainState = {
   deleteOrganizationLoading: false,
   initializationError: false,
   downloadPolling: false,
+  licenseNoticePolling: false,
 };
 
 const slice = createSlice({
@@ -121,6 +122,9 @@ const slice = createSlice({
     },
     setDownloadPolling(state, { payload }: PayloadAction<boolean>) {
       state.downloadPolling = payload;
+    },
+    setLicenseNoticePolling(state, { payload }: PayloadAction<boolean>) {
+      state.licenseNoticePolling = payload;
     },
   },
   extraReducers: builder => {

@@ -160,6 +160,10 @@
           "failed": "已失败"
         }
       },
+      "license": {
+        "messages": "证书通知",
+        "title": "证书消息列表"
+      },
       "organization": {
         "title": "组织列表",
         "create": "新建组织",
