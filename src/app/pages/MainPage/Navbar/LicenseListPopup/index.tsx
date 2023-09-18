@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { NotificationOutlined } from '@ant-design/icons';
+import { FileTextOutlined } from '@ant-design/icons';
 import { Badge, Tooltip, TooltipProps } from 'antd';
 import { Popup } from 'app/components';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
@@ -101,9 +101,7 @@ export const LicenseListPopup: FC<LicenseListPopupProps> = ({
         >
           <Badge size="small" count={notificationCount} offset={[0, 2]}>
             {renderDom || (
-              <NotificationOutlined
-                style={{ fontSize: 20, verticalAlign: -6 }}
-              />
+              <FileTextOutlined style={{ fontSize: 20, verticalAlign: -6 }} />
             )}
           </Badge>
         </Tooltip>
