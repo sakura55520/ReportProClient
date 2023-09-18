@@ -176,9 +176,7 @@ const Headbar = function (props: HeadbarProps) {
             setPolling={onSetPolling}
             onLoadTasks={loadLicenseNotices}
             onLicenseFile={
-              () => {
-                alert('onLicenseFile');
-              }
+              () => {}
               // if (item.id) {
               //   downloadFile(item.id).then(() => {
               //     dispatch(actions.setDownloadPolling(true));

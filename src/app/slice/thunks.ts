@@ -74,7 +74,7 @@ export const getNotExpireInfoByToken = createAsyncThunk<
 });
 
 export const changeLicense = createAsyncThunk<ChangeLicense, LoginParams>(
-  'app/login',
+  'app/license',
   async ({ params, resolve }) => {
     const { data } = await request2<ChangeLicense>({
       url: '/licenses/change',
@@ -86,26 +86,17 @@ export const changeLicense = createAsyncThunk<ChangeLicense, LoginParams>(
   },
 );
 
-export const changeLoginedLicense = createAsyncThunk<
-  ChangeLicenseParams,
-  ChangeLicenseParams
->('app/login', async ({ license, resolve, reject }) => {
-  const { data } = await request2<ChangeLicenseParams>(
-    {
+export const changeLoginedLicense = createAsyncThunk<any, ChangeLicenseParams>(
+  'app/changeLoginedLicense',
+  async ({ license, resolve, reject }) => {
+    const { message } = await request2<any>({
       url: '/licenses/change',
       method: 'POST',
       data: { license },
-    },
-    undefined,
-    {
-      onRejected(error) {
-        reject();
-      },
-    },
-  );
-  resolve();
-  return data;
-});
+    });
+    return message;
+  },
+);
 
 export const login = createAsyncThunk<User, LoginParams>(
   'app/login',
