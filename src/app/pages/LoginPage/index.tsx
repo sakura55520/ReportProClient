@@ -23,7 +23,11 @@ import {
   selectOauth2Clients,
   selectSystemInfo,
 } from 'app/slice/selectors';
-import { changeLicense, getOauth2Clients, login } from 'app/slice/thunks';
+import {
+  getOauth2Clients,
+  login,
+  skipLoginChangeLicense,
+} from 'app/slice/thunks';
 import React, { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
@@ -48,11 +52,12 @@ export function LoginPage() {
   const onLicense = useCallback(
     values => {
       dispatch(
-        changeLicense({
+        skipLoginChangeLicense({
           params: values,
           resolve: () => {
             history.replace('/');
           },
+          reject: () => {},
         }),
       );
     },

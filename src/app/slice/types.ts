@@ -79,7 +79,9 @@ export interface LoginParams {
 }
 
 export interface ChangeLicenseParams {
-  license: string;
+  params: {
+    license: string;
+  };
   resolve: () => void;
   reject: () => void;
 }

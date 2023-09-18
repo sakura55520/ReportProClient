@@ -32,7 +32,7 @@ export function LicenseSettingPage() {
     values => {
       dispatch(
         changeLoginedLicense({
-          license: values.license,
+          params: values,
           resolve: () => {
             message.success(tg('operation.updateSuccess'));
           },
