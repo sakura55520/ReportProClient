@@ -64,11 +64,9 @@ export const getNotExpireInfoByToken = createAsyncThunk<
     {
       onRejected(error) {
         reject();
-        removeToken();
       },
     },
   );
-  localStorage.setItem(StorageKeys.LoggedInUser, JSON.stringify(data));
   resolve();
   return data;
 });
