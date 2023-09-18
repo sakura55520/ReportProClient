@@ -37,7 +37,7 @@ export function LicenseForm({ loading, onLicense }: LicenseFormProps) {
       <AuthLayout.Form>
         <Form form={form} onFinish={onLicense}>
           <Form.Item
-            name="username"
+            name="license"
             rules={[
               {
                 required: true,

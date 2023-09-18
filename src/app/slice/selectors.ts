@@ -61,3 +61,8 @@ export const selectOauth2Clients = createSelector(
   [selectDomain],
   appState => appState.oauth2Clients,
 );
+
+export const selectLicenseExpired = createSelector(
+  [selectDomain],
+  appState => appState.licenseExpired,
+);

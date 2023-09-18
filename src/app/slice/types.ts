@@ -26,6 +26,8 @@ export interface AppState {
   saveProfileLoading: boolean;
   modifyPasswordLoading: boolean;
   oauth2Clients: Array<{ name: string; value: string }>;
+  licenseLoading: boolean;
+  licenseExpired: boolean;
 }
 
 export interface ChangeLicense {

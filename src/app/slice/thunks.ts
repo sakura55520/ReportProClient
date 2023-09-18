@@ -23,12 +23,10 @@ import { request2 } from 'utils/request';
 import { errorHandle } from 'utils/utils';
 import { appActions } from '.';
 import {
-  ChangeLicense,
   ChangeLicenseParams,
   LoginParams,
   LogoutParams,
   ModifyPasswordParams,
-  NotExpireInfoByTokenParams,
   RegisterParams,
   SaveProfileParams,
   SetupParams,
@@ -50,38 +48,29 @@ export const setup = createAsyncThunk<boolean, SetupParams>(
   },
 );
 
-export const getNotExpireInfoByToken = createAsyncThunk<
-  void,
-  NotExpireInfoByTokenParams
->('app/setup', async ({ notExpire, resolve, reject }) => {
-  // setToken(token);
-  const { data } = await request2<void>(
-    {
+// 查询授权激活码是否过期
+export const getNotExpireInfoByToken = createAsyncThunk<boolean>(
+  'app/getNotExpireInfoByToken',
+  async () => {
+    const res = await request2<any>({
       url: '/licenses/notExpire',
       method: 'GET',
-    },
-    undefined,
-    {
-      onRejected(error) {
-        reject();
-      },
-    },
-  );
-  resolve();
-  return data;
-});
+    });
+    return !res.success;
+  },
+);
 
 export const skipLoginChangeLicense = createAsyncThunk<
-  string,
+  boolean,
   ChangeLicenseParams
->('license/skipLoginChange', async ({ params, resolve }) => {
-  const { message } = await request2<ChangeLicense>({
+>('app/skipLoginChangeLicense', async ({ params, resolve }) => {
+  const res = await request2<any>({
     url: '/licenses/skipLoginChange',
     method: 'POST',
     data: params,
   });
   resolve();
-  return message;
+  return !res.success;
 });
 
 export const changeLoginedLicense = createAsyncThunk<

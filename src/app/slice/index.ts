@@ -19,6 +19,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { useInjectReducer } from 'utils/@reduxjs/injectReducer';
 import {
+  getNotExpireInfoByToken,
   getOauth2Clients,
   getSystemInfo,
   getUserInfoByToken,
@@ -29,6 +30,7 @@ import {
   saveProfile,
   setLoggedInUser,
   setup,
+  skipLoginChangeLicense,
 } from './thunks';
 import { AppState, User } from './types';
 
@@ -41,6 +43,8 @@ export const initialState: AppState = {
   saveProfileLoading: false,
   modifyPasswordLoading: false,
   oauth2Clients: [],
+  licenseLoading: false,
+  licenseExpired: false, // 授权激活码 是否过期, true 为过期
 };
 
 const slice = createSlice({
@@ -140,6 +144,22 @@ const slice = createSlice({
         name: Object.keys(x)[0],
         value: x[Object.keys(x)[0]],
       }));
+    });
+
+    // getNotExpire 查询授权码是否过期
+    builder.addCase(getNotExpireInfoByToken.fulfilled, (state, action) => {
+      state.licenseExpired = action.payload;
+    });
+    builder.addCase(getNotExpireInfoByToken.rejected, state => {
+      state.licenseExpired = true;
+    });
+
+    // skipLoginChangeLicense 激活授权码
+    builder.addCase(skipLoginChangeLicense.fulfilled, (state, action) => {
+      state.licenseExpired = action.payload;
+    });
+    builder.addCase(skipLoginChangeLicense.rejected, state => {
+      state.licenseExpired = true;
     });
   },
 });

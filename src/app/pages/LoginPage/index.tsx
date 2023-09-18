@@ -16,14 +16,17 @@
  * limitations under the License.
  */
 
+import { message } from 'antd';
 import { LayoutWithBrand } from 'app/components';
 import {
+  selectLicenseExpired,
   selectLoggedInUser,
   selectLoginLoading,
   selectOauth2Clients,
   selectSystemInfo,
 } from 'app/slice/selectors';
 import {
+  getNotExpireInfoByToken,
   getOauth2Clients,
   login,
   skipLoginChangeLicense,
@@ -31,21 +34,23 @@ import {
 import React, { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
-import { getExpired } from 'utils/auth';
+import usePrefixI18N from '../../hooks/useI18NPrefix';
 import { LicenseForm } from './LicenseForm';
 import { LoginForm } from './LoginForm';
 
 export function LoginPage() {
-  const expired = !!getExpired(); // 是否授权过期
+  const t = usePrefixI18N('login');
   const dispatch = useDispatch();
   const history = useHistory();
   const systemInfo = useSelector(selectSystemInfo);
   const loading = useSelector(selectLoginLoading);
   const loggedInUser = useSelector(selectLoggedInUser);
   const oauth2Clients = useSelector(selectOauth2Clients);
+  const licenseExpired = useSelector(selectLicenseExpired);
 
   useEffect(() => {
     dispatch(getOauth2Clients());
+    dispatch(getNotExpireInfoByToken());
   }, [dispatch]);
 
   // 提交授权码
@@ -55,7 +60,7 @@ export function LoginPage() {
         skipLoginChangeLicense({
           params: values,
           resolve: () => {
-            history.replace('/');
+            message.success(t('licenseSuccess'));
           },
           reject: () => {},
         }),
@@ -81,7 +86,7 @@ export function LoginPage() {
   return (
     <LayoutWithBrand>
       {/* 判断是否授权过期 */}
-      {expired ? (
+      {licenseExpired ? (
         <LicenseForm loading={loading} onLicense={onLicense} />
       ) : (
         <LoginForm

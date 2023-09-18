@@ -100,6 +100,7 @@
     "enter": "点击进入",
     "switch": "切换账号",
     "license": "请输入软件授权激活码",
+    "licenseSuccess": "激活成功!",
     "ok": "确认"
   },
   "register": {
