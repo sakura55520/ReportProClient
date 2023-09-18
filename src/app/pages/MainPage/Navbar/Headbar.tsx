@@ -175,14 +175,6 @@ const Headbar = function (props: HeadbarProps) {
             polling={licenseNoticePolling}
             setPolling={onSetPolling}
             onLoadTasks={loadLicenseNotices}
-            onLicenseFile={
-              () => {}
-              // if (item.id) {
-              //   downloadFile(item.id).then(() => {
-              //     dispatch(actions.setDownloadPolling(true));
-              //   });
-              // }
-            }
           />
 
           <DownloadListPopup

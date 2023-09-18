@@ -32,7 +32,6 @@ interface LicenseListPopupProps {
   renderDom?: ReactElement;
   onLoadTasks: OnLoadTasksType<any>;
   setPolling: (polling: boolean) => void;
-  onLicenseFile: (task: LicenseMessageParam) => void;
 }
 
 const LICENSE_POLLING_INTERVAL = 60000;
@@ -42,7 +41,6 @@ export const LicenseListPopup: FC<LicenseListPopupProps> = ({
   renderDom,
   setPolling,
   onLoadTasks,
-  onLicenseFile,
 }) => {
   const [tasks, setTasks] = useState<LicenseMessageParam>({
     willExpire: false,
@@ -90,7 +88,7 @@ export const LicenseListPopup: FC<LicenseListPopupProps> = ({
 
   return (
     <Popup
-      content={<LicenseList onLicenseFile={onLicenseFile} tasks={tasks} />}
+      content={<LicenseList tasks={tasks} />}
       trigger={['click']}
       placement="rightBottom"
       visible={notificationCount != 0}

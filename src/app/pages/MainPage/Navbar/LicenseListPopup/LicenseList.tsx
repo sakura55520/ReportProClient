@@ -28,57 +28,48 @@ import {
   SPACE_SM,
   SPACE_XS,
 } from 'styles/StyleConstants';
-import { LicenseTask } from '../../slice/types';
+import { LicenseMessage } from '../../slice/types';
 import { LicenseListProps } from './types';
 
-interface LicenseFileItemProps extends LicenseTask {
-  onLicenseFile: (task: LicenseTask) => void;
-}
-const LicenseFileItem: FC<LicenseFileItemProps> = ({
-  onLicenseFile,
-  children,
-  ...restProps
-}) => {
+const LicenseFileItem: FC<LicenseMessage> = ({ children, ...restProps }) => {
   const { message } = restProps;
   return (
     <LicenseFileItemWrapper>
-      <span onClick={() => onLicenseFile(restProps)}>{message}</span>
+      <span>{message}</span>
     </LicenseFileItemWrapper>
   );
 };
 
-export const LicenseList: FC<LicenseListProps> = memo(
-  ({ onLicenseFile, tasks }) => {
-    const t = useI18NPrefix('main.nav.license');
+export const LicenseList: FC<LicenseListProps> = memo(({ tasks }) => {
+  const t = useI18NPrefix('main.nav.license');
 
-    const tasksContent = useMemo(() => {
-      return (
-        <List
-          size="small"
-          dataSource={tasks}
-          // rowKey={t => t.message()}
-          rowKey={t => t.message}
-          renderItem={t => {
-            return (
-              <ListItem>
-                <LicenseFileItem {...t} onLicenseFile={onLicenseFile} />
-              </ListItem>
-            );
-          }}
-        />
-      );
-    }, [onLicenseFile, tasks]);
-
+  const tasksContent = useMemo(() => {
     return (
-      <Wrapper>
-        <Title>
-          <h2>{t('title')}</h2>
-        </Title>
-        <Content>{tasksContent}</Content>
-      </Wrapper>
+      <List
+        size="small"
+        dataSource={tasks.messages}
+        // rowKey={t => t.message()}
+        rowKey={t => t.message}
+        renderItem={t => {
+          return (
+            <ListItem>
+              <LicenseFileItem {...t} />
+            </ListItem>
+          );
+        }}
+      />
     );
-  },
-);
+  }, [tasks]);
+
+  return (
+    <Wrapper>
+      <Title>
+        <h2>{t('title')}</h2>
+      </Title>
+      <Content>{tasksContent}</Content>
+    </Wrapper>
+  );
+});
 
 const Wrapper = styled.div`
   display: flex;
