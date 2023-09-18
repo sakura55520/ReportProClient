@@ -17,7 +17,11 @@
  */
 
 import { request2 } from 'utils/request';
-import { DownloadTask, DownloadTaskState, LicenseTask } from '../slice/types';
+import {
+  DownloadTask,
+  DownloadTaskState,
+  LicenseMessageParam,
+} from '../slice/types';
 
 export const loadTasks = async () => {
   const { data } = await request2<DownloadTask[]>({
@@ -34,12 +38,12 @@ export const loadTasks = async () => {
 };
 
 export const loadLicenseNotices = async () => {
-  const { data } = await request2<LicenseTask[]>({
+  const { data } = await request2<LicenseMessageParam>({
     url: `/licenses/notices`,
     method: 'GET',
   });
   return {
     isNeedStopPolling: true,
-    data: data || [],
+    data: data,
   };
 };

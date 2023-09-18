@@ -16,14 +16,14 @@
  * limitations under the License.
  */
 
-import { LicenseTask } from '../../slice/types';
-type OnLicenseFileType<T = LicenseTask> = (item: T) => void;
-export interface LicenseListProps<T = LicenseTask> {
+import { LicenseMessageParam } from '../../slice/types';
+type OnLicenseFileType<T = LicenseMessageParam> = (item: T) => void;
+export interface LicenseListProps<T = LicenseMessageParam> {
   onLicenseFile: OnLicenseFileType<T>;
-  tasks: T[];
+  tasks: T;
 }
 
 export type OnLoadTasksType<T = any> = (params?: T) => Promise<{
   isNeedStopPolling: boolean;
-  data: LicenseTask[];
+  data: LicenseMessageParam;
 }>;

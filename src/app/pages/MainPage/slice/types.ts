@@ -52,7 +52,12 @@ export interface DownloadTask {
   name: string;
 }
 
-export interface LicenseTask {
+export interface LicenseMessageParam {
+  messages: LicenseMessage[];
+  willExpire: boolean;
+}
+
+export interface LicenseMessage {
   message: string;
 }
 

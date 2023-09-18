@@ -22,7 +22,7 @@ import { Popup } from 'app/components';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import useMount from 'app/hooks/useMount';
 import { FC, ReactElement, useEffect, useMemo, useState } from 'react';
-import { LicenseTask } from '../../slice/types';
+import { LicenseMessageParam } from '../../slice/types';
 import { LicenseList } from './LicenseList';
 import { OnLoadTasksType } from './types';
 
@@ -32,7 +32,7 @@ interface LicenseListPopupProps {
   renderDom?: ReactElement;
   onLoadTasks: OnLoadTasksType<any>;
   setPolling: (polling: boolean) => void;
-  onLicenseFile: (task: LicenseTask) => void;
+  onLicenseFile: (task: LicenseMessageParam) => void;
 }
 
 const LICENSE_POLLING_INTERVAL = 60000;
@@ -44,15 +44,18 @@ export const LicenseListPopup: FC<LicenseListPopupProps> = ({
   onLoadTasks,
   onLicenseFile,
 }) => {
-  const [tasks, setTasks] = useState<LicenseTask[]>([]);
+  const [tasks, setTasks] = useState<LicenseMessageParam>({
+    willExpire: false,
+    messages: [],
+  });
   const t = useI18NPrefix('main.nav');
   const [show, setShow] = useState<boolean>(false);
 
-  const downloadableNum = useMemo(() => {
+  const notificationCount = useMemo(() => {
     // return (tasks || []).filter(v => v.status === LicenseTaskState.DONE)
     //   .length;
-    setShow((tasks || []).length > 0);
-    return (tasks || []).length;
+    setShow(tasks.willExpire);
+    return tasks.willExpire ? 1 : 0;
   }, [tasks]);
 
   useEffect(() => {
@@ -90,7 +93,7 @@ export const LicenseListPopup: FC<LicenseListPopupProps> = ({
       content={<LicenseList onLicenseFile={onLicenseFile} tasks={tasks} />}
       trigger={['click']}
       placement="rightBottom"
-      visible={downloadableNum != 0}
+      visible={notificationCount != 0}
     >
       <li style={{ marginRight: 5 }}>
         <Tooltip
@@ -98,7 +101,7 @@ export const LicenseListPopup: FC<LicenseListPopupProps> = ({
           placement="right"
           {...tooltipProps}
         >
-          <Badge size="small" count={downloadableNum} offset={[0, 2]}>
+          <Badge size="small" count={notificationCount} offset={[0, 2]}>
             {renderDom || (
               <NotificationOutlined
                 style={{ fontSize: 20, verticalAlign: -6 }}
