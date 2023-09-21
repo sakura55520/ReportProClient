@@ -25,4 +25,8 @@ const Layout = styled.div`
   overflow: hidden;
   background: url(${login_bg}) no-repeat center;
   background-size: cover;
+
+  &.setup-wrap {
+    flex-direction: column;
+  }
 `;

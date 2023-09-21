@@ -24,6 +24,7 @@ import {
   FONT_SIZE_ICON_XL,
   FONT_WEIGHT_MEDIUM,
   SPACE_MD,
+  SPACE_SM,
   SPACE_TIMES,
   SPACE_XL,
   SPACE_XS,
@@ -98,6 +99,7 @@ export const Title = styled.h1`
 `;
 
 export const Description = styled.p`
+  margin-bottom: ${SPACE_SM};
   font-size: ${FONT_SIZE_HEADING};
   color: ${p => p.theme.textColorLight};
 

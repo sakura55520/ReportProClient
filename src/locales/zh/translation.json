@@ -77,7 +77,7 @@
     }
   },
   "setup": {
-    "welcome": "欢迎使用 reportx",
+    "welcome": "欢迎使用 C-report",
     "welcomeDesc": "在首次使用之前，请设置一位初始用户",
     "success": "设置成功",
     "successDesc": "已成功设置初始用户，点击这里",
@@ -1253,7 +1253,7 @@
     "sqlRequired": "SQL 语句不能为空",
     "sqlRunWraning": "SQL 解析失败，欢迎一键提交 issue 帮助我们优化。",
     "detail": "查看详情",
-    "warningDescription": "ReportX 默认使用 calcite 解析 SQL 语句；calcite 拥有的非常棒的语法解析器，但依然做不到解析所有数据库的所有语法。当发生解析异常时，reportx 对 SQL 语句进行必要的处理之后仍然会发送到数据库执行，如果可以执行成功，我们会认为解析器需要针对该条 SQL 语句的语法进行优化。在这种情况下，reportx 会显示该警告信息，方便用户将解析异常的语句提交到 github 或 gitee issue，帮助我们优化解析器。",
+    "warningDescription": "C-report 默认使用 calcite 解析 SQL 语句；calcite 拥有的非常棒的语法解析器，但依然做不到解析所有数据库的所有语法。当发生解析异常时，C-report 对 SQL 语句进行必要的处理之后仍然会发送到数据库执行，如果可以执行成功，我们会认为解析器需要针对该条 SQL 语句的语法进行优化。在这种情况下，C-report 会显示该警告信息，方便用户将解析异常的语句提交到 github 或 gitee issue，帮助我们优化解析器。",
     "close": "关闭",
     "computedFieldNameExistWarning": "计算字段名称已经存在，请重新输入",
     "tabs": {
@@ -1610,7 +1610,7 @@
     "member": "成员",
     "role": "角色",
     "modulePermission": "功能权限",
-    "modulePermissionDesc": "开启功能权限之后，用户才能在 ReportX 界面上使用该功能",
+    "modulePermissionDesc": "开启功能权限之后，用户才能在 C-report 界面上使用该功能",
     "resourceDetail": "资源明细",
     "createStoryboard": "新增故事板",
     "resourceName": "资源名称",

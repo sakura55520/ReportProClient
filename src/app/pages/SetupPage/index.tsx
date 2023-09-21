@@ -53,7 +53,7 @@ export function SetupPage() {
   );
 
   return (
-    <LayoutWithBrand className="alert">
+    <LayoutWithBrand className="alert setup-wrap">
       {initialized && (
         <AuthLayout.Picture>
           <CheckCircleOutlined style={{ color: SUCCESS }} />
