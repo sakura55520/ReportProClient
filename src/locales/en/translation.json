@@ -86,7 +86,8 @@
     "email": "Email",
     "password": "Password",
     "name": "Name",
-    "initialize": "Initialize"
+    "initialize": "Initialize",
+    "license": "License"
   },
   "login": {
     "username": "Username",

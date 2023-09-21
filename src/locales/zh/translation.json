@@ -86,7 +86,8 @@
     "email": "邮箱",
     "password": "密码",
     "name": "姓名",
-    "initialize": "初始化"
+    "initialize": "初始化",
+    "license": "证书"
   },
   "login": {
     "username": "用户名",
