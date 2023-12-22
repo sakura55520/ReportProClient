@@ -66,7 +66,7 @@ const AntdTableWrapper: FC<{
         </Table.Summary>
       );
     };
-
+    
     return (
       <StyledTable
         {...rest}
@@ -79,7 +79,26 @@ const AntdTableWrapper: FC<{
   },
 );
 
-const StyledTable = styled(Table)<{ tableStyleConfig?: TableStyleConfigProps }>`
+const getHexColor = (color) => {
+  if (color?.indexOf('rgba') > -1) {
+    let values = color
+      .replace(/rgba?\(/, '')
+      .replace(/\)/, '')
+      .replace(/[\s+]/g, '')
+      .split(',')
+    let a = parseFloat(values[3] || 1),
+      r = Math.floor(a * parseInt(values[0]) + (1 - a) * 255),
+      g = Math.floor(a * parseInt(values[1]) + (1 - a) * 255),
+      b = Math.floor(a * parseInt(values[2]) + (1 - a) * 255)
+    return '#' +
+      ('0' + r.toString(16)).slice(-2) +
+      ('0' + g.toString(16)).slice(-2) +
+      ('0' + b.toString(16)).slice(-2)
+  }
+  return color
+}
+
+const StyledTable = styled(Table) <{ tableStyleConfig?: TableStyleConfigProps }>`
   height: 100%;
   overflow: auto;
 
@@ -88,7 +107,7 @@ const StyledTable = styled(Table)<{ tableStyleConfig?: TableStyleConfigProps }>`
   }
   .ant-table-body {
     overflow: ${p =>
-      p?.tableStyleConfig?.isFixedColumns ? 'auto scroll' : 'auto !important'};
+    p?.tableStyleConfig?.isFixedColumns ? 'auto scroll' : 'auto !important'};
   }
 
   .ant-table .ant-table-container .ant-table-body .ant-table-tbody td {
@@ -102,19 +121,19 @@ const StyledTable = styled(Table)<{ tableStyleConfig?: TableStyleConfigProps }>`
     font-weight: ${p => p?.tableStyleConfig?.summaryStyle?.fontWeight};
     color: ${p => p?.tableStyleConfig?.summaryStyle?.color};
     background-color: ${p =>
-      p?.tableStyleConfig?.summaryStyle?.backgroundColor};
+    p?.tableStyleConfig?.summaryStyle?.backgroundColor};
   }
 
   .ant-table .ant-table-container .ant-table-body .reportx-basic-table-odd {
     color: ${p => p?.tableStyleConfig?.odd?.color || 'inherit'};
     background: ${p =>
-      p?.tableStyleConfig?.odd?.backgroundColor || 'transparent'};
+    getHexColor(p?.tableStyleConfig?.odd?.backgroundColor) || 'transparent'};
   }
 
   .ant-table .ant-table-container .ant-table-body .reportx-basic-table-even {
     color: ${p => p?.tableStyleConfig?.even?.color || 'inherit'};
     background: ${p =>
-      p?.tableStyleConfig?.even?.backgroundColor || 'transparent'};
+    getHexColor(p?.tableStyleConfig?.even?.backgroundColor) || 'transparent'};
   }
 `;
 
