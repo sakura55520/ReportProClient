@@ -110,7 +110,7 @@ const ChartHeaderPanel: FC<{
             value={operationMode}
             onChange={handleOperationModeChange}
           >
-            <Radio.Button value="sql">SQL</Radio.Button>
+            {/* <Radio.Button value="sql">SQL</Radio.Button> */}
             <Radio.Button value="vizs">{t('vizs')}</Radio.Button>
           </Radio.Group>
 
