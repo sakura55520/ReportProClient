@@ -212,13 +212,15 @@ const Asidebar = function (props: AsidebarProps) {
   };
 
   return (
-    <Sider trigger={null} collapsible collapsed={collapsed} theme="light">
+    <Sider trigger={null} collapsible collapsed={collapsed} theme="dark">
       <MainNav>
         <Brand href="/">
           <img src={logo} alt="C-Report" height={40} />
+          <span className="title">C-Report</span>
         </Brand>
 
         <MenuBar
+          theme={'dark' as any}
           mode="inline"
           inlineCollapsed={collapsed}
           selectedKeys={menu.openKeys}
@@ -249,6 +251,17 @@ const MainNav = styled.div`
   flex-shrink: 0;
   .ant-menu {
     border-right: 0;
+  }
+
+  img {
+    clip: rect(0px, 40px, 40px, 0px);
+    position: absolute;
+  }
+
+  .title {
+    font-size: 18px;
+    margin-left: 60px;
+    color: white;
   }
 `;
 const Brand = styled.a`
