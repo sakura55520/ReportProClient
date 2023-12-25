@@ -52,8 +52,8 @@ export const LicenseListPopup: FC<LicenseListPopupProps> = ({
   const notificationCount = useMemo(() => {
     // return (tasks || []).filter(v => v.status === LicenseTaskState.DONE)
     //   .length;
-    setShow(tasks.willExpire);
-    return tasks.willExpire ? 1 : 0;
+    setShow(tasks?.willExpire);
+    return tasks?.willExpire ? 1 : 0;
   }, [tasks]);
 
   useEffect(() => {
