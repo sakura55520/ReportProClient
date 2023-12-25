@@ -150,16 +150,18 @@ const slice = createSlice({
     builder.addCase(getNotExpireInfoByToken.fulfilled, (state, action) => {
       state.licenseExpired = action.payload;
     });
-    builder.addCase(getNotExpireInfoByToken.rejected, state => {
-      state.licenseExpired = true;
+    builder.addCase(getNotExpireInfoByToken.rejected, (state, action) => {
+      const message = action?.error?.message;
+      if (message && message.indexOf('402') > -1) state.licenseExpired = true;
     });
 
     // skipLoginChangeLicense 激活授权码
     builder.addCase(skipLoginChangeLicense.fulfilled, (state, action) => {
       state.licenseExpired = action.payload;
     });
-    builder.addCase(skipLoginChangeLicense.rejected, state => {
-      state.licenseExpired = true;
+    builder.addCase(skipLoginChangeLicense.rejected, (state, action) => {
+      const message = action?.error?.message;
+      if (message && message.indexOf('402') > -1) state.licenseExpired = true;
     });
   },
 });

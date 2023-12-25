@@ -56,7 +56,7 @@ export const getNotExpireInfoByToken = createAsyncThunk<boolean>(
       url: '/licenses/notExpire',
       method: 'GET',
     });
-    return res?.success === false;
+    return !res.success;
   },
 );
 
@@ -70,7 +70,7 @@ export const skipLoginChangeLicense = createAsyncThunk<
     data: params,
   });
   resolve();
-  return res?.success === false;
+  return !res.success;
 });
 
 export const changeLoginedLicense = createAsyncThunk<
