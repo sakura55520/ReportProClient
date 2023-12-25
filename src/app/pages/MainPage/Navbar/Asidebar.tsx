@@ -254,13 +254,13 @@ const MainNav = styled.div`
   }
 
   img {
-    clip: rect(0px, 40px, 40px, 0px);
     position: absolute;
+    clip: rect(0px, 40px, 40px, 0px);
   }
 
   .title {
-    font-size: 18px;
     margin-left: 60px;
+    font-size: 18px;
     color: white;
   }
 `;
