@@ -66,6 +66,9 @@ export function recommendTimeRangeConverter(relativeTimeRange, dateFormat?) {
     case RECOMMEND_TIME.THIS_WEEK:
       timeRange = getTimeRange()('W', dateFormat);
       break;
+    case RECOMMEND_TIME.THIS_MONTH:
+      timeRange = getTimeRange()('M', dateFormat);
+      break;
     case RECOMMEND_TIME.LAST_7_DAYS:
       timeRange = getTimeRange([-7, 0], 'd')('d', dateFormat);
       break;
