@@ -537,9 +537,9 @@ export function mergeChartStyleConfigs(
 
 export function mergeChartDataConfigs<
   T extends
-  | { key?: string; rows?: ChartDataSectionField[]; drillable?: boolean }
-  | undefined
-  | null,
+    | { key?: string; rows?: ChartDataSectionField[]; drillable?: boolean }
+    | undefined
+    | null,
 >(target?: T[], source?: T[]) {
   if (isEmptyArray(target) || isEmptyArray(source)) {
     return target;
@@ -778,7 +778,7 @@ export const buildClickEventBaseFilters = (
   const mixConfigs = (dataConfigs || [])
     .filter(c => c.type === ChartDataSectionType.Mixed)
     .flatMap(config => config.rows || []);
-    
+
   return groupConfigs
     .concat(colorConfigs)
     .concat(mixConfigs)
