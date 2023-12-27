@@ -267,7 +267,7 @@ class BasicTableChart extends ReactChart {
     config: ChartConfig,
     dataset: ChartDataSetDTO,
     context,
-    widgetSpecialConfig: { env: string | undefined; [x: string]: any },
+    widgetSpecialConfig: { env: string | undefined;[x: string]: any },
   ): TableColumnsList[] {
     const dataConfigs = config.datas || [];
     const styleConfigs = config.styles || [];
@@ -531,8 +531,8 @@ class BasicTableChart extends ReactChart {
         return Math.max(
           width,
           headerWidth +
-            sorterIconWidth +
-            (c?.alias?.desc ? headerFont?.fontSize || 12 : 0),
+          sorterIconWidth +
+          (c?.alias?.desc ? headerFont?.fontSize || 12 : 0),
           summaryWidth + sorterIconWidth,
         );
       });
@@ -542,8 +542,8 @@ class BasicTableChart extends ReactChart {
           columnWidthValue: getUseColumnWidth
             ? columnWidth || 100
             : (datas.length ? Math.max(...datas) : 0) +
-              this.tablePadding * 2 +
-              this.tableCellBorder * 2,
+            this.tablePadding * 2 +
+            this.tableCellBorder * 2,
           getUseColumnWidth,
         },
       };
@@ -552,14 +552,14 @@ class BasicTableChart extends ReactChart {
       [this.rowNumberUniqKey]: {
         columnWidthValue: enableRowNumber
           ? Math.max(
-              rowNumberUniqKeyWidth,
-              rowNumberUniqKeyHeaderWidth +
-                this.tablePadding * 2 +
-                this.tableCellBorder * 2,
-              rowSummaryWidth +
-                this.tablePadding * 2 +
-                this.tableCellBorder * 2,
-            )
+            rowNumberUniqKeyWidth,
+            rowNumberUniqKeyHeaderWidth +
+            this.tablePadding * 2 +
+            this.tableCellBorder * 2,
+            rowSummaryWidth +
+            this.tablePadding * 2 +
+            this.tableCellBorder * 2,
+          )
           : 0,
       },
     });
@@ -570,7 +570,7 @@ class BasicTableChart extends ReactChart {
 
   protected getTableComponents(
     styleConfigs: ChartStyleConfig[],
-    widgetSpecialConfig: { env: string | undefined; [x: string]: any },
+    widgetSpecialConfig: { env: string | undefined;[x: string]: any },
     mixedSectionConfigRows: ChartDataSectionField[],
   ): TableComponentConfig {
     const linkFields = widgetSpecialConfig?.linkFields;
@@ -693,8 +693,8 @@ class BasicTableChart extends ReactChart {
             const backgroundColor = conditionalCellStyle?.backgroundColor
               ? conditionalCellStyle.backgroundColor
               : rest.rowIndex % 2 === 0
-              ? oddBgColor
-              : evenBgColor;
+                ? oddBgColor
+                : evenBgColor;
             highlightStyle = {
               backgroundColor:
                 getLuminance(backgroundColor) > 0.5
@@ -785,31 +785,31 @@ class BasicTableChart extends ReactChart {
     const columnsList =
       !tableHeaderStyles || tableHeaderStyles.length === 0
         ? this.getFlatColumns(
-            mixedSectionConfigRows,
-            chartDataSet,
-            styleConfigs,
-          )
+          mixedSectionConfigRows,
+          chartDataSet,
+          styleConfigs,
+        )
         : this.getGroupColumns(
-            mixedSectionConfigRows,
-            tableHeaderStyles,
-            chartDataSet,
-            styleConfigs,
-          );
+          mixedSectionConfigRows,
+          tableHeaderStyles,
+          chartDataSet,
+          styleConfigs,
+        );
     const rowNumbers: TableColumnsList[] = enableRowNumber
       ? [
-          {
-            key: `${REPORTXSEPERATOR}id`,
-            title: context?.translator?.('viz.palette.graph.number'),
-            width:
-              this.dataColumnWidths?.[this.rowNumberUniqKey]
-                ?.columnWidthValue || 0,
-            fixed: leftFixedColumns || rightFixedColumns ? 'left' : null,
-            render: (value, row, rowIndex) => {
-              const pageNo = this.pageInfo?.pageNo || 1;
-              return (pageNo - 1) * (pageSize || 100) + rowIndex + 1;
-            },
+        {
+          key: `${REPORTXSEPERATOR}id`,
+          title: context?.translator?.('viz.palette.graph.number'),
+          width:
+            this.dataColumnWidths?.[this.rowNumberUniqKey]
+              ?.columnWidthValue || 0,
+          fixed: leftFixedColumns || rightFixedColumns ? 'left' : null,
+          render: (value, row, rowIndex) => {
+            const pageNo = this.pageInfo?.pageNo || 1;
+            return (pageNo - 1) * (pageSize || 100) + rowIndex + 1;
           },
-        ]
+        },
+      ]
       : [];
     return rowNumbers.concat(columnsList);
   }
@@ -828,36 +828,36 @@ class BasicTableChart extends ReactChart {
       const colName = c.colName;
       const columnRowSpans = (autoMergeFields || []).includes(c.uid)
         ? chartDataSet
-            ?.map(dc => dc.getCell(c))
-            .reverse()
-            .reduce((acc, cur, index, array) => {
-              if (array[index + 1] === cur) {
-                let prevRowSpan = 0;
-                if (acc.length === index && index > 0) {
-                  prevRowSpan = acc[index - 1].nextRowSpan;
-                }
-                return acc.concat([
-                  { rowSpan: 0, nextRowSpan: prevRowSpan + 1 },
-                ]);
-              } else {
-                let prevRowSpan = 0;
-                if (acc.length === index && index > 0) {
-                  prevRowSpan = acc[index - 1].nextRowSpan;
-                }
-                return acc.concat([
-                  { rowSpan: prevRowSpan + 1, nextRowSpan: 0 },
-                ]);
+          ?.map(dc => dc.getCell(c))
+          .reverse()
+          .reduce((acc, cur, index, array) => {
+            if (array[index + 1] === cur) {
+              let prevRowSpan = 0;
+              if (acc.length === index && index > 0) {
+                prevRowSpan = acc[index - 1].nextRowSpan;
               }
-            }, [] as any[])
-            .map(x => x.rowSpan)
-            .reverse()
+              return acc.concat([
+                { rowSpan: 0, nextRowSpan: prevRowSpan + 1 },
+              ]);
+            } else {
+              let prevRowSpan = 0;
+              if (acc.length === index && index > 0) {
+                prevRowSpan = acc[index - 1].nextRowSpan;
+              }
+              return acc.concat([
+                { rowSpan: prevRowSpan + 1, nextRowSpan: 0 },
+              ]);
+            }
+          }, [] as any[])
+          .map(x => x.rowSpan)
+          .reverse()
         : [];
       const columnConfig = this.dataColumnWidths?.[chartDataSet.getFieldKey(c)];
       const colMaxWidth =
         !this.exceedMaxContent &&
-        Object.values<{ getUseColumnWidth: undefined | boolean }>(
-          this.dataColumnWidths,
-        ).some(item => item.getUseColumnWidth)
+          Object.values<{ getUseColumnWidth: undefined | boolean }>(
+            this.dataColumnWidths,
+          ).some(item => item.getUseColumnWidth)
           ? columnConfig?.getUseColumnWidth
             ? columnConfig?.columnWidthValue
             : ''
@@ -1124,7 +1124,7 @@ class BasicTableChart extends ReactChart {
       ((font?.fontSize || 0) * TABLE_LINE_HEIGHT +
         HEADER_PADDING[tableSize || 'default'] +
         (showTableBorder ? this.tableCellBorder : 0)) *
-        _getMaxHeaderHierarchy(tableHeaderStyles) +
+      _getMaxHeaderHierarchy(tableHeaderStyles) +
       this.tableCellBorder;
     return {
       scroll: Object.assign({
@@ -1132,19 +1132,19 @@ class BasicTableChart extends ReactChart {
         x: !enableFixedHeader
           ? '100%'
           : this.exceedMaxContent
-          ? this.totalWidth
-          : '100%',
+            ? this.totalWidth
+            : '100%',
         y: !enableFixedHeader
           ? '100%'
           : context?.height
-          ? context?.height -
+            ? context?.height -
             (this.showSummaryRow
               ? SUMMRAY_ROW_HEIGHT[tableSize || 'default'] +
-                (summaryFont?.fontSize || 0) * TABLE_LINE_HEIGHT
+              (summaryFont?.fontSize || 0) * TABLE_LINE_HEIGHT
               : 0) -
             headerHeight -
             (enablePaging ? PAGINATION_HEIGHT[tableSize || 'default'] : 0)
-          : 0,
+            : 0,
       }),
       bordered: !!showTableBorder,
       size: tableSize || 'default',
@@ -1163,11 +1163,11 @@ class BasicTableChart extends ReactChart {
     this.pageInfo = pageInfo;
     return enablePaging
       ? Object.assign({
-          showSizeChanger: false,
-          current: pageInfo?.pageNo,
-          pageSize: pageInfo?.pageSize,
-          total: pageInfo?.total,
-        })
+        showSizeChanger: false,
+        current: pageInfo?.pageNo,
+        pageSize: pageInfo?.pageSize,
+        total: pageInfo?.total,
+      })
       : false;
   }
 
@@ -1222,6 +1222,8 @@ class BasicTableChart extends ReactChart {
 
     return {
       onClick: event => {
+        const text = window.getSelection?.()?.toString();
+        if (text) return;
         this.selectionManager?.echartsClickEventHandler({
           ...eventParams,
           dataIndex: dataIndex,
