@@ -9,22 +9,15 @@ export function HeadlessBrowserIdentifier({
   width,
   height,
 }: IHeadlessBrowserIdentifierProps) {
-  // if (!renderSign) {
-  //   return <span />;
-  // } else {
-  //   return (
-  //     <>
-  //       <input id="headlessBrowserRenderSign" type="hidden" />
-  //       <input id="width" type="hidden" value={width} />
-  //       <input id="height" type="hidden" value={height} />
-  //     </>
-  //   );
-  // }
-  return (
-    <>
-      <input id="headlessBrowserRenderSign" type="hidden" />
-      <input id="width" type="hidden" value={width} />
-      <input id="height" type="hidden" value={height} />
-    </>
-  );
+  if (!renderSign) {
+    return <span />;
+  } else {
+    return (
+      <>
+        <input id="headlessBrowserRenderSign" type="hidden" />
+        <input id="width" type="hidden" value={width} />
+        <input id="height" type="hidden" value={height} />
+      </>
+    );
+  }
 }
