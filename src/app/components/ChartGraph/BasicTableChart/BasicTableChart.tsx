@@ -899,6 +899,7 @@ class BasicTableChart extends ReactChart {
         },
         onCell: (record, rowIndex) => {
           const row = chartDataSet[rowIndex];
+          if (!row) return null;
           const cellValue = row.getCell(c);
           const seriesName = chartDataSet.getFieldOriginKey(c);
           const { rowData } = getExtraSeriesRowData(row);
