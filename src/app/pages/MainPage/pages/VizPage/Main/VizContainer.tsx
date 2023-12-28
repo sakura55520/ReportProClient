@@ -28,10 +28,10 @@ export const VizContainer = memo(
       () =>
         ['DATACHART', 'DASHBOARD'].includes(type)
           ? getPath(
-            vizs as Array<{ id: string; parentId: string }>,
-            { id: permissionId!, parentId },
-            VizResourceSubTypes.Folder,
-          )
+              vizs as Array<{ id: string; parentId: string }>,
+              { id: permissionId!, parentId },
+              VizResourceSubTypes.Folder,
+            )
           : [id],
       [vizs, id, permissionId, type, parentId],
     );
@@ -102,12 +102,14 @@ export const VizContainer = memo(
         );
         break;
     }
-    return id === selectedId ?
+    return id === selectedId ? (
       <Container
         key={id}
-        className={classnames({ selected: id === selectedId })}>
+        className={classnames({ selected: id === selectedId })}
+      >
         {content}
-      </Container> : null;
+      </Container>
+    ) : null;
   },
 );
 
