@@ -87,6 +87,7 @@ export const ORIGINAL_TYPE_MAP = {
 
   queryBtn: 'queryBtn',
   resetBtn: 'resetBtn',
+  exportBtn: 'exportBtn',
 
   dropdownList: ControllerFacadeTypes.DropdownList,
   multiDropdownList: ControllerFacadeTypes.MultiDropdownList,

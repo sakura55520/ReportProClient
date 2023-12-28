@@ -73,6 +73,8 @@ export const WidgetMapper: React.FC<{
       return <QueryBtnWidget />;
     case ORIGINAL_TYPE_MAP.resetBtn:
       return <ResetBtnWidget />;
+    case ORIGINAL_TYPE_MAP.exportBtn:
+      return <ResetBtnWidget />;
     // controller
     case ORIGINAL_TYPE_MAP.dropdownList:
     case ORIGINAL_TYPE_MAP.multiDropdownList:

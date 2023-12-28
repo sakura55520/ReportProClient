@@ -505,7 +505,7 @@ export const syncEditBoardWidgetChartDataAsync = createAsyncThunk<
       .addDrillOption(drillOption)
       .build();
 
-    const { data } = await request2<WidgetData>(
+    const { data = {} } = await request2<WidgetData>(
       {
         method: 'POST',
         url: `data-provider/execute`,
@@ -646,7 +646,7 @@ export const getEditChartWidgetDataAsync = createAsyncThunk<
     await dispatch(
       editWidgetInfoActions.changePageInfo({
         widgetId,
-        pageInfo: data.pageInfo,
+        pageInfo: data?.pageInfo,
       }),
     );
     await dispatch(
