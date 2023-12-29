@@ -203,7 +203,11 @@ export const getChartDataView = (views: View[], dataCharts: DataChart[]) => {
   const viewViews: ChartDataView[] = [];
   views.forEach(view => {
     const dataChart = dataCharts.find(dc => dc.viewId === view.id);
-
+    const computedFieldsMap = {};
+    dataCharts.forEach(dc => {
+      if (dc.viewId === view.id)
+        computedFieldsMap[dc.id] = dc.config?.computedFields || []
+    });
     if (view) {
       view = migrationViewConfig(view);
     }
@@ -225,6 +229,7 @@ export const getChartDataView = (views: View[], dataCharts: DataChart[]) => {
       meta,
       model: '',
       computedFields,
+      computedFieldsMap
     };
     viewViews.push(viewView);
   });
@@ -239,13 +244,13 @@ export const getBoardMarginPadding = (
   const isMobile = colsKey === 'sm';
   return isMobile
     ? {
-        curMargin: mMargin || [MIN_MARGIN, MIN_MARGIN],
-        curPadding: mPadding || [MIN_PADDING, MIN_PADDING],
-      }
+      curMargin: mMargin || [MIN_MARGIN, MIN_MARGIN],
+      curPadding: mPadding || [MIN_PADDING, MIN_PADDING],
+    }
     : {
-        curMargin: margin,
-        curPadding: padding,
-      };
+      curMargin: margin,
+      curPadding: padding,
+    };
 };
 
 export const isElView = (el, inTimer?: boolean) => {
