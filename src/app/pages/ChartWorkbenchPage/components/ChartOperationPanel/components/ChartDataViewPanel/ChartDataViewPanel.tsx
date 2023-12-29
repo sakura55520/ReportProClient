@@ -192,7 +192,8 @@ const ChartDataViewPanel: FC<{
   const handleAddNewOrUpdateComputedField = useCallback(
     async (field?: ChartDataViewMeta, originId?: string) => {
       if (!field) {
-        return Promise.reject('field is empty');
+        // return Promise.reject('field is empty');
+        return;
       }
 
       try {

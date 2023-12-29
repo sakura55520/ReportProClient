@@ -112,7 +112,10 @@ export const ChartDraggableSourceContainer: FC<
       }),
       end: onClearCheckedList,
     }),
-    [selectedItems],
+    [
+      role,
+      type,
+      subType, category, colName, dateFormat, children, selectedItems],
   );
 
   const styleClasses: Array<string> = useMemo(() => {
