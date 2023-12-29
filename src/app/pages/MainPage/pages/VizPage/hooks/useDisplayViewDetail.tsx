@@ -109,7 +109,7 @@ type DisplayViewDetailProps = {
   viewDetailSetting?: ViewDetailSetting;
   clickFilters?: PendingChartDataRequestFilter[];
   authToken?: any;
-  chartId?: any
+  chartId?: any;
 };
 
 const useDisplayViewDetail = () => {
@@ -122,7 +122,7 @@ const useDisplayViewDetail = () => {
     drillOption,
     viewDetailSetting,
     clickFilters,
-    chartId
+    chartId,
   }: DisplayViewDetailProps) => {
     const builder = new ChartDataRequestBuilder(
       currentDataView!,
@@ -134,7 +134,7 @@ const useDisplayViewDetail = () => {
       undefined,
       undefined,
       undefined,
-      chartId
+      chartId,
     );
     return builder
       .addRuntimeFilters(clickFilters)
@@ -148,7 +148,7 @@ const useDisplayViewDetail = () => {
     drillOption,
     viewDetailSetting,
     clickFilters,
-    chartId
+    chartId,
   }: DisplayViewDetailProps) => {
     const builder = new ChartDataRequestBuilder(
       currentDataView!,
@@ -160,7 +160,7 @@ const useDisplayViewDetail = () => {
       undefined,
       undefined,
       undefined,
-      chartId
+      chartId,
     );
     return builder
       .addRuntimeFilters(clickFilters)

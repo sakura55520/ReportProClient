@@ -479,10 +479,13 @@ export const DataChartWidgetCore: React.FC<{}> = memo(() => {
                 );
                 const currentParams = {
                   ...params,
-                  chartId: dataChart.id
-                }
+                  chartId: dataChart.id,
+                };
                 handleViewDataEvent(
-                  buildViewDataEventParams(currentParams, InteractionMouseEvent.Left),
+                  buildViewDataEventParams(
+                    currentParams,
+                    InteractionMouseEvent.Left,
+                  ),
                 );
                 drillDownEventListener(drillOptionRef?.current, params, p => {
                   drillOptionRef.current = p;
@@ -498,7 +501,7 @@ export const DataChartWidgetCore: React.FC<{}> = memo(() => {
             },
             {
               name: 'contextmenu',
-              callback: param => { },
+              callback: param => {},
             },
           ]);
         }

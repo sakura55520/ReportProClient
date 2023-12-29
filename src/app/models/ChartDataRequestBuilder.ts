@@ -77,7 +77,7 @@ export class ChartDataRequestBuilder {
   aggregation?: boolean;
   drillOption?: IChartDrillOption;
   variableParams?: Record<string, any[]>;
-  chartId?: any
+  chartId?: any;
 
   constructor(
     dataView: Pick<ChartDataView, 'id' | 'computedFields' | 'type' | 'meta'> & {
@@ -88,7 +88,7 @@ export class ChartDataRequestBuilder {
     pageInfo?: ChartDatasetPageInfo,
     script?: boolean,
     aggregation?: boolean,
-    chartId?: any
+    chartId?: any,
   ) {
     this.dataView = dataView;
     this.chartDataConfigs = dataConfigs || [];
@@ -96,7 +96,7 @@ export class ChartDataRequestBuilder {
     this.pageInfo = pageInfo || {};
     this.script = script || false;
     this.aggregation = aggregation;
-    this.chartId = chartId
+    this.chartId = chartId;
   }
   public addExtraSorters(sorters: ChartDataRequest['orders'] = []) {
     if (!isEmptyArray(sorters)) {
@@ -505,12 +505,13 @@ export class ChartDataRequestBuilder {
   }
 
   private buildFunctionColumns() {
-    const chartComputedFields = this.dataView.computedFieldsMap?.[this.chartId]
-    const currentComputedFields = UniqWith(this.dataView.computedFields.concat(chartComputedFields || []), (a: any, b: any) => a?.name === b?.name)
-
-    const computedFields = getRuntimeDateLevelFields(
-      currentComputedFields,
+    const chartComputedFields = this.dataView.computedFieldsMap?.[this.chartId];
+    const currentComputedFields = UniqWith(
+      this.dataView.computedFields.concat(chartComputedFields || []),
+      (a: any, b: any) => a?.name === b?.name,
     );
+
+    const computedFields = getRuntimeDateLevelFields(currentComputedFields);
     const fieldsNameList = (this.chartDataConfigs || [])
       .flatMap(config => getRuntimeDateLevelFields(config.rows) || [])
       .flatMap(row => row?.colName || []);

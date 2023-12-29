@@ -384,7 +384,7 @@ const useChartInteractions = (props: {
         const hasNoSelectedItems = isEmptyArray(
           clickEventParams?.selectedItems,
         );
-        const chartId = clickEventParams?.chartId
+        const chartId = clickEventParams?.chartId;
         if (hasNoSelectedItems) {
           return;
         }
@@ -395,7 +395,7 @@ const useChartInteractions = (props: {
           viewDetailSetting: viewDetailSetting,
           clickFilters: clickFilters,
           authToken,
-          chartId
+          chartId,
         });
       }
     },
