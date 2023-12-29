@@ -507,7 +507,7 @@ export class ChartDataRequestBuilder {
   private buildFunctionColumns() {
     const chartComputedFields = this.dataView.computedFieldsMap?.[this.chartId];
     const currentComputedFields = UniqWith(
-      this.dataView.computedFields.concat(chartComputedFields || []),
+      (this.dataView.computedFields || []).concat(chartComputedFields || []),
       (a: any, b: any) => a?.name === b?.name,
     );
 
