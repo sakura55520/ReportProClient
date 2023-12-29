@@ -115,7 +115,13 @@ export const ChartDraggableSourceContainer: FC<
     [
       role,
       type,
-      subType, category, colName, dateFormat, children, selectedItems],
+      subType,
+      category,
+      colName,
+      dateFormat,
+      children,
+      selectedItems,
+    ],
   );
 
   const styleClasses: Array<string> = useMemo(() => {
