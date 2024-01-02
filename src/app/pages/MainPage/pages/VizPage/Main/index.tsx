@@ -222,15 +222,17 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
           ))}
         </Tabs>
       </TabsWrapper>
-      {tabs.filter(tab => tab.id === selectedTab?.id).map(tab => (
-        <VizContainer
-          key={tab.id}
-          tab={tab}
-          orgId={orgId}
-          vizs={vizs}
-          selectedId={selectedTab?.id}
-        />
-      ))}
+      {tabs
+        .filter(tab => tab.id === selectedTab?.id)
+        .map(tab => (
+          <VizContainer
+            key={tab.id}
+            tab={tab}
+            orgId={orgId}
+            vizs={vizs}
+            selectedId={selectedTab?.id}
+          />
+        ))}
       {!tabs.length && <EmptyFiller title={t('empty')} />}
 
       <Switch>
