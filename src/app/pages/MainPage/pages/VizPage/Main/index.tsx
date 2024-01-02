@@ -222,7 +222,7 @@ export function Main({ sliderVisible }: { sliderVisible: boolean }) {
           ))}
         </Tabs>
       </TabsWrapper>
-      {tabs.map(tab => (
+      {tabs.filter(tab => tab.id === selectedTab?.id).map(tab => (
         <VizContainer
           key={tab.id}
           tab={tab}
