@@ -48,7 +48,7 @@ export const WidgetDndHandleMask: React.FC<WidgetDndHandleMaskProps> = memo(
         <div
           ref={dragPreview}
           className="dragRef2"
-          onClick={ssp}
+          // onClick={ssp}
           onDragStart={ssp}
           style={{
             position: 'absolute',
@@ -61,7 +61,7 @@ export const WidgetDndHandleMask: React.FC<WidgetDndHandleMaskProps> = memo(
         <div
           ref={dragRef}
           // onDragStart={ssp}
-          onClick={ssp}
+          // onClick={ssp}
           className="dragRef1"
           style={{
             position: 'absolute',
