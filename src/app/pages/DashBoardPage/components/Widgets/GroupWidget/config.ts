@@ -111,6 +111,10 @@ export const widgetToolkit: GroupToolkit = {
         renderMode: ['edit'],
       },
       {
+        key: 'unlock',
+        renderMode: ['edit'],
+      },
+      {
         key: 'group',
         renderMode: ['edit'],
       },
