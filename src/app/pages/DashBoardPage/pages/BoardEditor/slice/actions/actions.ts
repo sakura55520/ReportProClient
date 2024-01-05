@@ -264,50 +264,50 @@ export const editChartInWidgetAction =
     dataChartId: string;
     chartType: 'dataChart' | 'widgetChart';
   }) =>
-    async (dispatch, getState) => {
-      const {
-        orgId,
-        widgetId,
-        dataChartId,
-        chartType,
-        chartName = `${BOARD_SELF_CHART_PREFIX}chart`,
-      } = props;
-      const board = (getState() as RootState).board!;
+  async (dispatch, getState) => {
+    const {
+      orgId,
+      widgetId,
+      dataChartId,
+      chartType,
+      chartName = `${BOARD_SELF_CHART_PREFIX}chart`,
+    } = props;
+    const board = (getState() as RootState).board!;
 
-      const dataChartMap = board.dataChartMap;
-      const dataChart = dataChartMap[dataChartId];
-      const viewMap = board?.viewMap;
-      const withViewDataChart = produce(dataChart, draft => {
-        draft.view = viewMap[draft.viewId];
-        draft.name = chartType === 'widgetChart' ? chartName : draft.name;
-      });
-      const editorProps: ChartEditorBaseProps = {
-        widgetId: widgetId,
-        dataChartId: dataChartId,
-        orgId,
-        chartType: chartType,
-        container: 'widget',
-        originChart: withViewDataChart,
-      };
-      dispatch(editDashBoardInfoActions.changeChartEditorProps(editorProps));
+    const dataChartMap = board.dataChartMap;
+    const dataChart = dataChartMap[dataChartId];
+    const viewMap = board?.viewMap;
+    const withViewDataChart = produce(dataChart, draft => {
+      draft.view = viewMap[draft.viewId];
+      draft.name = chartType === 'widgetChart' ? chartName : draft.name;
+    });
+    const editorProps: ChartEditorBaseProps = {
+      widgetId: widgetId,
+      dataChartId: dataChartId,
+      orgId,
+      chartType: chartType,
+      container: 'widget',
+      originChart: withViewDataChart,
     };
+    dispatch(editDashBoardInfoActions.changeChartEditorProps(editorProps));
+  };
 export const editHasChartWidget =
   (props: { widgetId: string; dataChart: DataChart; view: ChartDataView }) =>
-    async (dispatch, getState) => {
-      const { dataChart, view, widgetId } = props;
-      const editBoard = getState().editBoard as HistoryEditBoard;
-      const widgetMap = editBoard.stack.present.widgetRecord;
-      const curWidget = widgetMap[widgetId];
-      const nextWidget = produce(curWidget, draft => {
-        draft.viewIds = [dataChart.viewId];
-      });
-      dispatch(editBoardStackActions.updateWidget(nextWidget));
-      const dataCharts = [dataChart];
-      const viewViews = [view];
-      dispatch(boardActions.setDataChartToMap(dataCharts));
-      dispatch(boardActions.setViewMap(viewViews));
-      dispatch(getEditChartWidgetDataAsync({ widgetId: curWidget.id }));
-    };
+  async (dispatch, getState) => {
+    const { dataChart, view, widgetId } = props;
+    const editBoard = getState().editBoard as HistoryEditBoard;
+    const widgetMap = editBoard.stack.present.widgetRecord;
+    const curWidget = widgetMap[widgetId];
+    const nextWidget = produce(curWidget, draft => {
+      draft.viewIds = [dataChart.viewId];
+    });
+    dispatch(editBoardStackActions.updateWidget(nextWidget));
+    const dataCharts = [dataChart];
+    const viewViews = [view];
+    dispatch(boardActions.setDataChartToMap(dataCharts));
+    dispatch(boardActions.setViewMap(viewViews));
+    dispatch(getEditChartWidgetDataAsync({ widgetId: curWidget.id }));
+  };
 
 export const onComposeGroupAction = (wid?: string) => (dispatch, getState) => {
   const rootState = getState() as RootState;
@@ -536,21 +536,21 @@ export const dropLayerNodeAction = info => (dispatch, getState) => {
 
 export const selectWidgetAction =
   (args: { multipleKey: boolean; id: string; selected: boolean }) =>
-    (dispatch, getState) => {
-      const { multipleKey, id, selected } = args;
-      const editBoard = getState().editBoard as HistoryEditBoard;
-      const widgetMap = editBoard.stack.present.widgetRecord;
-      const parentIds: string[] = [];
-      findParentIds({ widget: widgetMap[id], widgetMap, parentIds });
-      dispatch(
-        editWidgetInfoActions.selectWidget({
-          multipleKey,
-          id,
-          selected,
-          parentIds,
-        }),
-      );
-    };
+  (dispatch, getState) => {
+    const { multipleKey, id, selected } = args;
+    const editBoard = getState().editBoard as HistoryEditBoard;
+    const widgetMap = editBoard.stack.present.widgetRecord;
+    const parentIds: string[] = [];
+    findParentIds({ widget: widgetMap[id], widgetMap, parentIds });
+    dispatch(
+      editWidgetInfoActions.selectWidget({
+        multipleKey,
+        id,
+        selected,
+        parentIds,
+      }),
+    );
+  };
 
 export const changeSelectedItems = (
   dispatch,
