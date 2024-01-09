@@ -39,12 +39,6 @@ const FilterTypeSection: FC<ChartDataConfigSectionProps> = memo(
     onConfigChanged,
     aggregation,
   }) => {
-    if (config) {
-      config = {
-        ...config,
-        rows: config.rows?.filter(item => JSON.stringify(item) !== '{}'),
-      };
-    }
     const [openStateModal, contextHolder] = useStateModal({});
     const [currentConfig, setCurrentConfig] = useState(config);
     const [originalConfig, setOriginalConfig] = useState(config);
