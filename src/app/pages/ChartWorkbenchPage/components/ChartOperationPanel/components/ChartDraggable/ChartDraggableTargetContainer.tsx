@@ -288,8 +288,10 @@ export const ChartDraggableTargetContainer: FC<ChartDataConfigSectionProps> =
       } else {
         let newCurrentConfig = {
           ...currentConfig,
-          rows: currentConfig.rows?.filter(item => JSON.stringify(item) !== '{}')
-        }
+          rows: currentConfig.rows?.filter(
+            item => JSON.stringify(item) !== '{}',
+          ),
+        };
         setCurrentConfig(newCurrentConfig);
         onConfigChanged?.(ancestors, newCurrentConfig, true);
       }
@@ -380,18 +382,18 @@ export const ChartDraggableTargetContainer: FC<ChartDataConfigSectionProps> =
 
     const handleOpenActionModal =
       (uid: string) =>
-        (actionType: ValueOf<typeof ChartDataSectionFieldActionType>) => {
-          (showModal as Function)(
-            uid,
-            actionType,
-            currentConfig,
-            handleFieldConfigChanged,
-            dataset,
-            dataView,
-            modalSize,
-            aggregation,
-          );
-        };
+      (actionType: ValueOf<typeof ChartDataSectionFieldActionType>) => {
+        (showModal as Function)(
+          uid,
+          actionType,
+          currentConfig,
+          handleFieldConfigChanged,
+          dataset,
+          dataView,
+          modalSize,
+          aggregation,
+        );
+      };
 
     return (
       <StyledContainer ref={drop} isOver={isOver} canDrop={canDrop}>
@@ -415,8 +417,8 @@ const StyledContainer = styled.div<{
     props.canDrop
       ? rgba(props.theme.success, 0.25)
       : props.isOver
-        ? rgba(props.theme.error, 0.25)
-        : props.theme.emphasisBackground};
+      ? rgba(props.theme.error, 0.25)
+      : props.theme.emphasisBackground};
   border-radius: ${BORDER_RADIUS};
 
   .draggable-element:last-child {
