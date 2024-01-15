@@ -22,7 +22,7 @@ import { BoardConfigValContext } from '../components/BoardProvider/BoardConfigPr
 import { BoardType, VizRenderMode } from '../pages/Board/slice/types';
 import { boardScroll } from '../pages/BoardEditor/slice/events';
 import { Widget } from '../types/widgetTypes';
-import { isElView } from '../utils/board';
+import { isElViewRender } from '../utils/board';
 
 export default function useRenderWidget(
   widget: Widget,
@@ -35,7 +35,7 @@ export default function useRenderWidget(
   const { cacheWhRef, cacheW } = useCacheWidthHeight();
 
   const renderWidget = useCallback(() => {
-    const canView = isElView(cacheWhRef.current);
+    const canView = isElViewRender(cacheWhRef.current);
     if (canView) {
       onRenderedWidgetById(widget.id);
     }
