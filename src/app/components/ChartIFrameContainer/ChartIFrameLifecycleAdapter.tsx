@@ -217,6 +217,8 @@ const ChartIFrameLifecycleAdapter: FC<{
     isShown,
     containerStatus,
     isLoadingData,
+    config,
+    dataset,
   ]);
 
   return (

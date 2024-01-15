@@ -244,13 +244,13 @@ export const getBoardMarginPadding = (
   const isMobile = colsKey === 'sm';
   return isMobile
     ? {
-      curMargin: mMargin || [MIN_MARGIN, MIN_MARGIN],
-      curPadding: mPadding || [MIN_PADDING, MIN_PADDING],
-    }
+        curMargin: mMargin || [MIN_MARGIN, MIN_MARGIN],
+        curPadding: mPadding || [MIN_PADDING, MIN_PADDING],
+      }
     : {
-      curMargin: margin,
-      curPadding: padding,
-    };
+        curMargin: margin,
+        curPadding: padding,
+      };
 };
 
 export const isElView = (el, inTimer?: boolean) => {
@@ -276,7 +276,7 @@ export const isElView = (el, inTimer?: boolean) => {
   return bool;
 };
 
-export const isElViewRender = (el) => {
+export const isElViewRender = el => {
   if (!el) return false;
   return true;
 };
