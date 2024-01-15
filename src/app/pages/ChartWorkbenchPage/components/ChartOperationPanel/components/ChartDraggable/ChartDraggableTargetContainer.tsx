@@ -65,12 +65,8 @@ export const ChartDraggableTargetContainer: FC<ChartDataConfigSectionProps> =
     translate: t = (...args) => args?.[0],
     onConfigChanged,
   }) {
-    if (config) {
-      config = {
-        ...config,
-        rows: config.rows?.filter(item => JSON.stringify(item) !== '{}'),
-      };
-    }
+    if (config)
+      config.rows = config.rows?.filter(item => JSON.stringify(item) !== '{}');
     const { dataset } = useContext(ChartDatasetContext);
     const { drillOption } = useContext(ChartDrillContext);
     const { dataView, availableSourceFunctions } =
