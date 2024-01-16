@@ -1066,6 +1066,7 @@
         "controller": "控制器",
         "queryBtn": "查询",
         "resetBtn": "重置",
+        "exportBtn": "导出",
         "image": "图片",
         "richText": "富文本",
         "timer": "时间器",

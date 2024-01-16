@@ -26,6 +26,7 @@ import { IframeWidget } from '../Widgets/IframeWidget/IframeWidget';
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidget';
 import { QueryBtnWidget } from '../Widgets/QueryBtnWidget/QueryBtnWidget';
 import { ResetBtnWidget } from '../Widgets/ResetBtnWidget/ResetBtnWidget';
+import { ExportBtnWidget } from '../Widgets/ExportBtnWidget/ExportBtnWidget';
 import { RichTextWidget } from '../Widgets/RichTextWidget/RichTextWidget';
 import { TabWidget } from '../Widgets/TabWidget/TabWidget';
 import { TimerWidget } from '../Widgets/TimerWidget/TimerWidget';
@@ -74,7 +75,7 @@ export const WidgetMapper: React.FC<{
     case ORIGINAL_TYPE_MAP.resetBtn:
       return <ResetBtnWidget />;
     case ORIGINAL_TYPE_MAP.exportBtn:
-      return <ResetBtnWidget />;
+      return <ExportBtnWidget />;
     // controller
     case ORIGINAL_TYPE_MAP.dropdownList:
     case ORIGINAL_TYPE_MAP.multiDropdownList:

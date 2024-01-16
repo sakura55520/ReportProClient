@@ -34,6 +34,7 @@ export const WidgetTypesBeta3 = [
   'controller',
   'query',
   'reset',
+  'export',
 ] as const;
 export type WidgetTypeBeta3 = (typeof WidgetTypesBeta3)[number];
 export interface WidgetBeta3 {

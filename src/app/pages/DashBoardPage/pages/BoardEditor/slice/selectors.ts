@@ -93,6 +93,15 @@ export const selectHasResetBtn = createSelector(
     return !!target;
   },
 );
+export const selectHasExportBtn = createSelector(
+  [selectSortAllWidgets],
+  allWidgets => {
+    let target = allWidgets.find(
+      it => it.config.originalType === ORIGINAL_TYPE_MAP.exportBtn,
+    );
+    return !!target;
+  },
+);
 export const selectLayoutWidgetMap = createSelector(
   [selectAllWidgetMap],
   allWidgetMap => {

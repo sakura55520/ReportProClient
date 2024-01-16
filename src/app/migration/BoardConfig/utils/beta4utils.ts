@@ -356,8 +356,10 @@ export const convertBtnWidgetToBeta4 = (widget: WidgetBeta3) => {
   let newWidget = {} as Widget;
   if (subType === 'query') {
     newWidget = widgetManagerInstance.toolkit('queryBtn').create({ ...widget });
-  } else {
+  } else if (subType === 'reset') {
     newWidget = widgetManagerInstance.toolkit('resetBtn').create({ ...widget });
+  } else {
+    newWidget = widgetManagerInstance.toolkit('exportBtn').create({ ...widget });
   }
   newWidget = commonBeta4Convert(newWidget, widget);
   return newWidget;
@@ -410,7 +412,7 @@ export const convertWidgetToBeta4 = (widget: WidgetBeta3) => {
     return convertContainerWidgetToBeta4(widget);
   }
   // query
-  if (widgetType === 'query' || widgetType === 'reset') {
+  if (widgetType === 'query' || widgetType === 'reset' || widgetType === 'export') {
     return convertBtnWidgetToBeta4(widget);
   }
 

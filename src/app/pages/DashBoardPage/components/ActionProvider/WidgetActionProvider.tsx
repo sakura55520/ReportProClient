@@ -35,6 +35,7 @@ import { ORIGINAL_TYPE_MAP } from '../../constants';
 import { boardActions } from '../../pages/Board/slice';
 import {
   resetControllerAction,
+  widgetsExportAction,
   widgetsQueryAction,
 } from '../../pages/Board/slice/asyncActions';
 import { renderedWidgetAsync } from '../../pages/Board/slice/thunk';
@@ -60,7 +61,7 @@ import {
   selectWidgetAction,
   widgetsToPositionAction,
 } from '../../pages/BoardEditor/slice/actions/actions';
-import { editWidgetsQueryAction } from '../../pages/BoardEditor/slice/actions/controlActions';
+import { editWidgetsExportAction, editWidgetsQueryAction } from '../../pages/BoardEditor/slice/actions/controlActions';
 import { renderedEditWidgetAsync } from '../../pages/BoardEditor/slice/thunk';
 import { Widget, WidgetConf } from '../../types/widgetTypes';
 
@@ -145,6 +146,13 @@ export const WidgetActionProvider: FC<{
             return;
           } else {
             dispatch(resetControllerAction({ boardId, renderMode }));
+          }
+        }, 500),
+        onWidgetsExport: debounce(() => {
+          if (boardEditing) {
+            dispatch(editWidgetsExportAction());
+          } else {
+            dispatch(widgetsExportAction({ boardId, renderMode }));
           }
         }, 500),
         onRefreshWidgetsByController: debounce((widget: Widget) => {
@@ -313,6 +321,7 @@ export interface WidgetActionContextProps {
   onUpdateWidgetConfigByKey: (opt: { wid: string; key: string; val }) => void;
   onRefreshWidgetsByController: (widget: Widget) => void;
   onWidgetsQuery: () => void;
+  onWidgetsExport: () => void;
   onRenderedWidgetById: (wid: string) => void;
   onChangeGroupRect: (args: {
     wid: string;

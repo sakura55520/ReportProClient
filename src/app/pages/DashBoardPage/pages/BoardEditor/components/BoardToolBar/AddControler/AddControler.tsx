@@ -25,7 +25,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { G60 } from 'styles/StyleConstants';
 import { ORIGINAL_TYPE_MAP } from '../../../../../constants';
 import { addControllerAction } from '../../../slice/actions/controlActions';
-import { selectHasQueryBtn, selectHasResetBtn } from '../../../slice/selectors';
+import { selectHasQueryBtn, selectHasResetBtn, selectHasExportBtn } from '../../../slice/selectors';
 import { BoardToolBarContext } from '../context/BoardToolBarContext';
 
 export interface AddControlBtnProps {}
@@ -44,6 +44,7 @@ export const AddController: React.FC<AddControlBtnProps> = () => {
   const dispatch = useDispatch();
   const hasQueryBtn = useSelector(selectHasQueryBtn);
   const hasResetBtn = useSelector(selectHasResetBtn);
+  const hasExportBtn = useSelector(selectHasExportBtn);
   const onAddController = (info: { key: any }) => {
     dispatch(
       addControllerAction({
@@ -124,6 +125,11 @@ export const AddController: React.FC<AddControlBtnProps> = () => {
       icon: '',
       type: ORIGINAL_TYPE_MAP.resetBtn,
       disabled: hasResetBtn,
+    },
+    {
+      icon: '',
+      type: ORIGINAL_TYPE_MAP.exportBtn,
+      disabled: hasExportBtn,
     },
   ];
   const renderTitle = (text: string) => {

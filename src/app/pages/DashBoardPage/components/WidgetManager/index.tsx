@@ -29,6 +29,7 @@ import timeProto from '../Widgets/ControllerWidget/config/timeProto';
 import valueProto from '../Widgets/ControllerWidget/config/valueProto';
 import linkedChartProto from '../Widgets/DataChartWidget/linkedChartConfig';
 import ownedChartProto from '../Widgets/DataChartWidget/ownedChartConfig';
+import exportBtnProto from '../Widgets/ExportBtnWidget/exportBtnConfig';
 import groupProto from '../Widgets/GroupWidget/config';
 import iframeProto from '../Widgets/IframeWidget/iframeConfig';
 import imageProto from '../Widgets/ImageWidget/imageConfig';
@@ -51,6 +52,7 @@ const protoList: WidgetProto[] = [
   timerProto,
   queryBtnProto, //   button
   resetBtnProto,
+  exportBtnProto,
   dropdownListProto, //controller
   multiDropdownListProto,
   checkboxGroupProto,
