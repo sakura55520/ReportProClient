@@ -61,9 +61,7 @@ import {
   selectWidgetAction,
   widgetsToPositionAction,
 } from '../../pages/BoardEditor/slice/actions/actions';
-import {
-  editWidgetsQueryAction,
-} from '../../pages/BoardEditor/slice/actions/controlActions';
+import { editWidgetsQueryAction } from '../../pages/BoardEditor/slice/actions/controlActions';
 import { renderedEditWidgetAsync } from '../../pages/BoardEditor/slice/thunk';
 import { Widget, WidgetConf } from '../../types/widgetTypes';
 
@@ -154,7 +152,12 @@ export const WidgetActionProvider: FC<{
           if (boardEditing) {
             return;
           } else {
-            dispatch(widgetsExportAction({ boardId, downloadType:DownloadFileType.Excel }));
+            dispatch(
+              widgetsExportAction({
+                boardId,
+                downloadType: DownloadFileType.Excel,
+              }),
+            );
           }
         }, 500),
         onRefreshWidgetsByController: debounce((widget: Widget) => {

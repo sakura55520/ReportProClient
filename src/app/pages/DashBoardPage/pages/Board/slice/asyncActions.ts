@@ -263,35 +263,34 @@ export const resetControllerAction =
   };
 
 export const widgetsExportAction =
-(params: { boardId: string; downloadType: DownloadFileType }) =>
-async (dispatch, getState) => {
-  const state = getState() as RootState;
-  const { boardId, downloadType } = params;
-  const vizs = state.viz?.vizs;
-  const folderId = vizs?.filter(v => v.relId === boardId)[0].id;
-  const boardInfoRecord = state.board?.boardInfoRecord;
-  let imageWidth = 0;
+  (params: { boardId: string; downloadType: DownloadFileType }) =>
+  async (dispatch, getState) => {
+    const state = getState() as RootState;
+    const { boardId, downloadType } = params;
+    const vizs = state.viz?.vizs;
+    const folderId = vizs?.filter(v => v.relId === boardId)[0].id;
+    const boardInfoRecord = state.board?.boardInfoRecord;
+    let imageWidth = 0;
 
-  if (boardInfoRecord) {
-    const { boardWidthHeight } = Object.values(boardInfoRecord)[0];
-    imageWidth = boardWidthHeight[0];
-  }
+    if (boardInfoRecord) {
+      const { boardWidthHeight } = Object.values(boardInfoRecord)[0];
+      imageWidth = boardWidthHeight[0];
+    }
 
-  const { requestParams, fileName } = await dispatch(
-    getBoardDownloadParams({ boardId }),
-  );
+    const { requestParams, fileName } = await dispatch(
+      getBoardDownloadParams({ boardId }),
+    );
 
-  dispatch(
-    makeDownloadDataExcel({
-      downloadParams:
-        downloadType === DownloadFileType.Excel
-          ? requestParams
-          : [{ analytics: false, vizType: 'dashboard', vizId: folderId }],
-      fileName,
-      downloadType,
-      imageWidth,
-      resolve: () => {
-      },
-    }),
-  );
-};
+    dispatch(
+      makeDownloadDataExcel({
+        downloadParams:
+          downloadType === DownloadFileType.Excel
+            ? requestParams
+            : [{ analytics: false, vizType: 'dashboard', vizId: folderId }],
+        fileName,
+        downloadType,
+        imageWidth,
+        resolve: () => {},
+      }),
+    );
+  };
