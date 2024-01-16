@@ -469,74 +469,82 @@ export function modelListFormsTreeByTableName(model, type) {
 export const openWindow = (
   url: string,
   opt?: {
-    target?: '_self' | '_blank' | string
-    noopener?: boolean
-    noreferrer?: boolean
-  }
+    target?: '_self' | '_blank' | string;
+    noopener?: boolean;
+    noreferrer?: boolean;
+  },
 ) => {
-  const { target = '__blank', noopener = true, noreferrer = true } = opt || {}
-  const feature: string[] = []
+  const { target = '__blank', noopener = true, noreferrer = true } = opt || {};
+  const feature: string[] = [];
 
-  noopener && feature.push('noopener=yes')
-  noreferrer && feature.push('noreferrer=yes')
+  noopener && feature.push('noopener=yes');
+  noreferrer && feature.push('noreferrer=yes');
 
-  window.open(url, target, feature.join(','))
-}
+  window.open(url, target, feature.join(','));
+};
 
 export const downloadByUrl = ({
   url,
   target = '_blank',
-  fileName
+  fileName,
 }: {
-  url: string
-  target?: '_self' | '_blank'
-  fileName?: string
+  url: string;
+  target?: '_self' | '_blank';
+  fileName?: string;
 }): boolean => {
-  const isChrome = window.navigator.userAgent.toLowerCase().indexOf('chrome') > -1
-  const isSafari = window.navigator.userAgent.toLowerCase().indexOf('safari') > -1
+  const isChrome =
+    window.navigator.userAgent.toLowerCase().indexOf('chrome') > -1;
+  const isSafari =
+    window.navigator.userAgent.toLowerCase().indexOf('safari') > -1;
 
   if (/(iP)/g.test(window.navigator.userAgent)) {
-    console.error('Your browser does not support download!')
-    return false
+    console.error('Your browser does not support download!');
+    return false;
   }
   if (isChrome || isSafari) {
-    const link = document.createElement('a')
-    link.href = url
-    link.target = target
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = target;
 
     if (link.download !== undefined) {
-      link.download = fileName || url.substring(url.lastIndexOf('/') + 1, url.length)
+      link.download =
+        fileName || url.substring(url.lastIndexOf('/') + 1, url.length);
     }
 
     if (document.createEvent) {
-      const e = document.createEvent('MouseEvents')
-      e.initEvent('click', true, true)
-      link.dispatchEvent(e)
-      return true
+      const e = document.createEvent('MouseEvents');
+      e.initEvent('click', true, true);
+      link.dispatchEvent(e);
+      return true;
     }
   }
   if (url.indexOf('?') === -1) {
-    url += '?download'
+    url += '?download';
   }
 
-  openWindow(url, { target })
-  return true
-}
+  openWindow(url, { target });
+  return true;
+};
 
-export const downloadByData = (data: BlobPart, filename: string, mime?: string, bom?: BlobPart) => {
-  const blobData = typeof bom !== 'undefined' ? [bom, data] : [data]
-  const blob = new Blob(blobData, { type: mime || 'application/octet-stream' })
+export const downloadByData = (
+  data: BlobPart,
+  filename: string,
+  mime?: string,
+  bom?: BlobPart,
+) => {
+  const blobData = typeof bom !== 'undefined' ? [bom, data] : [data];
+  const blob = new Blob(blobData, { type: mime || 'application/octet-stream' });
 
-  const blobURL = window.URL.createObjectURL(blob)
-  const tempLink = document.createElement('a')
-  tempLink.style.display = 'none'
-  tempLink.href = blobURL
-  tempLink.setAttribute('download', filename)
+  const blobURL = window.URL.createObjectURL(blob);
+  const tempLink = document.createElement('a');
+  tempLink.style.display = 'none';
+  tempLink.href = blobURL;
+  tempLink.setAttribute('download', filename);
   if (typeof tempLink.download === 'undefined') {
-    tempLink.setAttribute('target', '_blank')
+    tempLink.setAttribute('target', '_blank');
   }
-  document.body.appendChild(tempLink)
-  tempLink.click()
-  document.body.removeChild(tempLink)
-  window.URL.revokeObjectURL(blobURL)
-}
+  document.body.appendChild(tempLink);
+  tempLink.click();
+  document.body.removeChild(tempLink);
+  window.URL.revokeObjectURL(blobURL);
+};

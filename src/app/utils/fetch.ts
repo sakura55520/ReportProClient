@@ -33,9 +33,9 @@ import { saveAs } from 'file-saver';
 import i18next from 'i18next';
 import qs from 'qs';
 import { request2, requestWithHeader } from 'utils/request';
+import { downloadByData } from 'utils/utils';
 import { convertToChartDto } from './ChartDtoHelper';
 import { getAllColumnInMeta } from './chartHelper';
-import { downloadByData } from 'utils/utils';
 
 export const getDistinctFields = async (
   viewId: string,
