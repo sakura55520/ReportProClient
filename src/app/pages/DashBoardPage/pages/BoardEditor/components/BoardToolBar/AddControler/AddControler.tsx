@@ -25,7 +25,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { G60 } from 'styles/StyleConstants';
 import { ORIGINAL_TYPE_MAP } from '../../../../../constants';
 import { addControllerAction } from '../../../slice/actions/controlActions';
-import { selectHasQueryBtn, selectHasResetBtn, selectHasExportBtn } from '../../../slice/selectors';
+import {
+  selectHasExportBtn,
+  selectHasQueryBtn,
+  selectHasResetBtn,
+} from '../../../slice/selectors';
 import { BoardToolBarContext } from '../context/BoardToolBarContext';
 
 export interface AddControlBtnProps {}

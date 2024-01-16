@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { ControllerFacadeTypes } from 'app/constants';
+import { ControllerFacadeTypes, DownloadFileType } from 'app/constants';
 import { ChartMouseEventParams } from 'app/types/Chart';
 import { ChartConfig } from 'app/types/ChartConfig';
 import debounce from 'lodash/debounce';
@@ -61,7 +61,9 @@ import {
   selectWidgetAction,
   widgetsToPositionAction,
 } from '../../pages/BoardEditor/slice/actions/actions';
-import { editWidgetsExportAction, editWidgetsQueryAction } from '../../pages/BoardEditor/slice/actions/controlActions';
+import {
+  editWidgetsQueryAction,
+} from '../../pages/BoardEditor/slice/actions/controlActions';
 import { renderedEditWidgetAsync } from '../../pages/BoardEditor/slice/thunk';
 import { Widget, WidgetConf } from '../../types/widgetTypes';
 
@@ -150,9 +152,9 @@ export const WidgetActionProvider: FC<{
         }, 500),
         onWidgetsExport: debounce(() => {
           if (boardEditing) {
-            dispatch(editWidgetsExportAction());
+            return;
           } else {
-            dispatch(widgetsExportAction({ boardId, renderMode }));
+            dispatch(widgetsExportAction({ boardId, downloadType:DownloadFileType.Excel }));
           }
         }, 500),
         onRefreshWidgetsByController: debounce((widget: Widget) => {

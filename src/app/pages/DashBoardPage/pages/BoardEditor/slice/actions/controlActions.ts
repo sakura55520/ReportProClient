@@ -46,6 +46,13 @@ export const addControllerAction =
         dispatch(addWidgetsToEditBoard([resetWidget]));
 
         break;
+      case 'exportBtn':
+        const exportWidget = widgetManagerInstance.toolkit('exportBtn').create({
+          boardType: opt.boardType,
+        });
+        dispatch(addWidgetsToEditBoard([exportWidget]));
+
+        break;
       default:
         dispatch(
           editDashBoardInfoActions.changeControllerPanel({
