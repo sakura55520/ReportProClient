@@ -35,6 +35,7 @@ import qs from 'qs';
 import { request2, requestWithHeader } from 'utils/request';
 import { convertToChartDto } from './ChartDtoHelper';
 import { getAllColumnInMeta } from './chartHelper';
+import { downloadByData } from 'utils/utils';
 
 export const getDistinctFields = async (
   viewId: string,
@@ -95,6 +96,35 @@ export const getDistinctFields = async (
     return filterSqlOperatorName(requestParams, response?.data);
   }
 };
+
+export const makeDownloadDataExcel =
+  (params: {
+    downloadParams: ChartDataRequest[];
+    fileName: string;
+    downloadType: DownloadFileType;
+    imageWidth?: number;
+    resolve: () => void;
+  }) =>
+  async () => {
+    const { downloadParams, fileName, resolve, downloadType, imageWidth } =
+      params;
+    const res: any = await request2<{}>({
+      url: `download/direct/excel`,
+      method: 'POST',
+      data: {
+        downloadParams: downloadParams,
+        fileName: fileName,
+        downloadType,
+        imageWidth,
+      },
+      responseType: 'blob',
+    });
+    if (res) {
+      downloadByData(res, fileName, 'application/vnd.ms-excel');
+      message.success(i18next.t('viz.action.exportSuccess'));
+    }
+    resolve();
+  };
 
 export const makeDownloadDataTask =
   (params: {

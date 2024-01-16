@@ -904,6 +904,7 @@
         "save": "保存"
       },
       "downloadTaskSuccess": "下载任务创建成功",
+      "exportSuccess": "导出成功",
       "edit": "编辑",
       "run": "运行",
       "publish": "发布",

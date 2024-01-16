@@ -906,6 +906,7 @@
         "save": "Save"
       },
       "downloadTaskSuccess": "Download task created successfully",
+      "exportSuccess": "Export successfully",
       "edit": "Edit",
       "run": "Run",
       "publish": "Publish",
