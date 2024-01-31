@@ -64,6 +64,7 @@ const RecommendRangeTimeSelector: FC<
               RECOMMEND_TIME.YESTERDAY,
               RECOMMEND_TIME.THIS_WEEK,
               RECOMMEND_TIME.THIS_MONTH,
+              RECOMMEND_TIME.THIS_MONTH1,
             ].map(time => (
               <Radio key={time} value={time}>
                 {t(time)}
