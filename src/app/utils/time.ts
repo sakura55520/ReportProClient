@@ -44,8 +44,14 @@ export function getOffsetTimeRange(
   unit?,
 ): (unitTime, dateFormat?) => [string, string] {
   return (unitOfTime, dateFormat?) => {
-    const startTime = moment().startOf(unitOfTime).add(amount?.[0], unit);
-    const endTime = moment().endOf(unitOfTime).add(amount?.[1], unit);
+    const startTime = moment()
+      .subtract(1, 'day')
+      .startOf(unitOfTime)
+      .add(amount?.[0], unit);
+    const endTime = moment()
+      .subtract(1, 'day')
+      .endOf(unitOfTime)
+      .add(amount?.[1], unit);
     return [
       startTime.format(dateFormat || TIME_FORMATTER),
       endTime.format(dateFormat || TIME_FORMATTER),
