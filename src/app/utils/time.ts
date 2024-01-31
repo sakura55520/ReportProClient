@@ -39,6 +39,20 @@ export function getTimeRange(
   };
 }
 
+export function getOffsetTimeRange(
+  amount?: [number, number],
+  unit?,
+): (unitTime, dateFormat?) => [string, string] {
+  return (unitOfTime, dateFormat?) => {
+    const startTime = moment().startOf(unitOfTime).add(amount?.[0], unit);
+    const endTime = moment().endOf(unitOfTime).add(amount?.[1], unit);
+    return [
+      startTime.format(dateFormat || TIME_FORMATTER),
+      endTime.format(dateFormat || TIME_FORMATTER),
+    ];
+  };
+}
+
 export function getTime(
   amount?: number | string,
   unit?: unitOfTime.DurationConstructor,
@@ -67,7 +81,7 @@ export function recommendTimeRangeConverter(relativeTimeRange, dateFormat?) {
       timeRange = getTimeRange()('W', dateFormat);
       break;
     case RECOMMEND_TIME.THIS_MONTH:
-      timeRange = getTimeRange()('M', dateFormat);
+      timeRange = getOffsetTimeRange([1, 1], 'd')('M', dateFormat);
       break;
     case RECOMMEND_TIME.LAST_7_DAYS:
       timeRange = getTimeRange([-7, 0], 'd')('d', dateFormat);
