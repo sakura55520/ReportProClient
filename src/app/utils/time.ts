@@ -87,10 +87,10 @@ export function recommendTimeRangeConverter(relativeTimeRange, dateFormat?) {
       timeRange = getTimeRange()('W', dateFormat);
       break;
     case RECOMMEND_TIME.THIS_MONTH:
-      timeRange = getOffsetTimeRange([1, 1], 'd')('M', dateFormat);
+      timeRange = getOffsetTimeRange([0, 0], 'd')('M', dateFormat);
       break;
     case RECOMMEND_TIME.THIS_MONTH1:
-      timeRange = getOffsetTimeRange([0, 0], 'd')('M', dateFormat);
+      timeRange = getOffsetTimeRange([1, 1], 'd')('M', dateFormat);
       break;
     case RECOMMEND_TIME.LAST_7_DAYS:
       timeRange = getTimeRange([-7, 0], 'd')('d', dateFormat);
