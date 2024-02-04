@@ -493,10 +493,10 @@ class BasicTableChart extends ReactChart {
       const header = this.findHeader(c.uid, tableHeaders);
       const rowUniqKey = chartDataSet.getFieldKey(c);
 
-      const [columnWidth, getUseColumnWidth] = getStyles(
+      const [columnWidth, getUseColumnWidth, lineFeed] = getStyles(
         getAllColumnListInfo,
         [c.uid!, 'columnStyle'],
-        ['columnWidth', 'useColumnWidth'],
+        ['columnWidth', 'useColumnWidth', 'lineFeed'],
       );
       const datas = chartDataSet?.map(dc => {
         const text = dc.getCell(c);
@@ -546,6 +546,7 @@ class BasicTableChart extends ReactChart {
               this.tablePadding * 2 +
               this.tableCellBorder * 2,
           getUseColumnWidth,
+          lineFeed,
         },
       };
     });
@@ -878,9 +879,11 @@ class BasicTableChart extends ReactChart {
         colName,
         width: colMaxWidth,
         fixed: null,
-        ellipsis: {
-          showTitle: false,
-        },
+        ellipsis: columnConfig?.lineFeed
+          ? undefined
+          : {
+              showTitle: false,
+            },
         onHeaderCell: record => {
           return {
             ...Omit(record, [

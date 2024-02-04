@@ -108,6 +108,12 @@ const config: ChartConfig = {
                         comType: 'checkbox',
                       },
                       {
+                        label: 'column.lineFeed',
+                        key: 'lineFeed',
+                        default: false,
+                        comType: 'checkbox',
+                      },
+                      {
                         label: 'column.columnWidth',
                         key: 'columnWidth',
                         default: 100,
@@ -500,6 +506,7 @@ const config: ChartConfig = {
           enableFixedCol: '开启固定列宽',
           fixedColWidth: '固定列宽度设置',
           font: '字体与样式',
+          lineFeed: '是否换行',
         },
         style: {
           title: '表格样式',
@@ -568,6 +575,7 @@ const config: ChartConfig = {
           enableFixedCol: 'Enable Fixed Column',
           fixedColWidth: 'Fixed Column Width',
           font: 'Font and Style',
+          lineFeed: 'Line Feed',
         },
         style: {
           title: 'Table Style',
