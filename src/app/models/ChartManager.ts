@@ -18,6 +18,7 @@
 
 import {
   AreaChart,
+  BasicBoxplotChart,
   BasicDoubleYChart,
   BasicFunnelChart,
   BasicGaugeChart,
@@ -120,6 +121,7 @@ class ChartManager {
       new AreaChart(),
       new StackAreaChart(),
       new BasicScatterChart(),
+      new BasicBoxplotChart(),
       new PieChart(),
       new DoughnutChart(),
       new RoseChart(),

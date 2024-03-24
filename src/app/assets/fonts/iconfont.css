@@ -294,6 +294,10 @@
   content: '\e604';
 }
 
+.icon-fsux_tubiao_boxplot:before {
+  content: '\e613';
+}
+
 .icon-fsux_tubiao_baifenbiduijizhuzhuangtu:before {
   content: '\e605';
 }

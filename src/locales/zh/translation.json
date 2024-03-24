@@ -847,6 +847,7 @@
           "clusterBarChart": "条形图",
           "clusterColumnChart": "柱状图",
           "doughnutChart": "环形图",
+          "boxplotChart": "箱线图",
           "normalOutlineMap": "普通轮廓地图",
           "percentageStackBarChart": "百分比堆叠条形图",
           "percentageStackColumnChart": "百分比堆叠柱状图",

@@ -19,6 +19,7 @@
 export { default as AreaChart } from './AreaChart';
 export { default as BasicAreaChart } from './BasicAreaChart';
 export { default as BasicBarChart } from './BasicBarChart';
+export { default as BasicBoxplotChart } from './BasicBoxplotChart';
 export { default as BasicDoubleYChart } from './BasicDoubleYChart';
 export { default as BasicFunnelChart } from './BasicFunnelChart';
 export { default as BasicGaugeChart } from './BasicGaugeChart';
