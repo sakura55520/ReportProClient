@@ -840,6 +840,7 @@
           "lineChart": "折线图",
           "outlineMap": "轮廓地图",
           "pieChart": "饼图",
+          "sunburstChart": "旭日图",
           "radarChart": "雷达图",
           "richText": "富文本",
           "scatterChart": "散点图",

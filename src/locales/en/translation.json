@@ -842,6 +842,7 @@
           "lineChart": "Line Chart",
           "outlineMap": "Outline Map",
           "pieChart": "Pie Chart",
+          "sunburstChart": "Sunburst Chart",
           "radarChart": "Radar Chart",
           "richText": "Rich Text",
           "scatterChart": "Scatter Chart",

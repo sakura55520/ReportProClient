@@ -37,6 +37,7 @@ import {
   StackAreaChart,
   StackBarChart,
   StackColumnChart,
+  SunburstChart,
   WaterfallChart,
 } from 'app/components/ChartGraph';
 import { IChart } from 'app/types/Chart';
@@ -122,6 +123,7 @@ class ChartManager {
       new PieChart(),
       new DoughnutChart(),
       new RoseChart(),
+      new SunburstChart(),
       new BasicFunnelChart(),
       new BasicDoubleYChart(),
       // new WordCloudChart(),
