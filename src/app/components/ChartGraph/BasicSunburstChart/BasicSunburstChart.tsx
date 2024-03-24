@@ -47,7 +47,6 @@ import {
   valueFormatter,
 } from 'app/utils/chartHelper';
 import { init } from 'echarts';
-import { isEmpty } from 'lodash-es';
 import Config from './config';
 import { PieSeries, PieSeriesImpl, PieSeriesStyle } from './types';
 
@@ -90,7 +89,7 @@ class BasicSunburstChart extends Chart {
   }
 
   onUpdated(options: BrokerOption, context: BrokerContext) {
-    if (!isEmpty(options.selectedItems)) return;
+    if (options.selectedItems?.length) return;
     if (!options.dataset || !options.dataset.columns || !options.config) {
       return;
     }
