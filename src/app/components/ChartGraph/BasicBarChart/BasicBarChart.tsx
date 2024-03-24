@@ -453,7 +453,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
     dataConfig: ChartDataSectionField,
   ): BarSeriesImpl {
     return {
-      type: 'bar',
+      type: dataConfig.chartType || 'bar',
       sampling: 'average',
       barGap: this.getSeriesBarGap(styleConfigs),
       barWidth: this.getSeriesBarWidth(styleConfigs),

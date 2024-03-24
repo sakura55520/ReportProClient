@@ -29,6 +29,7 @@ import { ChartDataViewMeta } from 'app/types/ChartDataViewMeta';
 import { FC } from 'react';
 import AggregationAction from '../ChartFieldAction/AggregationAction';
 import AggregationLimitAction from '../ChartFieldAction/AggregationLimitAction';
+import ChartTypeAction from '../ChartFieldAction/ChartTypeAction';
 import DateLevelAction from '../ChartFieldAction/DateLevelAction/DateLevelAction';
 import SortAction from '../ChartFieldAction/SortAction';
 import { updateDataConfigByField } from './utils';
@@ -58,6 +59,7 @@ const ChartDataConfigSectionActionMenu: FC<
     ChartDataSectionFieldActionType.Aggregate,
     ChartDataSectionFieldActionType.AggregateLimit,
     ChartDataSectionFieldActionType.DateLevel,
+    ChartDataSectionFieldActionType.ChartType,
   ];
 
   const handleFieldConfigChanged = (
@@ -133,6 +135,18 @@ const ChartDataConfigSectionActionMenu: FC<
     if (actionName === ChartDataSectionFieldActionType.Sortable) {
       return (
         <SortAction
+          config={fieldConfig}
+          onConfigChange={(config, needRefresh) => {
+            handleFieldConfigChanged(uid, config, needRefresh);
+          }}
+          options={options}
+          mode="menu"
+        />
+      );
+    }
+    if (actionName === ChartDataSectionFieldActionType.ChartType) {
+      return (
+        <ChartTypeAction
           config={fieldConfig}
           onConfigChange={(config, needRefresh) => {
             handleFieldConfigChanged(uid, config, needRefresh);

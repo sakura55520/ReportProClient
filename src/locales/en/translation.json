@@ -658,6 +658,10 @@
             "desc": "Descending",
             "customize": "Customized"
           },
+          "chartType": {
+            "line": "Line",
+            "bar": "Bar"
+          },
           "format": {
             "title": "Format Setting",
             "default": "Default",
@@ -697,6 +701,7 @@
         "enum": {
           "actionType": {
             "sortable": "Sortable",
+            "chartType": "Chart Type",
             "alias": "Alias",
             "format": "Format",
             "aggregate": "Aggregate",

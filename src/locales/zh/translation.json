@@ -656,6 +656,10 @@
             "desc": "降序排列",
             "customize": "自定义"
           },
+          "chartType": {
+            "line": "折线",
+            "bar": "柱状"
+          },
           "format": {
             "title": "格式设置",
             "default": "默认值",
@@ -695,6 +699,7 @@
         "enum": {
           "actionType": {
             "sortable": "排序",
+            "chartType": "图表类型",
             "alias": "别名",
             "format": "格式",
             "aggregate": "聚合",

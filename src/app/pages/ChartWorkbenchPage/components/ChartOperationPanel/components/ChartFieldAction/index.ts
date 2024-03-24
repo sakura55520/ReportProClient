@@ -20,6 +20,7 @@ import AggregationAction from './AggregationAction';
 import AggregationColorizeAction from './AggregationColorizeAction';
 import AggregationLimitAction from './AggregationLimitAction';
 import AliasAction from './AliasAction';
+import ChartTypeAction from './ChartTypeAction/ChartTypeAction';
 import ColorizeRangeAction from './ColorizeRangeAction';
 import ColorizeSingleAction from './ColorizeSingleAction';
 import FilterActions from './FilterAction';
@@ -34,6 +35,7 @@ const actions = {
   AliasAction,
   NumberFormatAction,
   SortAction,
+  ChartTypeAction,
   AggregationLimitAction,
   FilterAction,
   AggregationColorizeAction,

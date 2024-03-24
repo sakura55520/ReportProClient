@@ -99,6 +99,11 @@ export enum SortActionType {
   Customize = 'CUSTOMIZE',
 }
 
+export enum ChartActionType {
+  BAR = 'bar',
+  LINE = 'line',
+}
+
 export enum FieldFormatType {
   Default = 'default',
   Numeric = 'numeric',
@@ -167,6 +172,7 @@ export const ChartDataSectionFieldActionType = {
   ColorizeSingle: 'colorSingle',
   Size: 'size',
   DateLevel: 'dateLevel',
+  ChartType: 'chartType',
 };
 
 export const FilterRelationType = {
