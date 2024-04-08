@@ -667,7 +667,7 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
     switch (legendPos) {
       case 'top':
         orient = 'horizontal';
-        positions = { top: 8, left: 8, right: 8, height: 32 };
+        positions = { top, left: 8, right: 8, height: 32 };
         break;
       case 'bottom':
         orient = 'horizontal';
@@ -675,11 +675,11 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
         break;
       case 'left':
         orient = 'vertical';
-        positions = { left: 8, top: 16, bottom: 24, width: 96 };
+        positions = { left: 8, top, bottom: 24, width: 96 };
         break;
       default:
         orient = 'vertical';
-        positions = { right: 8, top: 16, bottom: 24, width: 96 };
+        positions = { right: 8, top, bottom: 24, width: 96 };
         break;
     }
     const selected: { [x: string]: boolean } = seriesNames.reduce(
@@ -695,7 +695,6 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
       show,
       type,
       height: height || null,
-      top: top || null,
       orient,
       selected,
       data: seriesNames,

@@ -554,7 +554,7 @@ class BasicLineChart extends Chart {
     switch (legendPos) {
       case 'top':
         orient = 'horizontal';
-        positions = { top: 8, left: 8, right: 8, height: 32 };
+        positions = { top, left: 8, right: 8, height: 32 };
         break;
       case 'bottom':
         orient = 'horizontal';
@@ -562,11 +562,11 @@ class BasicLineChart extends Chart {
         break;
       case 'left':
         orient = 'vertical';
-        positions = { left: 8, top: 16, bottom: 24, width: 96 };
+        positions = { left: 8, top, bottom: 24, width: 96 };
         break;
       default:
         orient = 'vertical';
-        positions = { right: 8, top: 16, bottom: 24, width: 96 };
+        positions = { right: 8, top, bottom: 24, width: 96 };
         break;
     }
     const selected = seriesNames.reduce(
@@ -583,7 +583,6 @@ class BasicLineChart extends Chart {
       type,
       orient,
       height: height || null,
-      top: top || null,
       selected,
       data: seriesNames,
       textStyle: font,

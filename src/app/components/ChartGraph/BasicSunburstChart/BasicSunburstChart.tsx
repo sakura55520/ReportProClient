@@ -281,7 +281,7 @@ class BasicSunburstChart extends Chart {
     switch (legendPos) {
       case 'top':
         orient = 'horizontal';
-        positions = { top: 8, left: 8, right: 8, height: 32 };
+        positions = { top, left: 8, right: 8, height: 32 };
         break;
       case 'bottom':
         orient = 'horizontal';
@@ -289,11 +289,11 @@ class BasicSunburstChart extends Chart {
         break;
       case 'left':
         orient = 'vertical';
-        positions = { left: 8, top: 16, bottom: 24, width: 96 };
+        positions = { left: 8, top, bottom: 24, width: 96 };
         break;
       default:
         orient = 'vertical';
-        positions = { right: 8, top: 16, bottom: 24 };
+        positions = { right: 8, top, bottom: 24 };
         break;
     }
 
@@ -302,7 +302,6 @@ class BasicSunburstChart extends Chart {
       show,
       type,
       height: height || null,
-      top: top || null,
       orient,
       selected,
       textStyle: font,
