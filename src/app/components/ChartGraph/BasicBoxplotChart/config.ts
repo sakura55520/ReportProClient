@@ -231,7 +231,7 @@ const config: ChartConfig = {
         {
           label: 'legend.top',
           key: 'top',
-          default: 8,
+          default: 0,
           comType: 'inputNumber',
         },
         {
