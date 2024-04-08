@@ -144,6 +144,12 @@ const config: ChartConfig = {
           },
         },
         {
+          label: 'legend.top',
+          key: 'top',
+          default: 8,
+          comType: 'inputNumber',
+        },
+        {
           label: 'viz.palette.style.font',
           key: 'font',
           comType: 'font',
@@ -560,6 +566,7 @@ const config: ChartConfig = {
           selectAll: '图例全选',
           position: '图例位置',
           height: '图例高度',
+          top: '顶部距离',
         },
         data: {
           color: '颜色',
@@ -625,6 +632,7 @@ const config: ChartConfig = {
           selectAll: 'Select All',
           position: 'Position',
           height: 'Height',
+          top: 'Top',
         },
         data: {
           color: 'Color',

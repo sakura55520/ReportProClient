@@ -543,10 +543,10 @@ class BasicLineChart extends Chart {
   }
 
   private getLegendStyle(styles, seriesNames): LegendStyle {
-    const [show, type, font, legendPos, selectAll, height] = getStyles(
+    const [show, type, font, legendPos, selectAll, height, top] = getStyles(
       styles,
       ['legend'],
-      ['showLegend', 'type', 'font', 'position', 'selectAll', 'height'],
+      ['showLegend', 'type', 'font', 'position', 'selectAll', 'height', 'top'],
     );
     let positions = {};
     let orient = '';
@@ -583,6 +583,7 @@ class BasicLineChart extends Chart {
       type,
       orient,
       height: height || null,
+      top: top || null,
       selected,
       data: seriesNames,
       textStyle: font,

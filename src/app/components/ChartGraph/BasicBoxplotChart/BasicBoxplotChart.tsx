@@ -649,10 +649,10 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
 
   private getLegendStyle(styles, series): LegendStyle {
     const seriesNames: string[] = (series || []).map((col: any) => col?.name);
-    const [show, type, font, legendPos, selectAll, height] = getStyles(
+    const [show, type, font, legendPos, selectAll, height, top] = getStyles(
       styles,
       ['legend'],
-      ['showLegend', 'type', 'font', 'position', 'selectAll', 'height'],
+      ['showLegend', 'type', 'font', 'position', 'selectAll', 'height', 'top'],
     );
     let positions: {
       width?: number;
@@ -695,6 +695,7 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
       show,
       type,
       height: height || null,
+      top: top || null,
       orient,
       selected,
       data: seriesNames,

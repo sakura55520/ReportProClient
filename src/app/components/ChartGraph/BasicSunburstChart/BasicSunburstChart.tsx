@@ -256,10 +256,10 @@ class BasicSunburstChart extends Chart {
     styles: ChartStyleConfig[],
     series: PieSeriesStyle | PieSeriesStyle[],
   ): LegendStyle {
-    const [show, type, font, legendPos, selectAll, height] = getStyles(
+    const [show, type, font, legendPos, selectAll, height, top] = getStyles(
       styles,
       ['legend'],
-      ['showLegend', 'type', 'font', 'position', 'selectAll', 'height'],
+      ['showLegend', 'type', 'font', 'position', 'selectAll', 'height', 'top'],
     );
     let positions = {};
     let orient = '';
@@ -302,6 +302,7 @@ class BasicSunburstChart extends Chart {
       show,
       type,
       height: height || null,
+      top: top || null,
       orient,
       selected,
       textStyle: font,

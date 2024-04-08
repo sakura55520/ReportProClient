@@ -634,6 +634,7 @@ const config: ChartConfig = {
           selectAll: '图例全选',
           position: '图例位置',
           height: '图例高度',
+          top: '顶部距离',
         },
         graphType: {
           line: '折线图',
@@ -721,6 +722,7 @@ const config: ChartConfig = {
           selectAll: 'Select All',
           position: 'Position',
           height: 'Height',
+          top: 'Top',
         },
         leftY: {
           graph: 'Show Graph',
