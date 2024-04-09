@@ -1077,6 +1077,7 @@
         "queryBtn": "Query",
         "resetBtn": "Reset",
         "exportBtn": "Export",
+        "fullScreenBtn": "Full Screen",
         "image": "Image",
         "richText": "Rich Text",
         "timer": "Timer",

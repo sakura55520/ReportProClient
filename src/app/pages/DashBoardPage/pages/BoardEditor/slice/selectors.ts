@@ -102,6 +102,15 @@ export const selectHasExportBtn = createSelector(
     return !!target;
   },
 );
+export const selectHasFullScreenBtn = createSelector(
+  [selectSortAllWidgets],
+  allWidgets => {
+    let target = allWidgets.find(
+      it => it.config.originalType === ORIGINAL_TYPE_MAP.fullScreenBtn,
+    );
+    return !!target;
+  },
+);
 export const selectLayoutWidgetMap = createSelector(
   [selectAllWidgetMap],
   allWidgetMap => {

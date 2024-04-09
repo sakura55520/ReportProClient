@@ -22,6 +22,7 @@ import { WidgetContext } from '../WidgetProvider/WidgetProvider';
 import { ControllerWidget } from '../Widgets/ControllerWidget/ControllerWidget';
 import { DataChartWidget } from '../Widgets/DataChartWidget/DataChartWidget';
 import { ExportBtnWidget } from '../Widgets/ExportBtnWidget/ExportBtnWidget';
+import { FullScreenBtnWidget } from '../Widgets/FullScreenBtnWidget/FullScreenBtnWidget';
 import { GroupWidget } from '../Widgets/GroupWidget';
 import { IframeWidget } from '../Widgets/IframeWidget/IframeWidget';
 import { ImageWidget } from '../Widgets/ImageWidget/ImageWidget';
@@ -76,6 +77,8 @@ export const WidgetMapper: React.FC<{
       return <ResetBtnWidget />;
     case ORIGINAL_TYPE_MAP.exportBtn:
       return <ExportBtnWidget />;
+    case ORIGINAL_TYPE_MAP.fullScreenBtn:
+      return <FullScreenBtnWidget />;
     // controller
     case ORIGINAL_TYPE_MAP.dropdownList:
     case ORIGINAL_TYPE_MAP.multiDropdownList:

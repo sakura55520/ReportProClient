@@ -53,6 +53,15 @@ export const addControllerAction =
         dispatch(addWidgetsToEditBoard([exportWidget]));
 
         break;
+      case 'fullScreenBtn':
+        const fullScreenWidget = widgetManagerInstance
+          .toolkit('fullScreenBtn')
+          .create({
+            boardType: opt.boardType,
+          });
+        dispatch(addWidgetsToEditBoard([fullScreenWidget]));
+
+        break;
       default:
         dispatch(
           editDashBoardInfoActions.changeControllerPanel({

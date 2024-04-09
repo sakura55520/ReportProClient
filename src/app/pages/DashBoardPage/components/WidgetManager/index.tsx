@@ -30,6 +30,7 @@ import valueProto from '../Widgets/ControllerWidget/config/valueProto';
 import linkedChartProto from '../Widgets/DataChartWidget/linkedChartConfig';
 import ownedChartProto from '../Widgets/DataChartWidget/ownedChartConfig';
 import exportBtnProto from '../Widgets/ExportBtnWidget/exportBtnConfig';
+import fullScreenBtnProto from '../Widgets/FullScreenBtnWidget/fullScreenBtnConfig';
 import groupProto from '../Widgets/GroupWidget/config';
 import iframeProto from '../Widgets/IframeWidget/iframeConfig';
 import imageProto from '../Widgets/ImageWidget/imageConfig';
@@ -53,6 +54,7 @@ const protoList: WidgetProto[] = [
   queryBtnProto, //   button
   resetBtnProto,
   exportBtnProto,
+  fullScreenBtnProto,
   dropdownListProto, //controller
   multiDropdownListProto,
   checkboxGroupProto,

@@ -358,9 +358,13 @@ export const convertBtnWidgetToBeta4 = (widget: WidgetBeta3) => {
     newWidget = widgetManagerInstance.toolkit('queryBtn').create({ ...widget });
   } else if (subType === 'reset') {
     newWidget = widgetManagerInstance.toolkit('resetBtn').create({ ...widget });
-  } else {
+  } else if (subType === 'export') {
     newWidget = widgetManagerInstance
       .toolkit('exportBtn')
+      .create({ ...widget });
+  } else {
+    newWidget = widgetManagerInstance
+      .toolkit('fullScreenBtn')
       .create({ ...widget });
   }
   newWidget = commonBeta4Convert(newWidget, widget);

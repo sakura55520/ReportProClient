@@ -27,6 +27,7 @@ import { ORIGINAL_TYPE_MAP } from '../../../../../constants';
 import { addControllerAction } from '../../../slice/actions/controlActions';
 import {
   selectHasExportBtn,
+  selectHasFullScreenBtn,
   selectHasQueryBtn,
   selectHasResetBtn,
 } from '../../../slice/selectors';
@@ -49,6 +50,7 @@ export const AddController: React.FC<AddControlBtnProps> = () => {
   const hasQueryBtn = useSelector(selectHasQueryBtn);
   const hasResetBtn = useSelector(selectHasResetBtn);
   const hasExportBtn = useSelector(selectHasExportBtn);
+  const hasFullScreenBtn = useSelector(selectHasFullScreenBtn);
   const onAddController = (info: { key: any }) => {
     dispatch(
       addControllerAction({
@@ -134,6 +136,11 @@ export const AddController: React.FC<AddControlBtnProps> = () => {
       icon: '',
       type: ORIGINAL_TYPE_MAP.exportBtn,
       disabled: hasExportBtn,
+    },
+    {
+      icon: '',
+      type: ORIGINAL_TYPE_MAP.fullScreenBtn,
+      disabled: hasFullScreenBtn,
     },
   ];
   const renderTitle = (text: string) => {

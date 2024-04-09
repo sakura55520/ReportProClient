@@ -36,6 +36,7 @@ import { boardActions } from '../../pages/Board/slice';
 import {
   resetControllerAction,
   widgetsExportAction,
+  widgetsFullScreenAction,
   widgetsQueryAction,
 } from '../../pages/Board/slice/asyncActions';
 import { renderedWidgetAsync } from '../../pages/Board/slice/thunk';
@@ -160,6 +161,9 @@ export const WidgetActionProvider: FC<{
             );
           }
         }, 500),
+        onWidgetsFullScreen: debounce(() => {
+          dispatch(widgetsFullScreenAction());
+        }, 200),
         onRefreshWidgetsByController: debounce((widget: Widget) => {
           dispatch(refreshWidgetsByControllerAction(renderMode, widget));
         }, 500),
@@ -349,6 +353,7 @@ export interface WidgetActionContextProps {
 
   // read
   onWidgetFullScreen: (itemId: string) => void;
+  onWidgetsFullScreen: () => void;
   onWidgetsReset: () => void;
 
   // editor
