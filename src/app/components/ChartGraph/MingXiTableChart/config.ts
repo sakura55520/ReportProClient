@@ -114,6 +114,29 @@ const config: ChartConfig = {
                         comType: 'checkbox',
                       },
                       {
+                        label: 'column.hideNoDataColumns',
+                        key: 'hideNoDataColumns',
+                        default: false,
+                        comType: 'checkbox',
+                      },
+                      {
+                        label: 'column.noDataType',
+                        key: 'noDataType',
+                        comType: 'select',
+                        options: {
+                          mode: 'multiple',
+                          items: [
+                            { value: 'null', label: 'null' },
+                            {
+                              value: 'undefined',
+                              label: 'undefined',
+                            },
+                            { value: '', label: '空字符串' },
+                            { value: '0', label: '0' },
+                          ],
+                        },
+                      },
+                      {
                         label: 'column.columnWidth',
                         key: 'columnWidth',
                         default: 100,
@@ -219,6 +242,29 @@ const config: ChartConfig = {
             min: 0,
           },
           comType: 'inputNumber',
+        },
+        {
+          label: 'style.hideNoDataColumnsGlobal',
+          key: 'hideNoDataColumnsGlobal',
+          default: false,
+          comType: 'checkbox',
+        },
+        {
+          label: 'style.noDataTypeGlobal',
+          key: 'noDataTypeGlobal',
+          comType: 'select',
+          options: {
+            mode: 'multiple',
+            items: [
+              { value: 'null', label: 'null' },
+              {
+                value: 'undefined',
+                label: 'undefined',
+              },
+              { value: '', label: '空字符串' },
+              { value: '0', label: '0' },
+            ],
+          },
         },
         {
           label: 'style.autoMergeFields',
@@ -507,6 +553,8 @@ const config: ChartConfig = {
           fixedColWidth: '固定列宽度设置',
           font: '字体与样式',
           lineFeed: '是否换行',
+          hideNoDataColumns: '是否隐藏空数据列',
+          noDataType: '空数据类型',
         },
         style: {
           title: '表格样式',
@@ -515,6 +563,8 @@ const config: ChartConfig = {
           enableRowNumber: '启用行号',
           leftFixedColumns: '左侧固定列',
           rightFixedColumns: '右侧固定列',
+          hideNoDataColumnsGlobal: '是否隐藏空数据列(全局)',
+          noDataTypeGlobal: '空数据类型(全局)',
           autoMergeFields: '自动合并列内容',
           tableSize: '表格大小',
           tableHeaderStyle: '表头样式',
@@ -576,6 +626,8 @@ const config: ChartConfig = {
           fixedColWidth: 'Fixed Column Width',
           font: 'Font and Style',
           lineFeed: 'Line Feed',
+          hideNoDataColumns: 'Hide No Data Columns',
+          noDataType: 'No Data Type',
         },
         style: {
           title: 'Table Style',
@@ -584,6 +636,8 @@ const config: ChartConfig = {
           enableRowNumber: 'Enable Row Number',
           leftFixedColumns: 'Left Fixed Columns',
           rightFixedColumns: 'Right Fixed Columns',
+          hideNoDataColumnsGlobal: 'Hide No Data Columns(Global)',
+          noDataTypeGlobal: 'No Data Type(Global)',
           autoMergeFields: 'Auto Merge Column Content',
           tableSize: 'Table Size',
           tableHeaderStyle: 'Table Header Style',

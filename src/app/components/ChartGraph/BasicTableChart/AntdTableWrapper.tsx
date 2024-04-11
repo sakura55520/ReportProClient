@@ -137,6 +137,10 @@ const StyledTable = styled(Table)<{ tableStyleConfig?: TableStyleConfigProps }>`
     background: ${p =>
       getHexColor(p?.tableStyleConfig?.even?.backgroundColor) || 'transparent'};
   }
+
+  .tableHiddle {
+    display: none !important;
+  }
 `;
 
 export default AntdTableWrapper;

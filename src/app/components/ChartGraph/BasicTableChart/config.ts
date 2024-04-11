@@ -179,6 +179,29 @@ const config: ChartConfig = {
             },
           },
         },
+        {
+          label: 'style.hideNoDataColumnsGlobal',
+          key: 'hideNoDataColumnsGlobal',
+          default: false,
+          comType: 'checkbox',
+        },
+        {
+          label: 'style.noDataTypeGlobal',
+          key: 'noDataTypeGlobal',
+          comType: 'select',
+          options: {
+            mode: 'multiple',
+            items: [
+              { value: 'null', label: 'null' },
+              {
+                value: 'undefined',
+                label: 'undefined',
+              },
+              { value: '', label: '空字符串' },
+              { value: '0', label: '0' },
+            ],
+          },
+        },
       ],
     },
     {
@@ -306,6 +329,8 @@ const config: ChartConfig = {
           enableBorder: '显示边框',
           leftFixedColumns: '左侧固定列',
           rightFixedColumns: '右侧固定列',
+          hideNoDataColumnsGlobal: '是否隐藏空数据列(全局)',
+          noDataTypeGlobal: '空数据类型(全局)',
         },
         data: {
           title: '表格数据控制',
@@ -354,6 +379,8 @@ const config: ChartConfig = {
           enableBorder: 'Show Border',
           leftFixedColumns: 'Left Fixed Columns',
           rightFixedColumns: 'Right Fixed Columns',
+          hideNoDataColumnsGlobal: 'Hide No Data Columns(Global)',
+          noDataTypeGlobal: 'No Data Type(Global)',
         },
         tableSize: {
           default: 'Default',

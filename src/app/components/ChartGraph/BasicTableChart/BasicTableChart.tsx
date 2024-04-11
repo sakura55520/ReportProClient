@@ -39,6 +39,7 @@ import {
 } from 'app/utils/chartHelper';
 import { precisionCalculation } from 'app/utils/number';
 import { CalculationType, REPORTXSEPERATOR } from 'globalConstants';
+import isEmpty from 'lodash/isEmpty';
 import { darken, getLuminance, lighten } from 'polished';
 import { Debugger } from 'utils/debugger';
 import { CloneValueDeep, isEmptyArray, Omit } from 'utils/object';
@@ -493,10 +494,22 @@ class BasicTableChart extends ReactChart {
       const header = this.findHeader(c.uid, tableHeaders);
       const rowUniqKey = chartDataSet.getFieldKey(c);
 
-      const [columnWidth, getUseColumnWidth, lineFeed] = getStyles(
+      const [
+        columnWidth,
+        getUseColumnWidth,
+        lineFeed,
+        hideNoDataColumns,
+        noDataType,
+      ] = getStyles(
         getAllColumnListInfo,
         [c.uid!, 'columnStyle'],
-        ['columnWidth', 'useColumnWidth', 'lineFeed'],
+        [
+          'columnWidth',
+          'useColumnWidth',
+          'lineFeed',
+          'hideNoDataColumns',
+          'noDataType',
+        ],
       );
       const datas = chartDataSet?.map(dc => {
         const text = dc.getCell(c);
@@ -547,6 +560,8 @@ class BasicTableChart extends ReactChart {
               this.tableCellBorder * 2,
           getUseColumnWidth,
           lineFeed,
+          hideNoDataColumns,
+          noDataType,
         },
       };
     });
@@ -821,11 +836,13 @@ class BasicTableChart extends ReactChart {
     chartDataSet: IChartDataSet<string>,
     styleConfigs: ChartStyleConfig[],
   ): TableColumnsList[] {
-    const [autoMergeFields] = getStyles(
-      styleConfigs,
-      ['style'],
-      ['autoMergeFields'],
-    );
+    const [autoMergeFields, hideNoDataColumnsGlobal, noDataTypeGlobal] =
+      getStyles(
+        styleConfigs,
+        ['style'],
+        ['autoMergeFields', 'hideNoDataColumnsGlobal', 'noDataTypeGlobal'],
+      );
+    console.log(hideNoDataColumnsGlobal, noDataTypeGlobal);
     const columnList: TableColumnsList[] = dataConfigs.map((c, cIndex) => {
       const colName = c.colName;
       const columnRowSpans = (autoMergeFields || []).includes(c.uid)
@@ -864,7 +881,18 @@ class BasicTableChart extends ReactChart {
             ? columnConfig?.columnWidthValue
             : ''
           : columnConfig?.columnWidthValue;
+      let index = chartDataSet.getFieldIndex(c);
+      let isNoData;
+      if (hideNoDataColumnsGlobal && !isEmpty(noDataTypeGlobal))
+        isNoData = chartDataSet.every(item =>
+          noDataTypeGlobal.includes(item[index] + ''),
+        );
+      if (columnConfig?.hideNoDataColumns && !isEmpty(columnConfig?.noDataType))
+        isNoData = chartDataSet.every(item =>
+          columnConfig.noDataType.includes(item[index] + ''),
+        );
       return {
+        className: isNoData ? 'tableHiddle' : '',
         sorter: true,
         showSorterTooltip: false,
         title: TableColumnTitle({
