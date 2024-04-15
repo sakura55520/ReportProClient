@@ -114,6 +114,13 @@ export const handleServerBoardAction =
         boardInfo: boardInfo,
       }),
     );
+    allDataCharts.forEach(dc => {
+      let view = viewViews.find(view => view.id === dc.viewId);
+      if (dc.config)
+        dc.config.computedFields = (dc.config.computedFields || []).concat(
+          view?.computedFields || [],
+        );
+    });
     dispatch(boardActions.setViewMap(viewViews));
     dispatch(boardActions.setDataChartToMap(allDataCharts));
     dispatch(

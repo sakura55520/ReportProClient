@@ -842,7 +842,6 @@ class BasicTableChart extends ReactChart {
         ['style'],
         ['autoMergeFields', 'hideNoDataColumnsGlobal', 'noDataTypeGlobal'],
       );
-    console.log(hideNoDataColumnsGlobal, noDataTypeGlobal);
     const columnList: TableColumnsList[] = dataConfigs.map((c, cIndex) => {
       const colName = c.colName;
       const columnRowSpans = (autoMergeFields || []).includes(c.uid)
