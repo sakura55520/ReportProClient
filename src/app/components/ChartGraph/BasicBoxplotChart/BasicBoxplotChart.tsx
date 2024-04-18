@@ -233,7 +233,7 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
         formatter: function (params) {
           var data = params.data;
           return (
-            '最小值：' +
+            '下边缘：' +
             data[1] +
             '<br/>' +
             '下四分位数：' +
@@ -245,7 +245,7 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
             '上四分位数：' +
             data[4] +
             '<br/>' +
-            '最大值：' +
+            '上边缘：' +
             data[5]
           );
         },
