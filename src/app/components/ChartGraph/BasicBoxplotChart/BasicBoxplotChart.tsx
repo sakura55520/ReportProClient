@@ -48,6 +48,8 @@ import {
   transformToDataSet,
 } from 'app/utils/chartHelper';
 import { init } from 'echarts';
+import _max from 'lodash/max';
+import _min from 'lodash/min';
 import { transparentize } from 'polished';
 import Chart from '../../../models/Chart';
 import { ChartRequirement } from '../../../types/ChartMetadata';
@@ -201,6 +203,11 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
       xAxisColumns,
       selectedItems,
     );
+    series.push({
+      type: 'scatter',
+      data: chartDataSet,
+      symbolSize: 6,
+    } as any);
 
     const axisInfo = {
       xAxis: this.getXAxis(styleConfigs, xAxisColumns),
@@ -213,6 +220,8 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
     if (this.isHorizonDisplay) {
       this.makeTransposeAxis(axisInfo);
     }
+
+    let dataMap = this.getDataMap(chartDataSet);
 
     // @TM 溢出自动根据bar长度设置标尺
     const option = setOptionsByAxisLabelOverflow({
@@ -231,28 +240,25 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
           type: 'shadow',
         },
         formatter: function (params) {
+          if (params.seriesType === 'scatter') {
+            return `<div>${params.marker}${params.name}：${params.data[1]}</div>`;
+          }
+          let list = dataMap[params.name];
+          let max = _max(list);
+          let min = _min(list);
           var data = params.data;
-          return (
-            '下边缘：' +
-            data[1] +
-            '<br/>' +
-            '下四分位数：' +
-            data[2] +
-            '<br/>' +
-            '中位数：' +
-            data[3] +
-            '<br/>' +
-            '上四分位数：' +
-            data[4] +
-            '<br/>' +
-            '上边缘：' +
-            data[5]
-          );
+          return `<div>${params.marker}${params.name}：<br/>
+          最大值：${max}<br/>
+          上四分位数：${data[4]}<br/>
+          中位数：${data[3]}<br/>
+          下四分位数：${data[2]}<br/>
+          最小值：${min}
+          </div>`;
         },
       },
       legend: this.getLegendStyle(styleConfigs, series),
       dataZoom: this.getDataZoom(styleConfigs),
-      dataset: this.getDataset(chartDataSet),
+      dataset: this.getDataset(dataMap),
       ...option,
     };
   }
@@ -349,13 +355,8 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
       : [];
   }
 
-  private getDataset(chartDataSet) {
+  private getDataset(dataMap) {
     let data: any = [];
-    let dataMap = {};
-    chartDataSet.forEach(item => {
-      if (dataMap[item[0]]) dataMap[item[0]].push(item[1]);
-      else dataMap[item[0]] = [item[1]];
-    });
     for (const key in dataMap) {
       data.push(dataMap[key]);
     }
@@ -375,6 +376,15 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
         },
       },
     ];
+  }
+
+  private getDataMap(chartDataSet) {
+    let dataMap = {};
+    chartDataSet.forEach(item => {
+      if (dataMap[item[0]]) dataMap[item[0]].push(item[1]);
+      else dataMap[item[0]] = [item[1]];
+    });
+    return dataMap;
   }
 
   private makePercentageYAxis(axisInfo: { xAxis: XAxis; yAxis: YAxis }) {
