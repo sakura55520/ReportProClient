@@ -1537,6 +1537,7 @@
           "nameAlreadyExists": "Name already exists",
           "name": "Name",
           "nameRequired": "Name is required",
+          "effectiveTimeRangeRequired": "Effective time range is required",
           "type": "Type",
           "effectiveTimeRange": "Effective time range"
         },

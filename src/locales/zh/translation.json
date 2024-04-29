@@ -1536,6 +1536,7 @@
           "nameAlreadyExists": "名称已存在",
           "name": "名称",
           "nameRequired": "名称为必填项",
+          "effectiveTimeRangeRequired": "有效时间范围为必填项",
           "type": "类型",
           "effectiveTimeRange": "有效时间范围"
         },

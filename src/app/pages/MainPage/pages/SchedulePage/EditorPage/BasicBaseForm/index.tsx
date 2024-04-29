@@ -57,7 +57,11 @@ export const BasicBaseForm: FC<BasicBaseFormProps> = ({
           onChange={e => onJobTypeChange(e.target.value)}
         />
       </Form.Item>
-      <Form.Item label={t('effectiveTimeRange')} name={'dateRange'}>
+      <Form.Item
+        label={t('effectiveTimeRange')}
+        name={'dateRange'}
+        rules={[{ required: true, message: t('effectiveTimeRangeRequired') }]}
+      >
         <RangePicker allowClear showTime format={TIME_FORMATTER} />
       </Form.Item>
       <ExecuteFormItem {...restProps} />
