@@ -167,9 +167,7 @@ const ChartDraggableElementField: FC<{
       >
         <StyledWrapper className={classnames({ replace: showReplaceMenu })}>
           {config?.actions && <DownOutlined style={{ marginRight: '10px' }} />}
-          <span>
-            {getColumnRenderName(columnConfig)}
-          </span>
+          <span>{getColumnRenderName(columnConfig)}</span>
           <div style={{ display: 'inline-block', marginLeft: '5px' }}>
             {enableActionsIcons(columnConfig)}
           </div>
