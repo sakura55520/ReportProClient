@@ -118,6 +118,9 @@ export const ScheduleList: FC<{
                     }
                   }
                 })
+                .catch(err => {
+                  message.error(err);
+                })
                 .finally(() => {
                   setStartLoading(false);
                 });
