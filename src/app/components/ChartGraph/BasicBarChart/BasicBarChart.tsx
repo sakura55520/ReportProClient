@@ -139,6 +139,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
       options.drillOption,
       options.selectedItems,
     );
+    console.log(newOptions, 'options');
     this.chart?.setOption(Object.assign({}, newOptions), true);
   }
 
@@ -218,7 +219,8 @@ class BasicBarChart extends Chart implements IChartLifecycle {
     };
 
     if (this.isStackMode) {
-      this.makeStackSeries(styleConfigs, series);
+      console.log(styleConfigs, series, 666);
+      this.makeStackSeries(styleConfigs, series, aggregateConfigs);
     }
     if (this.isPercentageYAxis) {
       this.makePercentageSeries(styleConfigs, series);
@@ -402,6 +404,32 @@ class BasicBarChart extends Chart implements IChartLifecycle {
 
     const colorizeGroupedSeries = aggregateConfigs.flatMap(
       (aggConfig, acIndex) => {
+        if (aggConfig.groupType === 'false') {
+          let dataMap = {};
+          chartDataSet?.forEach(item => {
+            let key = item[0];
+            if (!dataMap[key]) dataMap[key] = item;
+          });
+          let data = Object.values(dataMap)?.map((dc: any, dIndex) => {
+            return {
+              ...getExtraSeriesRowData(dc),
+              ...getExtraSeriesDataFormat(aggConfig?.format),
+              ...getSelectedItemStyles(acIndex, dIndex, selectedItems || []),
+              name: getColumnRenderName(aggConfig),
+              value: dc.getCell(aggConfig),
+            };
+          });
+          return {
+            ...this.getBarSeriesImpl(
+              styleConfigs,
+              settingConfigs,
+              chartDataSet,
+              aggConfig,
+            ),
+            name: getColumnRenderName(aggConfig),
+            data,
+          };
+        }
         return secondGroupInfos.map((sgCol, sgIndex) => {
           const k = Object.keys(sgCol)[0];
           const dataSet = sgCol[k];
@@ -471,9 +499,17 @@ class BasicBarChart extends Chart implements IChartLifecycle {
     };
   }
 
-  private makeStackSeries(_: ChartStyleConfig[], series: Series[]): Series[] {
+  private makeStackSeries(
+    _: ChartStyleConfig[],
+    series: Series[],
+    aggregateConfigs: any[],
+  ): Series[] {
     (series || []).forEach(s => {
-      s['stack'] = this.isStackMode ? this.getStackName(1) : undefined;
+      let aggConfig = aggregateConfigs?.find(item => item.colName == s.name);
+      s['stack'] =
+        aggConfig?.chartType !== 'line' && this.isStackMode
+          ? this.getStackName(1)
+          : undefined;
     });
     return series;
   }

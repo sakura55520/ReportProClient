@@ -215,7 +215,7 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
     };
 
     if (this.isStackMode) {
-      this.makeStackSeries(styleConfigs, series);
+      this.makeStackSeries(styleConfigs, series, aggregateConfigs);
     }
     if (this.isHorizonDisplay) {
       this.makeTransposeAxis(axisInfo);
@@ -485,9 +485,17 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
     };
   }
 
-  private makeStackSeries(_: ChartStyleConfig[], series: Series[]): Series[] {
+  private makeStackSeries(
+    _: ChartStyleConfig[],
+    series: Series[],
+    aggregateConfigs: any[],
+  ): Series[] {
     (series || []).forEach(s => {
-      s['stack'] = this.isStackMode ? this.getStackName(1) : undefined;
+      let aggConfig = aggregateConfigs?.find(item => item.colName == s.name);
+      s['stack'] =
+        aggConfig?.chartType !== 'line' && this.isStackMode
+          ? this.getStackName(1)
+          : undefined;
     });
     return series;
   }
