@@ -138,10 +138,17 @@ export const fetchEditBoardDetail = createAsyncThunk<
 
     allDataCharts.forEach(dc => {
       let view = viewViews.find(view => view.id === dc.viewId);
-      if (dc.config)
-        dc.config.computedFields = (dc.config.computedFields || []).concat(
-          view?.computedFields || [],
-        );
+      if (dc.config) {
+        if (!dc.config.computedFields) dc.config.computedFields = [];
+        (view?.computedFields || []).forEach(item => {
+          if (
+            dc.config.computedFields.every(
+              ele => JSON.stringify(item) !== JSON.stringify(ele),
+            )
+          )
+            dc.config.computedFields.push(item);
+        });
+      }
     });
     dispatch(boardActions.setDataChartToMap(allDataCharts));
 

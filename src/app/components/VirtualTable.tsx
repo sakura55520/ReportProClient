@@ -49,7 +49,7 @@ interface VirtualTableProps extends TableProps<object> {
  */
 export const VirtualTable = memo((props: VirtualTableProps) => {
   const { columns, scroll, width: boxWidth, dataSource } = props;
-  const widthColumns = columns.map(v => {
+  const widthColumns = (columns || []).map(v => {
     return { width: v.width, dataIndex: v.dataIndex };
   });
   const gridRef: any = useRef();
@@ -83,7 +83,7 @@ export const VirtualTable = memo((props: VirtualTableProps) => {
   }
 
   const mergedColumns = useMemo(() => {
-    return columns.map((column, i) => {
+    return (columns || []).map((column, i) => {
       return {
         ...column,
         width: column.width
