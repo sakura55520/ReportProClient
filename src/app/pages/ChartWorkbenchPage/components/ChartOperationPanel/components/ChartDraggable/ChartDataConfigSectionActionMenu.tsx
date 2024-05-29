@@ -31,6 +31,7 @@ import AggregationAction from '../ChartFieldAction/AggregationAction';
 import AggregationLimitAction from '../ChartFieldAction/AggregationLimitAction';
 import ChartTypeAction from '../ChartFieldAction/ChartTypeAction';
 import DateLevelAction from '../ChartFieldAction/DateLevelAction/DateLevelAction';
+import GroupTypeAction from '../ChartFieldAction/GroupTypeAction';
 import SortAction from '../ChartFieldAction/SortAction';
 import { updateDataConfigByField } from './utils';
 
@@ -60,6 +61,7 @@ const ChartDataConfigSectionActionMenu: FC<
     ChartDataSectionFieldActionType.AggregateLimit,
     ChartDataSectionFieldActionType.DateLevel,
     ChartDataSectionFieldActionType.ChartType,
+    ChartDataSectionFieldActionType.GroupType,
   ];
 
   const handleFieldConfigChanged = (
@@ -147,6 +149,18 @@ const ChartDataConfigSectionActionMenu: FC<
     if (actionName === ChartDataSectionFieldActionType.ChartType) {
       return (
         <ChartTypeAction
+          config={fieldConfig}
+          onConfigChange={(config, needRefresh) => {
+            handleFieldConfigChanged(uid, config, needRefresh);
+          }}
+          options={options}
+          mode="menu"
+        />
+      );
+    }
+    if (actionName === ChartDataSectionFieldActionType.GroupType) {
+      return (
+        <GroupTypeAction
           config={fieldConfig}
           onConfigChange={(config, needRefresh) => {
             handleFieldConfigChanged(uid, config, needRefresh);

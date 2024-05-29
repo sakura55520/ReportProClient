@@ -122,6 +122,7 @@ export type ChartDataSectionField = {
   path?: string[];
   dateFormat?: DateFormat;
   chartType?: string;
+  groupType?: string;
 };
 
 export type SortFieldAction = {

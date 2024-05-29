@@ -60,6 +60,8 @@ function useFieldActionModal({ i18nPrefix }: I18NComponentProps) {
         return <FieldActions.SortAction {...props} />;
       case ChartDataSectionFieldActionType.ChartType:
         return <FieldActions.ChartTypeAction {...props} />;
+      case ChartDataSectionFieldActionType.GroupType:
+        return <FieldActions.GroupTypeAction {...props} />;
       case ChartDataSectionFieldActionType.Alias:
         return <FieldActions.AliasAction {...props} />;
       case ChartDataSectionFieldActionType.Format:

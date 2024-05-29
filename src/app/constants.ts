@@ -104,6 +104,11 @@ export enum ChartActionType {
   LINE = 'line',
 }
 
+export enum GroupActionType {
+  TRUE = 'true',
+  FALSE = 'false',
+}
+
 export enum FieldFormatType {
   Default = 'default',
   Numeric = 'numeric',
@@ -173,6 +178,7 @@ export const ChartDataSectionFieldActionType = {
   Size: 'size',
   DateLevel: 'dateLevel',
   ChartType: 'chartType',
+  GroupType: 'groupType',
 };
 
 export const FilterRelationType = {

@@ -662,6 +662,10 @@
             "line": "Line",
             "bar": "Bar"
           },
+          "groupType": {
+            "true": "Group",
+            "false": "Not Group"
+          },
           "format": {
             "title": "Format Setting",
             "default": "Default",

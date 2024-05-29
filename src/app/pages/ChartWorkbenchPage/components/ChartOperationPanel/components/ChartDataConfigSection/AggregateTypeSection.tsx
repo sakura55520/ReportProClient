@@ -40,6 +40,7 @@ const AggregateTypeSection: FC<ChartDataConfigSectionProps> = memo(
             ChartDataSectionFieldActionType.Sortable,
             ChartDataSectionFieldActionType.ColorizeSingle,
             ChartDataSectionFieldActionType.ChartType,
+            ChartDataSectionFieldActionType.GroupType,
           ],
           [DataViewFieldType.STRING]: [
             ChartDataSectionFieldActionType.AggregateLimit,
@@ -48,6 +49,7 @@ const AggregateTypeSection: FC<ChartDataConfigSectionProps> = memo(
             ChartDataSectionFieldActionType.Sortable,
             ChartDataSectionFieldActionType.ColorizeSingle,
             ChartDataSectionFieldActionType.ChartType,
+            ChartDataSectionFieldActionType.GroupType,
           ],
         },
       },
