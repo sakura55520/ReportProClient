@@ -139,7 +139,6 @@ class BasicBarChart extends Chart implements IChartLifecycle {
       options.drillOption,
       options.selectedItems,
     );
-    console.log(newOptions, 'options');
     this.chart?.setOption(Object.assign({}, newOptions), true);
   }
 
@@ -200,7 +199,13 @@ class BasicBarChart extends Chart implements IChartLifecycle {
       },
     ];
 
-    const yAxisNames: string[] = aggregateConfigs.map(getColumnRenderName);
+    let groupAggregateConfigs = aggregateConfigs?.filter(
+      item => item.groupType !== 'false',
+    );
+    let noGroupAggregateConfigs = aggregateConfigs?.filter(
+      item => item.groupType === 'false',
+    );
+    const yAxisNames: string[] = groupAggregateConfigs.map(getColumnRenderName);
     const series = this.getSeries(
       settingConfigs,
       styleConfigs,
@@ -219,7 +224,6 @@ class BasicBarChart extends Chart implements IChartLifecycle {
     };
 
     if (this.isStackMode) {
-      console.log(styleConfigs, series, 666);
       this.makeStackSeries(styleConfigs, series, aggregateConfigs);
     }
     if (this.isPercentageYAxis) {
@@ -240,7 +244,58 @@ class BasicBarChart extends Chart implements IChartLifecycle {
       series,
       horizon: this.isHorizonDisplay,
     });
-
+    let yAxis = [option.yAxis];
+    noGroupAggregateConfigs?.forEach((item, index) => {
+      yAxis.push({
+        type: 'value',
+        name: item.colName,
+        nameLocation: 'center',
+        position: 'right',
+        nameGap: 40,
+        nameRotate: 90,
+        inverse: false,
+        offset: index * 60,
+        axisLabel: {
+          show: true,
+          fontFamily: 'PingFang SC',
+          fontSize: '12',
+          fontWeight: 'normal',
+          fontStyle: 'normal',
+          color: '#495057',
+        },
+        axisLine: {
+          show: true,
+          lineStyle: {
+            type: 'solid',
+            width: 1,
+            color: '#ced4da',
+          },
+        },
+        axisTick: {
+          show: true,
+          lineStyle: {
+            type: 'solid',
+            width: 1,
+            color: '#ced4da',
+          },
+        },
+        nameTextStyle: {
+          fontFamily: 'PingFang SC',
+          fontSize: '12',
+          fontWeight: 'normal',
+          fontStyle: 'normal',
+          color: '#495057',
+        },
+        splitLine: {
+          show: true,
+          lineStyle: {
+            type: 'dashed',
+            width: 1,
+            color: '#ced4da',
+          },
+        },
+      });
+    });
     return {
       tooltip: {
         trigger: 'item',
@@ -255,6 +310,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
       legend: this.getLegendStyle(styleConfigs, series),
       dataZoom: this.getDataZoom(styleConfigs),
       ...option,
+      yAxis,
     };
   }
 
@@ -402,9 +458,12 @@ class BasicBarChart extends Chart implements IChartLifecycle {
       colorConfigs[0],
     );
 
+    let noGroupIndex = 0;
+
     const colorizeGroupedSeries = aggregateConfigs.flatMap(
       (aggConfig, acIndex) => {
         if (aggConfig.groupType === 'false') {
+          noGroupIndex++;
           let dataMap = {};
           chartDataSet?.forEach(item => {
             let key = item[0];
@@ -428,7 +487,8 @@ class BasicBarChart extends Chart implements IChartLifecycle {
             ),
             name: getColumnRenderName(aggConfig),
             data,
-          };
+            yAxisIndex: noGroupIndex,
+          } as any;
         }
         return secondGroupInfos.map((sgCol, sgIndex) => {
           const k = Object.keys(sgCol)[0];
