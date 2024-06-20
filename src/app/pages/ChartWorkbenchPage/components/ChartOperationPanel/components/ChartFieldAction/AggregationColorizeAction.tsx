@@ -123,7 +123,7 @@ const AggregationColorizeAction: FC<{
           overlayClassName="reportx-aggregation-colorpopover"
           content={
             <SingleColorSelection
-              color={selectColor.value}
+              color={selectColor?.value}
               onChange={handleColorChange}
             />
           }
