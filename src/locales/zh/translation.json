@@ -658,7 +658,8 @@
           },
           "chartType": {
             "line": "折线",
-            "bar": "柱状"
+            "bar": "柱状",
+            "plato": "柏拉图"
           },
           "groupType": {
             "true": "分组",

@@ -61,7 +61,11 @@ const ChartAction: FC<{
     if (mode === 'menu') {
       return (
         <>
-          {[ChartActionType.BAR, ChartActionType.LINE].map(type => {
+          {[
+            ChartActionType.BAR,
+            ChartActionType.LINE,
+            ChartActionType.PLATO,
+          ].map(type => {
             return (
               <Menu.Item
                 key={type}
@@ -90,6 +94,9 @@ const ChartAction: FC<{
               </Radio>
               <Radio key={ChartActionType.LINE} value={ChartActionType.LINE}>
                 {t('chartType.line')}
+              </Radio>
+              <Radio key={ChartActionType.PLATO} value={ChartActionType.PLATO}>
+                {t('chartType.plato')}
               </Radio>
             </Space>
           </Radio.Group>

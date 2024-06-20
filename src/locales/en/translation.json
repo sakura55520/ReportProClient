@@ -660,7 +660,8 @@
           },
           "chartType": {
             "line": "Line",
-            "bar": "Bar"
+            "bar": "Bar",
+            "plato": "Plato"
           },
           "groupType": {
             "true": "Group",

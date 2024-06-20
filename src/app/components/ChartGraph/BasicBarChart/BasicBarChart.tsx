@@ -75,6 +75,12 @@ class BasicBarChart extends Chart implements IChartLifecycle {
     showConfig: null,
   };
 
+  chartTypeMap = {
+    bar: 'bar',
+    line: 'line',
+    plato: 'line',
+  };
+
   constructor(props?: {
     id: string;
     name: string;
@@ -432,6 +438,18 @@ class BasicBarChart extends Chart implements IChartLifecycle {
   ): Series[] {
     if (!colorConfigs.length) {
       return aggregateConfigs.map((aggConfig, sIndex) => {
+        let sum = 0;
+        let data = chartDataSet?.map((dc, dIndex) => {
+          let value = dc.getCell(aggConfig);
+          sum += Number(value) || 0;
+          return {
+            ...getExtraSeriesRowData(dc),
+            ...getExtraSeriesDataFormat(aggConfig?.format),
+            ...getSelectedItemStyles(sIndex, dIndex, selectedItems || []),
+            name: getColumnRenderName(aggConfig),
+            value: aggConfig.chartType === 'plato' ? sum : value,
+          };
+        });
         return {
           ...this.getBarSeriesImpl(
             styleConfigs,
@@ -440,15 +458,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
             aggConfig,
           ),
           name: getColumnRenderName(aggConfig),
-          data: chartDataSet?.map((dc, dIndex) => {
-            return {
-              ...getExtraSeriesRowData(dc),
-              ...getExtraSeriesDataFormat(aggConfig?.format),
-              ...getSelectedItemStyles(sIndex, dIndex, selectedItems || []),
-              name: getColumnRenderName(aggConfig),
-              value: dc.getCell(aggConfig),
-            };
-          }),
+          data,
         };
       });
     }
@@ -541,7 +551,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
     dataConfig: ChartDataSectionField,
   ): BarSeriesImpl {
     return {
-      type: dataConfig.chartType || 'bar',
+      type: this.chartTypeMap[dataConfig.chartType || 'bar'],
       sampling: 'average',
       barGap: this.getSeriesBarGap(styleConfigs),
       barWidth: this.getSeriesBarWidth(styleConfigs),
