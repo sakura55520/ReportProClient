@@ -479,13 +479,16 @@ class BasicBarChart extends Chart implements IChartLifecycle {
             let key = item[0];
             if (!dataMap[key]) dataMap[key] = item;
           });
+          let sum = 0;
           let data = Object.values(dataMap)?.map((dc: any, dIndex) => {
+            let value = dc.getCell(aggConfig);
+            sum += Number(value) || 0;
             return {
               ...getExtraSeriesRowData(dc),
               ...getExtraSeriesDataFormat(aggConfig?.format),
               ...getSelectedItemStyles(acIndex, dIndex, selectedItems || []),
               name: getColumnRenderName(aggConfig),
-              value: dc.getCell(aggConfig),
+              value: aggConfig.chartType === 'plato' ? sum : value,
             };
           });
           return {
@@ -507,6 +510,26 @@ class BasicBarChart extends Chart implements IChartLifecycle {
           const itemStyleColor = colorConfigs?.[0]?.color?.colors?.find(
             c => c.key === k,
           );
+          let sum = 0;
+          let data = xAxisColumns?.[0]?.data?.map((d, dIndex) => {
+            const row = dataSet.find(
+              r =>
+                groupConfigs?.map(gc => String(r.getCell(gc))).join('-') === d,
+            )!;
+            let value = row?.getCell(aggConfig);
+            sum += Number(value) || 0;
+            return {
+              ...getExtraSeriesRowData(row),
+              ...getExtraSeriesDataFormat(aggConfig?.format),
+              name: getColumnRenderName(aggConfig),
+              value: aggConfig.chartType === 'plato' ? sum : value,
+              ...getSelectedItemStyles(
+                acIndex * secondGroupInfos.length + sgIndex,
+                dIndex,
+                selectedItems || [],
+              ),
+            };
+          });
 
           return {
             ...this.getBarSeriesImpl(
@@ -516,24 +539,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
               aggConfig,
             ),
             name: k,
-            data: xAxisColumns?.[0]?.data?.map((d, dIndex) => {
-              const row = dataSet.find(
-                r =>
-                  groupConfigs?.map(gc => String(r.getCell(gc))).join('-') ===
-                  d,
-              )!;
-              return {
-                ...getExtraSeriesRowData(row),
-                ...getExtraSeriesDataFormat(aggConfig?.format),
-                name: getColumnRenderName(aggConfig),
-                value: row?.getCell(aggConfig),
-                ...getSelectedItemStyles(
-                  acIndex * secondGroupInfos.length + sgIndex,
-                  dIndex,
-                  selectedItems || [],
-                ),
-              };
-            }),
+            data,
             itemStyle: this.getSeriesItemStyle(styleConfigs, {
               color: itemStyleColor?.value,
             }),
