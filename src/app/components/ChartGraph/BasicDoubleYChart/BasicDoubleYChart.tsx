@@ -218,18 +218,24 @@ class BasicDoubleYChart extends Chart {
           [direction],
           ['graphType', 'graphStyle'],
         );
-        return {
-          yAxisIndex,
-          name: getColumnRenderName(config),
-          type: graphType || 'line',
-          sampling: 'average',
-          data: chartDataSet.map((dc, dIndex) => ({
+        let sum = 0;
+        let currentData = chartDataSet.map((dc, dIndex) => {
+          let value = dc.getCell(config);
+          sum += Number(value);
+          return {
             ...config,
             ...getExtraSeriesRowData(dc),
             ...getExtraSeriesDataFormat(config?.format),
             ...getSelectedItemStyles(cIndex, dIndex, selectedItems || []),
-            value: dc.getCell(config),
-          })),
+            value: config.chartType === 'plato' ? sum : value,
+          };
+        });
+        return {
+          yAxisIndex,
+          name: getColumnRenderName(config),
+          type: config.chartType === 'plato' || !graphType ? 'line' : graphType,
+          sampling: 'average',
+          data: currentData,
           ...this.getItemStyle(config),
           ...this.getGraphStyle(graphType, graphStyle),
           ...this.getLabelStyle(styles, direction),
@@ -364,7 +370,7 @@ class BasicDoubleYChart extends Chart {
       chartDataSet,
     );
 
-    const _yAxisTemplate = (position, name): DoubleYChartYAxis => {
+    const _yAxisTemplate = (position, name, existPlato): DoubleYChartYAxis => {
       const [showAxis, inverse, font, showLabel] = getStyles(
         styles,
         [`${position}Y`],
@@ -389,7 +395,7 @@ class BasicDoubleYChart extends Chart {
           fontSize: 12,
         },
         min: yAxisIntervalConfig[position + 'Min'],
-        max: yAxisIntervalConfig[position + 'Max'],
+        max: existPlato ? null : yAxisIntervalConfig[position + 'Max'],
         interval: yAxisIntervalConfig[position + 'Interval'],
         inverse,
         axisLine: getAxisLine(showAxis),
@@ -409,9 +415,16 @@ class BasicDoubleYChart extends Chart {
       .map(getColumnRenderName)
       .join('/');
 
+    let leftExistPlato = leftDeminsionConfigs.some(
+      item => item.chartType === 'plato',
+    );
+    let rightExistPlato = rightDeminsionConfigs.some(
+      item => item.chartType === 'plato',
+    );
+
     return [
-      _yAxisTemplate('left', leftYAxisNames),
-      _yAxisTemplate('right', rightYAxisNames),
+      _yAxisTemplate('left', leftYAxisNames, leftExistPlato),
+      _yAxisTemplate('right', rightYAxisNames, rightExistPlato),
     ];
   }
 
