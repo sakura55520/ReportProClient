@@ -106,27 +106,33 @@ export const makeDownloadDataExcel =
     mesUserName?: string;
     resolve: () => void;
   }) =>
-    async () => {
-      const { downloadParams, fileName, resolve, downloadType, imageWidth, mesUserName } =
-        params;
-      const res: any = await request2<{}>({
-        url: `download/direct/excel`,
-        method: 'POST',
-        data: {
-          downloadParams: downloadParams,
-          fileName: fileName,
-          downloadType,
-          imageWidth,
-          mesUserName,
-        },
-        responseType: 'blob',
-      });
-      if (res) {
-        downloadByData(res, fileName, 'application/vnd.ms-excel');
-        message.success(i18next.t('viz.action.exportSuccess'));
-      }
-      resolve();
-    };
+  async () => {
+    const {
+      downloadParams,
+      fileName,
+      resolve,
+      downloadType,
+      imageWidth,
+      mesUserName,
+    } = params;
+    const res: any = await request2<{}>({
+      url: `download/direct/excel`,
+      method: 'POST',
+      data: {
+        downloadParams: downloadParams,
+        fileName: fileName,
+        downloadType,
+        imageWidth,
+        mesUserName,
+      },
+      responseType: 'blob',
+    });
+    if (res) {
+      downloadByData(res, fileName, 'application/vnd.ms-excel');
+      message.success(i18next.t('viz.action.exportSuccess'));
+    }
+    resolve();
+  };
 
 export const makeDownloadDataTask =
   (params: {
@@ -136,24 +142,24 @@ export const makeDownloadDataTask =
     imageWidth?: number;
     resolve: () => void;
   }) =>
-    async () => {
-      const { downloadParams, fileName, resolve, downloadType, imageWidth } =
-        params;
-      const res = await request2<{}>({
-        url: `download/submit/task`,
-        method: 'POST',
-        data: {
-          downloadParams: downloadParams,
-          fileName: fileName,
-          downloadType,
-          imageWidth,
-        },
-      });
-      if (res?.success) {
-        message.success(i18next.t('viz.action.downloadTaskSuccess'));
-      }
-      resolve();
-    };
+  async () => {
+    const { downloadParams, fileName, resolve, downloadType, imageWidth } =
+      params;
+    const res = await request2<{}>({
+      url: `download/submit/task`,
+      method: 'POST',
+      data: {
+        downloadParams: downloadParams,
+        fileName: fileName,
+        downloadType,
+        imageWidth,
+      },
+    });
+    if (res?.success) {
+      message.success(i18next.t('viz.action.downloadTaskSuccess'));
+    }
+    resolve();
+  };
 // TODO
 export const makeShareDownloadDataTask =
   (params: {
@@ -165,35 +171,35 @@ export const makeShareDownloadDataTask =
     executeToken?: Record<string, ExecuteToken>;
     password?: string | null;
   }) =>
-    async () => {
-      const {
+  async () => {
+    const {
+      downloadParams,
+      fileName,
+      resolve,
+      executeToken,
+      clientId,
+      password,
+      shareToken,
+    } = params;
+    const { success } = await request2<{}>({
+      url: `shares/download`,
+      method: 'POST',
+      data: {
         downloadParams,
-        fileName,
-        resolve,
+        fileName: fileName,
         executeToken,
-        clientId,
-        password,
         shareToken,
-      } = params;
-      const { success } = await request2<{}>({
-        url: `shares/download`,
-        method: 'POST',
-        data: {
-          downloadParams,
-          fileName: fileName,
-          executeToken,
-          shareToken,
-        },
-        params: {
-          password,
-          clientId,
-        },
-      });
-      if (success) {
-        message.success(i18next.t('viz.action.downloadTaskSuccess'));
-      }
-      resolve();
-    };
+      },
+      params: {
+        password,
+        clientId,
+      },
+    });
+    if (success) {
+      message.success(i18next.t('viz.action.downloadTaskSuccess'));
+    }
+    resolve();
+  };
 
 export async function checkComputedFieldAsync(sourceId, expression) {
   const response = await request2<boolean>({
