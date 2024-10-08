@@ -56,88 +56,88 @@ export const handleServerBoardAction =
     filterSearchMap?: FilterSearchParamsWithMatch;
     executeToken?: Record<string, ExecuteToken>;
   }) =>
-  async (dispatch, getState) => {
-    const { data, renderMode, filterSearchMap, executeToken } = params;
-    const dashboard = getDashBoardByResBoard(data);
-    const { datacharts, views: serverViews, widgets: serverWidgets } = data;
+    async (dispatch, getState) => {
+      const { data, renderMode, filterSearchMap, executeToken } = params;
+      const dashboard = getDashBoardByResBoard(data);
+      const { datacharts, views: serverViews, widgets: serverWidgets } = data;
 
-    const dataCharts: DataChart[] = getDataChartsByServer(
-      datacharts,
-      serverViews,
-    );
-    let migratedWidgets = migrateWidgets(serverWidgets, dashboard.config.type);
-    migratedWidgets = migrateWidgetChartConfig(migratedWidgets);
-
-    const { widgetMap, wrappedDataCharts, controllerWidgets } = getWidgetMap(
-      migratedWidgets,
-      dataCharts,
-      dashboard.config.type,
-      serverViews,
-      filterSearchMap,
-    );
-    const widgetIds = Object.values(widgetMap).map(w => w.id);
-    let boardInfo = getInitBoardInfo({
-      id: dashboard.id,
-      widgetIds,
-      controllerWidgets,
-    });
-    if (renderMode === 'schedule') {
-      boardInfo = getScheduleBoardInfo(boardInfo, widgetMap);
-    }
-
-    const widgetInfoMap = getWidgetInfoMapByServer(widgetMap);
-    const allDataCharts: DataChart[] = dataCharts.concat(wrappedDataCharts);
-    const viewViews = getChartDataView(serverViews, allDataCharts);
-
-    if (viewViews) {
-      const idList = UniqWith(
-        Object.values(viewViews).map(v => {
-          return { sourceId: v.sourceId, viewId: v.id };
-        }),
-        (a, b) => a.sourceId === b.sourceId,
+      const dataCharts: DataChart[] = getDataChartsByServer(
+        datacharts,
+        serverViews,
       );
+      let migratedWidgets = migrateWidgets(serverWidgets, dashboard.config.type);
+      migratedWidgets = migrateWidgetChartConfig(migratedWidgets);
 
-      idList.forEach(({ sourceId, viewId }) => {
-        dispatch(
-          fetchAvailableSourceFunctions({
-            sourceId: sourceId,
-            authorizedToken: executeToken?.[viewId]?.authorizedToken || '',
-            renderMode,
-          }),
-        );
+      const { widgetMap, wrappedDataCharts, controllerWidgets } = getWidgetMap(
+        migratedWidgets,
+        dataCharts,
+        dashboard.config.type,
+        serverViews,
+        filterSearchMap,
+      );
+      const widgetIds = Object.values(widgetMap).map(w => w.id);
+      let boardInfo = getInitBoardInfo({
+        id: dashboard.id,
+        widgetIds,
+        controllerWidgets,
       });
-    }
+      if (renderMode === 'schedule') {
+        boardInfo = getScheduleBoardInfo(boardInfo, widgetMap);
+      }
 
-    await dispatch(
-      boardActions.setBoardState({
-        board: dashboard,
-        boardInfo: boardInfo,
-      }),
-    );
-    allDataCharts.forEach(dc => {
-      let view = viewViews.find(view => view.id === dc.viewId);
-      if (dc.config) {
-        if (!dc.config.computedFields) dc.config.computedFields = [];
-        (view?.computedFields || []).forEach(item => {
-          if (
-            dc.config.computedFields.every(
-              ele => JSON.stringify(item) !== JSON.stringify(ele),
-            )
-          )
-            dc.config.computedFields.push(item);
+      const widgetInfoMap = getWidgetInfoMapByServer(widgetMap);
+      const allDataCharts: DataChart[] = dataCharts.concat(wrappedDataCharts);
+      const viewViews = getChartDataView(serverViews, allDataCharts);
+
+      if (viewViews) {
+        const idList = UniqWith(
+          Object.values(viewViews).map(v => {
+            return { sourceId: v.sourceId, viewId: v.id };
+          }),
+          (a, b) => a.sourceId === b.sourceId,
+        );
+
+        idList.forEach(({ sourceId, viewId }) => {
+          dispatch(
+            fetchAvailableSourceFunctions({
+              sourceId: sourceId,
+              authorizedToken: executeToken?.[viewId]?.authorizedToken || '',
+              renderMode,
+            }),
+          );
         });
       }
-    });
-    dispatch(boardActions.setViewMap(viewViews));
-    dispatch(boardActions.setDataChartToMap(allDataCharts));
-    dispatch(
-      boardActions.setWidgetMapState({
-        boardId: dashboard.id,
-        widgetMap: widgetMap,
-        widgetInfoMap: widgetInfoMap,
-      }),
-    );
-  };
+
+      await dispatch(
+        boardActions.setBoardState({
+          board: dashboard,
+          boardInfo: boardInfo,
+        }),
+      );
+      allDataCharts.forEach(dc => {
+        let view = viewViews.find(view => view.id === dc.viewId);
+        if (dc.config) {
+          if (!dc.config.computedFields) dc.config.computedFields = [];
+          (view?.computedFields || []).forEach(item => {
+            if (
+              dc.config.computedFields.every(
+                ele => JSON.stringify(item) !== JSON.stringify(ele),
+              )
+            )
+              dc.config.computedFields.push(item);
+          });
+        }
+      });
+      dispatch(boardActions.setViewMap(viewViews));
+      dispatch(boardActions.setDataChartToMap(allDataCharts));
+      dispatch(
+        boardActions.setWidgetMapState({
+          boardId: dashboard.id,
+          widgetMap: widgetMap,
+          widgetInfoMap: widgetInfoMap,
+        }),
+      );
+    };
 export const getWidgetChartDatasAction =
   (boardId: string) => (dispatch, getState) => {
     const boardState = getState() as { board: BoardState };
@@ -176,38 +176,38 @@ export const getBoardStateAction =
   };
 export const boardDownLoadAction =
   (params: { boardId: string; downloadType: DownloadFileType }) =>
-  async (dispatch, getState) => {
-    const state = getState() as RootState;
-    const { boardId, downloadType } = params;
-    const vizs = state.viz?.vizs;
-    const folderId = vizs?.filter(v => v.relId === boardId)[0].id;
-    const boardInfoRecord = state.board?.boardInfoRecord;
-    let imageWidth = 0;
+    async (dispatch, getState) => {
+      const state = getState() as RootState;
+      const { boardId, downloadType } = params;
+      const vizs = state.viz?.vizs;
+      const folderId = vizs?.filter(v => v.relId === boardId)[0].id;
+      const boardInfoRecord = state.board?.boardInfoRecord;
+      let imageWidth = 0;
 
-    if (boardInfoRecord) {
-      const { boardWidthHeight } = Object.values(boardInfoRecord)[0];
-      imageWidth = boardWidthHeight[0];
-    }
+      if (boardInfoRecord) {
+        const { boardWidthHeight } = Object.values(boardInfoRecord)[0];
+        imageWidth = boardWidthHeight[0];
+      }
 
-    const { requestParams, fileName } = await dispatch(
-      getBoardDownloadParams({ boardId }),
-    );
+      const { requestParams, fileName } = await dispatch(
+        getBoardDownloadParams({ boardId }),
+      );
 
-    dispatch(
-      makeDownloadDataTask({
-        downloadParams:
-          downloadType === DownloadFileType.Excel
-            ? requestParams
-            : [{ analytics: false, vizType: 'dashboard', vizId: folderId }],
-        fileName,
-        downloadType,
-        imageWidth,
-        resolve: () => {
-          dispatch(mainActions.setDownloadPolling(true));
-        },
-      }),
-    );
-  };
+      dispatch(
+        makeDownloadDataTask({
+          downloadParams:
+            downloadType === DownloadFileType.Excel
+              ? requestParams
+              : [{ analytics: false, vizType: 'dashboard', vizId: folderId }],
+          fileName,
+          downloadType,
+          imageWidth,
+          resolve: () => {
+            dispatch(mainActions.setDownloadPolling(true));
+          },
+        }),
+      );
+    };
 export const getBoardDownloadParams =
   (params: { boardId: string }) => (dispatch, getState) => {
     const { boardId } = params;
@@ -229,85 +229,89 @@ export const getBoardDownloadParams =
 
 export const widgetsQueryAction =
   ({ boardId, renderMode }) =>
-  (dispatch, getState) => {
-    const pageInfo: Partial<PageInfo> = {
-      pageNo: 1,
+    (dispatch, getState) => {
+      const pageInfo: Partial<PageInfo> = {
+        pageNo: 1,
+      };
+      const boardState = getState() as { board: BoardState };
+      const boardMapWidgetMap = boardState.board.widgetRecord;
+      const widgetMap = boardMapWidgetMap[boardId];
+      Object.values(widgetMap)
+        .filter(it => it.config.type === 'chart')
+        .forEach(it => {
+          dispatch(
+            getChartWidgetDataAsync({
+              boardId,
+              widgetId: it.id,
+              renderMode,
+              option: { pageInfo },
+            }),
+          );
+        });
     };
-    const boardState = getState() as { board: BoardState };
-    const boardMapWidgetMap = boardState.board.widgetRecord;
-    const widgetMap = boardMapWidgetMap[boardId];
-    Object.values(widgetMap)
-      .filter(it => it.config.type === 'chart')
-      .forEach(it => {
+
+export const resetControllerAction =
+  ({ boardId, renderMode }) =>
+    async (dispatch, getState) => {
+      const boardState = getState() as { board: BoardState };
+      const boardInfo = boardState.board.boardInfoRecord[boardId];
+      if (!boardInfo) return;
+      dispatch(boardActions.resetControlWidgets({ boardId }));
+      const boardMapWidgetMap = boardState.board.widgetRecord;
+      const widgetMap = boardMapWidgetMap[boardId];
+
+      const pageInfo: Partial<PageInfo> = {
+        pageNo: 1,
+      };
+
+      Object.values(widgetMap).forEach(widget => {
         dispatch(
-          getChartWidgetDataAsync({
+          getWidgetData({
             boardId,
-            widgetId: it.id,
+            widget: widget,
             renderMode,
             option: { pageInfo },
           }),
         );
       });
-  };
-
-export const resetControllerAction =
-  ({ boardId, renderMode }) =>
-  async (dispatch, getState) => {
-    const boardState = getState() as { board: BoardState };
-    const boardInfo = boardState.board.boardInfoRecord[boardId];
-    if (!boardInfo) return;
-    dispatch(boardActions.resetControlWidgets({ boardId }));
-    const boardMapWidgetMap = boardState.board.widgetRecord;
-    const widgetMap = boardMapWidgetMap[boardId];
-
-    const pageInfo: Partial<PageInfo> = {
-      pageNo: 1,
     };
-
-    Object.values(widgetMap).forEach(widget => {
-      dispatch(
-        getWidgetData({
-          boardId,
-          widget: widget,
-          renderMode,
-          option: { pageInfo },
-        }),
-      );
-    });
-  };
 
 export const widgetsExportAction =
   (params: { boardId: string; downloadType: DownloadFileType }) =>
-  async (dispatch, getState) => {
-    const state = getState() as RootState;
-    const { boardId, downloadType } = params;
-    const vizs = state.viz?.vizs;
-    const folderId = vizs?.filter(v => v.relId === boardId)[0].id;
-    const boardInfoRecord = state.board?.boardInfoRecord;
-    let imageWidth = 0;
+    async (dispatch, getState) => {
+      const state = getState() as RootState;
+      const { boardId, downloadType } = params;
+      const vizs = state.viz?.vizs;
+      const folderId = vizs?.filter(v => v.relId === boardId)[0].id;
+      const boardInfoRecord = state.board?.boardInfoRecord;
+      let imageWidth = 0;
 
-    if (boardInfoRecord) {
-      const { boardWidthHeight } = Object.values(boardInfoRecord)[0];
-      imageWidth = boardWidthHeight[0];
-    }
+      if (boardInfoRecord) {
+        const { boardWidthHeight } = Object.values(boardInfoRecord)[0];
+        imageWidth = boardWidthHeight[0];
+      }
 
-    const { requestParams, fileName } = await dispatch(
-      getBoardDownloadParams({ boardId }),
-    );
+      const { requestParams, fileName } = await dispatch(
+        getBoardDownloadParams({ boardId }),
+      );
 
-    dispatch(
-      makeDownloadDataExcel({
-        downloadParams:
-          downloadType === DownloadFileType.Excel
-            ? requestParams
-            : [{ analytics: false, vizType: 'dashboard', vizId: folderId }],
-        fileName,
-        downloadType,
-        imageWidth,
-        resolve: () => {},
-      }),
-    );
-  };
+      const searchParams = new URLSearchParams(window.location.search);
+      const mesUserName = searchParams.get('mesUserName') || "";
+
+      dispatch(
+        makeDownloadDataExcel({
+          downloadParams:
+            downloadType === DownloadFileType.Excel
+              ? requestParams
+              : [{ analytics: false, vizType: 'dashboard', vizId: folderId }],
+          fileName,
+          downloadType,
+          imageWidth,
+          mesUserName,
+          resolve: () => { },
+        }),
+      );
+    };
 
 export const widgetsFullScreenAction = () => async (dispatch, getState) => {
   if (!document.fullscreenElement) {
