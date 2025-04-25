@@ -624,9 +624,12 @@ class BasicDoubleYChart extends Chart {
     chartDataSet: IChartDataSet<string>,
   ): (params) => string {
     return seriesParams => {
+      const params = Array.isArray(seriesParams)
+        ? seriesParams
+        : [seriesParams];
       return getSeriesTooltips4Rectangular2(
         chartDataSet,
-        seriesParams[0],
+        params[0],
         groupConfigs,
         colorConfigs,
         aggregateConfigs,
