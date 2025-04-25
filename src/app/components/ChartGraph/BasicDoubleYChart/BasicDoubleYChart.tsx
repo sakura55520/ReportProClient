@@ -302,7 +302,7 @@ class BasicDoubleYChart extends Chart {
               itemStyle: this.getSeriesItemStyle(styles, {
                 color: itemStyleColor?.value,
               }),
-              stack: true
+              stack: true,
             };
           });
         } else {
