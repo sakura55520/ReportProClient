@@ -285,7 +285,7 @@ class BasicDoubleYChart extends Chart {
                   dIndex,
                   selectedItems || [],
                 ),
-                stack: true
+                stack: true,
               };
             });
             return {
