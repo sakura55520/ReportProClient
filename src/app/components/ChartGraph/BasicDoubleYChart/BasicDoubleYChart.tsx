@@ -50,13 +50,13 @@ import {
   transformToDataSet,
 } from 'app/utils/chartHelper';
 import { init } from 'echarts';
+import { UniqArray } from 'utils/object';
 import Chart from '../../../models/Chart';
 import { ChartSelectionManager } from '../../../models/ChartSelectionManager';
+import { BarBorderStyle } from '../BasicBarChart/types';
 import Config from './config';
 import { DoubleYChartXAxis, DoubleYChartYAxis, Series } from './types';
 import { getYAxisIntervalConfig } from './utils';
-import { BarBorderStyle } from '../BasicBarChart/types';
-import { UniqArray } from 'utils/object';
 class BasicDoubleYChart extends Chart {
   dependency = [];
   config = Config;
@@ -168,7 +168,7 @@ class BasicDoubleYChart extends Chart {
       rightMetricsConfigs,
       chartDataSet,
       selectedItems,
-    )
+    );
 
     // @TM 溢出自动根据bar长度设置标尺
     const option = setOptionsByAxisLabelOverflow({
@@ -185,30 +185,32 @@ class BasicDoubleYChart extends Chart {
       yAxisNames,
     });
 
-    let tooltip = colorConfigs?.length ? {
-      trigger: 'item',
-      formatter: this.getColorTooltipFormatterFunc(
-        styleConfigs,
-        groupConfigs,
-        leftMetricsConfigs.concat(rightMetricsConfigs),
-        colorConfigs,
-        infoConfigs,
-        chartDataSet,
-      ),
-    } : {
-      trigger: 'axis',
-      axisPointer: {
-        type: 'cross',
-      },
-      formatter: this.getTooltipFormatterFunc(
-        styleConfigs,
-        groupConfigs,
-        leftMetricsConfigs.concat(rightMetricsConfigs),
-        [],
-        infoConfigs,
-        chartDataSet,
-      ),
-    }
+    let tooltip = colorConfigs?.length
+      ? {
+          trigger: 'item',
+          formatter: this.getColorTooltipFormatterFunc(
+            styleConfigs,
+            groupConfigs,
+            leftMetricsConfigs.concat(rightMetricsConfigs),
+            colorConfigs,
+            infoConfigs,
+            chartDataSet,
+          ),
+        }
+      : {
+          trigger: 'axis',
+          axisPointer: {
+            type: 'cross',
+          },
+          formatter: this.getTooltipFormatterFunc(
+            styleConfigs,
+            groupConfigs,
+            leftMetricsConfigs.concat(rightMetricsConfigs),
+            [],
+            infoConfigs,
+            chartDataSet,
+          ),
+        };
 
     return {
       tooltip,
@@ -229,100 +231,67 @@ class BasicDoubleYChart extends Chart {
   ): Series[] {
     const _getSeriesByDemisionPostion =
       () =>
-        (
-          config: ChartDataSectionField,
-          styles: ChartStyleConfig[],
-          settings: ChartStyleConfig[],
-          data: IChartDataSet<string>,
-          direction: string,
-          yAxisIndex: number,
-          cIndex: number,
-        ) => {
-          if (colorConfigs.length && direction === 'leftY') {
-            const secondGroupInfos = getColorizeGroupSeriesColumns(
-              chartDataSet,
-              colorConfigs[0],
+      (
+        config: ChartDataSectionField,
+        styles: ChartStyleConfig[],
+        settings: ChartStyleConfig[],
+        data: IChartDataSet<string>,
+        direction: string,
+        yAxisIndex: number,
+        cIndex: number,
+      ) => {
+        if (colorConfigs.length && direction === 'leftY') {
+          const secondGroupInfos = getColorizeGroupSeriesColumns(
+            chartDataSet,
+            colorConfigs[0],
+          );
+          return secondGroupInfos.map((sgCol, sgIndex) => {
+            const k = Object.keys(sgCol)[0];
+            const dataSet = sgCol[k];
+
+            const itemStyleColor = colorConfigs?.[0]?.color?.colors?.find(
+              c => c.key === k,
             );
-            return secondGroupInfos.map((sgCol, sgIndex) => {
-              const k = Object.keys(sgCol)[0];
-              const dataSet = sgCol[k];
 
-              const itemStyleColor = colorConfigs?.[0]?.color?.colors?.find(
-                c => c.key === k,
-              );
-
-              const [graphType, graphStyle] = getStyles(
-                styles,
-                [direction],
-                ['graphType', 'graphStyle'],
-              );
-
-              let list = UniqArray(
-                chartDataSet?.map(row => {
-                  return groupConfigs.map(g => row.getCell(g)).join('-');
-                }),
-              )
-
-              let sum = 0;
-              let currentData = list.map((d, dIndex) => {
-                const row = dataSet.find(
-                  r =>
-                    groupConfigs?.map(gc => String(r.getCell(gc))).join('-') === d,
-                )!;
-                let value = row?.getCell(config);
-                sum += Number(value) || 0;
-                return {
-                  ...config,
-                  ...getExtraSeriesRowData(row),
-                  ...getExtraSeriesDataFormat(config?.format),
-                  name: getColumnRenderName(config),
-                  value: config.chartType === 'plato' ? sum : value,
-                  ...getSelectedItemStyles(
-                    cIndex * secondGroupInfos.length + sgIndex,
-                    dIndex,
-                    selectedItems || [],
-                  ),
-                };
-              });
-              return {
-                yAxisIndex,
-                name: k,
-                type: config.chartType === 'plato' || !graphType ? 'line' : graphType,
-                sampling: 'average',
-                data: currentData,
-                ...this.getItemStyle(config),
-                ...this.getGraphStyle(graphType, graphStyle),
-                ...this.getLabelStyle(styles, direction),
-                ...this.getSeriesStyle(styles),
-                ...getReference2(settings, data, config, false),
-                itemStyle: this.getSeriesItemStyle(styles, {
-                  color: itemStyleColor?.value,
-                }),
-              };
-            })
-          }
-          else {
             const [graphType, graphStyle] = getStyles(
               styles,
               [direction],
               ['graphType', 'graphStyle'],
             );
+
+            let list = UniqArray(
+              chartDataSet?.map(row => {
+                return groupConfigs.map(g => row.getCell(g)).join('-');
+              }),
+            );
+
             let sum = 0;
-            let currentData = chartDataSet.map((dc, dIndex) => {
-              let value = dc.getCell(config);
-              sum += Number(value);
+            let currentData = list.map((d, dIndex) => {
+              const row = dataSet.find(
+                r =>
+                  groupConfigs?.map(gc => String(r.getCell(gc))).join('-') ===
+                  d,
+              )!;
+              let value = row?.getCell(config);
+              sum += Number(value) || 0;
               return {
                 ...config,
-                ...getExtraSeriesRowData(dc),
+                ...getExtraSeriesRowData(row),
                 ...getExtraSeriesDataFormat(config?.format),
-                ...getSelectedItemStyles(cIndex, dIndex, selectedItems || []),
+                name: getColumnRenderName(config),
                 value: config.chartType === 'plato' ? sum : value,
+                ...getSelectedItemStyles(
+                  cIndex * secondGroupInfos.length + sgIndex,
+                  dIndex,
+                  selectedItems || [],
+                ),
               };
             });
             return {
               yAxisIndex,
-              name: getColumnRenderName(config),
-              type: config.chartType === 'plato' || !graphType ? 'line' : graphType,
+              name: k,
+              type:
+                config.chartType === 'plato' || !graphType ? 'line' : graphType,
               sampling: 'average',
               data: currentData,
               ...this.getItemStyle(config),
@@ -330,9 +299,44 @@ class BasicDoubleYChart extends Chart {
               ...this.getLabelStyle(styles, direction),
               ...this.getSeriesStyle(styles),
               ...getReference2(settings, data, config, false),
+              itemStyle: this.getSeriesItemStyle(styles, {
+                color: itemStyleColor?.value,
+              }),
             };
-          }
-        };
+          });
+        } else {
+          const [graphType, graphStyle] = getStyles(
+            styles,
+            [direction],
+            ['graphType', 'graphStyle'],
+          );
+          let sum = 0;
+          let currentData = chartDataSet.map((dc, dIndex) => {
+            let value = dc.getCell(config);
+            sum += Number(value);
+            return {
+              ...config,
+              ...getExtraSeriesRowData(dc),
+              ...getExtraSeriesDataFormat(config?.format),
+              ...getSelectedItemStyles(cIndex, dIndex, selectedItems || []),
+              value: config.chartType === 'plato' ? sum : value,
+            };
+          });
+          return {
+            yAxisIndex,
+            name: getColumnRenderName(config),
+            type:
+              config.chartType === 'plato' || !graphType ? 'line' : graphType,
+            sampling: 'average',
+            data: currentData,
+            ...this.getItemStyle(config),
+            ...this.getGraphStyle(graphType, graphStyle),
+            ...this.getLabelStyle(styles, direction),
+            ...this.getSeriesStyle(styles),
+            ...getReference2(settings, data, config, false),
+          };
+        }
+      };
 
     const series = []
       .concat(
@@ -627,7 +631,7 @@ class BasicDoubleYChart extends Chart {
         colorConfigs,
         aggregateConfigs,
         infoConfigs,
-      )
+      );
     };
   }
 
