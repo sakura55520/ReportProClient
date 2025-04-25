@@ -285,7 +285,6 @@ class BasicDoubleYChart extends Chart {
                   dIndex,
                   selectedItems || [],
                 ),
-                stack: true,
               };
             });
             return {
@@ -303,6 +302,7 @@ class BasicDoubleYChart extends Chart {
               itemStyle: this.getSeriesItemStyle(styles, {
                 color: itemStyleColor?.value,
               }),
+              stack: true
             };
           });
         } else {
