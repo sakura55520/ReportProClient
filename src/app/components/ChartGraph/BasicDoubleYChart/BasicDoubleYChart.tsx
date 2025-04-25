@@ -285,6 +285,7 @@ class BasicDoubleYChart extends Chart {
                   dIndex,
                   selectedItems || [],
                 ),
+                stack: true
               };
             });
             return {
@@ -461,7 +462,7 @@ class BasicDoubleYChart extends Chart {
       axisLine: getAxisLine(showAxis, lineStyle),
       axisTick: getAxisTick(showLabel, lineStyle),
       splitLine: getSplitLine(showVerticalLine, verticalLineStyle),
-      data: chartDataSet.map(d => d.getCell(fisrtXAxisConfig)),
+      data: UniqArray(chartDataSet.map(d => d.getCell(fisrtXAxisConfig))),
     };
   }
 
