@@ -51,6 +51,12 @@ const config: ChartConfig = {
       key: 'info',
       type: 'info',
     },
+    {
+      label: 'colorize',
+      key: 'color',
+      type: 'color',
+      limit: [0, 1],
+    },
   ],
   styles: [
     {

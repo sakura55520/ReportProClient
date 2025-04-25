@@ -33,6 +33,7 @@ import {
   getAxisLabel,
   getAxisLine,
   getAxisTick,
+  getColorizeGroupSeriesColumns,
   getColumnRenderName,
   getExtraSeriesDataFormat,
   getExtraSeriesRowData,
@@ -40,6 +41,7 @@ import {
   getReference2,
   getSelectedItemStyles,
   getSeriesTooltips4Polar2,
+  getSeriesTooltips4Rectangular2,
   getSplitLine,
   getStyles,
   hadAxisLabelOverflowConfig,
@@ -53,6 +55,8 @@ import { ChartSelectionManager } from '../../../models/ChartSelectionManager';
 import Config from './config';
 import { DoubleYChartXAxis, DoubleYChartYAxis, Series } from './types';
 import { getYAxisIntervalConfig } from './utils';
+import { BarBorderStyle } from '../BasicBarChart/types';
+import { UniqArray } from 'utils/object';
 class BasicDoubleYChart extends Chart {
   dependency = [];
   config = Config;
@@ -129,6 +133,9 @@ class BasicDoubleYChart extends Chart {
     const groupConfigs = dataConfigs
       .filter(c => c.type === ChartDataSectionType.Group)
       .flatMap(config => config.rows || []);
+    const colorConfigs: ChartDataSectionField[] = dataConfigs
+      .filter(c => c.type === ChartDataSectionType.Color)
+      .flatMap(config => config.rows || []);
     const infoConfigs = dataConfigs
       .filter(c => c.type === ChartDataSectionType.Info)
       .flatMap(config => config.rows || []);
@@ -152,6 +159,17 @@ class BasicDoubleYChart extends Chart {
       .concat(rightMetricsConfigs)
       .map(getColumnRenderName);
 
+    const series = this.getSeries(
+      styleConfigs,
+      settingConfigs,
+      colorConfigs,
+      groupConfigs,
+      leftMetricsConfigs,
+      rightMetricsConfigs,
+      chartDataSet,
+      selectedItems,
+    )
+
     // @TM 溢出自动根据bar长度设置标尺
     const option = setOptionsByAxisLabelOverflow({
       chart: this.chart,
@@ -163,33 +181,38 @@ class BasicDoubleYChart extends Chart {
         chartDataSet,
       ),
       grid: getGridStyle(styleConfigs),
-      series: this.getSeries(
-        styleConfigs,
-        settingConfigs,
-        leftMetricsConfigs,
-        rightMetricsConfigs,
-        chartDataSet,
-        selectedItems,
-      ),
+      series,
       yAxisNames,
     });
 
-    return {
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: {
-          type: 'cross',
-        },
-        formatter: this.getTooltipFormmaterFunc(
-          styleConfigs,
-          groupConfigs,
-          leftMetricsConfigs.concat(rightMetricsConfigs),
-          [],
-          infoConfigs,
-          chartDataSet,
-        ),
+    let tooltip = colorConfigs?.length ? {
+      trigger: 'item',
+      formatter: this.getColorTooltipFormatterFunc(
+        styleConfigs,
+        groupConfigs,
+        leftMetricsConfigs.concat(rightMetricsConfigs),
+        colorConfigs,
+        infoConfigs,
+        chartDataSet,
+      ),
+    } : {
+      trigger: 'axis',
+      axisPointer: {
+        type: 'cross',
       },
-      legend: this.getLegend(styleConfigs, yAxisNames),
+      formatter: this.getTooltipFormatterFunc(
+        styleConfigs,
+        groupConfigs,
+        leftMetricsConfigs.concat(rightMetricsConfigs),
+        [],
+        infoConfigs,
+        chartDataSet,
+      ),
+    }
+
+    return {
+      tooltip,
+      legend: this.getLegend(styleConfigs, series),
       ...option,
     };
   }
@@ -197,6 +220,8 @@ class BasicDoubleYChart extends Chart {
   private getSeries(
     styles: ChartStyleConfig[],
     settingConfigs: ChartStyleConfig[],
+    colorConfigs: ChartDataSectionField[],
+    groupConfigs: ChartDataSectionField[],
     leftDeminsionConfigs,
     rightDeminsionConfigs,
     chartDataSet: IChartDataSet<string>,
@@ -204,49 +229,114 @@ class BasicDoubleYChart extends Chart {
   ): Series[] {
     const _getSeriesByDemisionPostion =
       () =>
-      (
-        config: ChartDataSectionField,
-        styles: ChartStyleConfig[],
-        settings: ChartStyleConfig[],
-        data: IChartDataSet<string>,
-        direction: string,
-        yAxisIndex: number,
-        cIndex: number,
-      ): Series => {
-        const [graphType, graphStyle] = getStyles(
-          styles,
-          [direction],
-          ['graphType', 'graphStyle'],
-        );
-        let sum = 0;
-        let currentData = chartDataSet.map((dc, dIndex) => {
-          let value = dc.getCell(config);
-          sum += Number(value);
-          return {
-            ...config,
-            ...getExtraSeriesRowData(dc),
-            ...getExtraSeriesDataFormat(config?.format),
-            ...getSelectedItemStyles(cIndex, dIndex, selectedItems || []),
-            value: config.chartType === 'plato' ? sum : value,
-          };
-        });
-        return {
-          yAxisIndex,
-          name: getColumnRenderName(config),
-          type: config.chartType === 'plato' || !graphType ? 'line' : graphType,
-          sampling: 'average',
-          data: currentData,
-          ...this.getItemStyle(config),
-          ...this.getGraphStyle(graphType, graphStyle),
-          ...this.getLabelStyle(styles, direction),
-          ...this.getSeriesStyle(styles),
-          ...getReference2(settings, data, config, false),
+        (
+          config: ChartDataSectionField,
+          styles: ChartStyleConfig[],
+          settings: ChartStyleConfig[],
+          data: IChartDataSet<string>,
+          direction: string,
+          yAxisIndex: number,
+          cIndex: number,
+        ) => {
+          if (colorConfigs.length && direction === 'leftY') {
+            const secondGroupInfos = getColorizeGroupSeriesColumns(
+              chartDataSet,
+              colorConfigs[0],
+            );
+            return secondGroupInfos.map((sgCol, sgIndex) => {
+              const k = Object.keys(sgCol)[0];
+              const dataSet = sgCol[k];
+
+              const itemStyleColor = colorConfigs?.[0]?.color?.colors?.find(
+                c => c.key === k,
+              );
+
+              const [graphType, graphStyle] = getStyles(
+                styles,
+                [direction],
+                ['graphType', 'graphStyle'],
+              );
+
+              let list = UniqArray(
+                chartDataSet?.map(row => {
+                  return groupConfigs.map(g => row.getCell(g)).join('-');
+                }),
+              )
+
+              let sum = 0;
+              let currentData = list.map((d, dIndex) => {
+                const row = dataSet.find(
+                  r =>
+                    groupConfigs?.map(gc => String(r.getCell(gc))).join('-') === d,
+                )!;
+                let value = row?.getCell(config);
+                sum += Number(value) || 0;
+                return {
+                  ...config,
+                  ...getExtraSeriesRowData(row),
+                  ...getExtraSeriesDataFormat(config?.format),
+                  name: getColumnRenderName(config),
+                  value: config.chartType === 'plato' ? sum : value,
+                  ...getSelectedItemStyles(
+                    cIndex * secondGroupInfos.length + sgIndex,
+                    dIndex,
+                    selectedItems || [],
+                  ),
+                };
+              });
+              return {
+                yAxisIndex,
+                name: k,
+                type: config.chartType === 'plato' || !graphType ? 'line' : graphType,
+                sampling: 'average',
+                data: currentData,
+                ...this.getItemStyle(config),
+                ...this.getGraphStyle(graphType, graphStyle),
+                ...this.getLabelStyle(styles, direction),
+                ...this.getSeriesStyle(styles),
+                ...getReference2(settings, data, config, false),
+                itemStyle: this.getSeriesItemStyle(styles, {
+                  color: itemStyleColor?.value,
+                }),
+              };
+            })
+          }
+          else {
+            const [graphType, graphStyle] = getStyles(
+              styles,
+              [direction],
+              ['graphType', 'graphStyle'],
+            );
+            let sum = 0;
+            let currentData = chartDataSet.map((dc, dIndex) => {
+              let value = dc.getCell(config);
+              sum += Number(value);
+              return {
+                ...config,
+                ...getExtraSeriesRowData(dc),
+                ...getExtraSeriesDataFormat(config?.format),
+                ...getSelectedItemStyles(cIndex, dIndex, selectedItems || []),
+                value: config.chartType === 'plato' ? sum : value,
+              };
+            });
+            return {
+              yAxisIndex,
+              name: getColumnRenderName(config),
+              type: config.chartType === 'plato' || !graphType ? 'line' : graphType,
+              sampling: 'average',
+              data: currentData,
+              ...this.getItemStyle(config),
+              ...this.getGraphStyle(graphType, graphStyle),
+              ...this.getLabelStyle(styles, direction),
+              ...this.getSeriesStyle(styles),
+              ...getReference2(settings, data, config, false),
+            };
+          }
         };
-      };
 
     const series = []
       .concat(
-        leftDeminsionConfigs.map((lc, cIndex) =>
+        leftDeminsionConfigs.flatMap((lc, cIndex) =>
           _getSeriesByDemisionPostion()(
             lc,
             styles,
@@ -272,6 +362,25 @@ class BasicDoubleYChart extends Chart {
         ),
       );
     return series;
+  }
+
+  private getSeriesItemStyle(
+    styles: ChartStyleConfig[],
+    itemStyle?: { color: string | undefined },
+  ): BarBorderStyle {
+    const [borderStyle, borderRadius] = getStyles(
+      styles,
+      ['bar'],
+      ['borderStyle', 'radius'],
+    );
+
+    return {
+      ...itemStyle,
+      borderRadius,
+      borderType: borderStyle?.type,
+      borderWidth: borderStyle?.width,
+      borderColor: borderStyle?.color,
+    };
   }
 
   private getItemStyle(config): { itemStyle: { color: string | undefined } } {
@@ -428,7 +537,8 @@ class BasicDoubleYChart extends Chart {
     ];
   }
 
-  private getLegend(styles, seriesNames): LegendStyle {
+  private getLegend(styles, series): LegendStyle {
+    const seriesNames: string[] = (series || []).map((col: any) => col?.name);
     const [show, type, font, legendPos, selectAll] = getStyles(
       styles,
       ['legend'],
@@ -501,7 +611,27 @@ class BasicDoubleYChart extends Chart {
     };
   }
 
-  private getTooltipFormmaterFunc(
+  private getColorTooltipFormatterFunc(
+    styleConfigs: ChartStyleConfig[],
+    groupConfigs: ChartDataSectionField[],
+    aggregateConfigs: ChartDataSectionField[],
+    colorConfigs: ChartDataSectionField[],
+    infoConfigs: ChartDataSectionField[],
+    chartDataSet: IChartDataSet<string>,
+  ): (params) => string {
+    return seriesParams => {
+      return getSeriesTooltips4Rectangular2(
+        chartDataSet,
+        seriesParams[0],
+        groupConfigs,
+        colorConfigs,
+        aggregateConfigs,
+        infoConfigs,
+      )
+    };
+  }
+
+  private getTooltipFormatterFunc(
     styleConfigs: ChartStyleConfig[],
     groupConfigs: ChartDataSectionField[],
     aggregateConfigs: ChartDataSectionField[],
