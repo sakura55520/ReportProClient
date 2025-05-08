@@ -30,7 +30,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components/macro';
 import { SPACE_LG, SPACE_MD, SPACE_UNIT } from 'styles/StyleConstants';
 import { APIResponse } from 'types';
-import { getToken, getTokenStr } from 'utils/auth';
+import { getTokenStr } from 'utils/auth';
 
 const FormItem = Form.Item;
 

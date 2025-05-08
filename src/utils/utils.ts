@@ -549,10 +549,10 @@ export const downloadByData = (
   window.URL.revokeObjectURL(blobURL);
 };
 
-export const sleep = (millisecond) => {
+export const sleep = millisecond => {
   return new Promise((resolve: any) => {
     setTimeout(() => {
-      resolve()
-    }, millisecond)
-  })
-}
+      resolve();
+    }, millisecond);
+  });
+};

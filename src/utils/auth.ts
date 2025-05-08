@@ -12,7 +12,10 @@ export function setTokenExpiration(expires: number) {
 }
 
 export function getToken() {
-  return Cookies.get(StorageKeys.AuthorizationToken) || sessionStorage.getItem('Admin-Token');
+  return (
+    Cookies.get(StorageKeys.AuthorizationToken) ||
+    sessionStorage.getItem('Admin-Token')
+  );
 }
 
 export function getTokenStr() {

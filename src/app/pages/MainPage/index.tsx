@@ -20,7 +20,9 @@ import { Layout } from 'antd';
 import ChartEditor, { ChartEditorBaseProps } from 'app/components/ChartEditor';
 import useMount from 'app/hooks/useMount';
 import ChartManager from 'app/models/ChartManager';
+import { syncUser } from 'app/service';
 import { useAppSlice } from 'app/slice';
+import { login } from 'app/slice/thunks';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -62,8 +64,6 @@ import {
   getUserSettings,
 } from './slice/thunks';
 import { MainPageRouteParams } from './types';
-import { syncUser } from 'app/service';
-import { login } from 'app/slice/thunks';
 const { Content } = Layout;
 
 export function MainPage() {
@@ -87,10 +87,10 @@ export function MainPage() {
         .catch(err =>
           console.error('Fail to load customize charts with ', err),
         );
-      const portalToken = sessionStorage.getItem('Admin-Token')
+      const portalToken = sessionStorage.getItem('Admin-Token');
       if (portalToken) {
         syncUser(portalToken).then((res: any) => {
-          const { username, password } = res.data
+          const { username, password } = res.data;
           dispatch(
             login({
               params: {
@@ -103,9 +103,8 @@ export function MainPage() {
               },
             }),
           );
-        })
-      }
-      else {
+        });
+      } else {
         dispatch(getUserSettings(organizationMatch?.params.orgId));
         dispatch(getDataProviders());
       }

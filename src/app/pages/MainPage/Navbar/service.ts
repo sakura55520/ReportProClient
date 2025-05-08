@@ -17,17 +17,16 @@
  */
 
 import { request2 } from 'utils/request';
+import { sleep } from 'utils/utils';
 import {
   DownloadTask,
   DownloadTaskState,
   LicenseMessageParam,
 } from '../slice/types';
-import { sleep } from 'utils/utils';
 
 export const loadTasks = async () => {
-  const portalToken = sessionStorage.getItem('Admin-Token')
-  if (portalToken)
-    await sleep(3000);
+  const portalToken = sessionStorage.getItem('Admin-Token');
+  if (portalToken) await sleep(3000);
   const { data } = await request2<DownloadTask[]>({
     url: `/download/tasks`,
     method: 'GET',
@@ -42,9 +41,8 @@ export const loadTasks = async () => {
 };
 
 export const loadLicenseNotices = async () => {
-  const portalToken = sessionStorage.getItem('Admin-Token')
-  if (portalToken)
-    await sleep(3000);
+  const portalToken = sessionStorage.getItem('Admin-Token');
+  if (portalToken) await sleep(3000);
   const { data } = await request2<LicenseMessageParam>({
     url: `/licenses/notices`,
     method: 'GET',

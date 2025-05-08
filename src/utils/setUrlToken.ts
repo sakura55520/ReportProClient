@@ -1,13 +1,13 @@
 export function setUrlToken() {
-  const urlParams = new URLSearchParams(window.location.search)
-  const param1 = urlParams.get('loginInfo') // 获取名为param1的参数值
+  const urlParams = new URLSearchParams(window.location.search);
+  const param1 = urlParams.get('loginInfo'); // 获取名为param1的参数值
   if (param1) {
-    const sourceData = JSON.parse(param1)
-    console.log('sourceData', sourceData)
-    const keys = Object.keys(sourceData)
-    keys.forEach((el) => {
-      sessionStorage.setItem(el, sourceData[el])
-    })
+    const sourceData = JSON.parse(param1);
+    console.log('sourceData', sourceData);
+    const keys = Object.keys(sourceData);
+    keys.forEach(el => {
+      sessionStorage.setItem(el, sourceData[el]);
+    });
     // wsCache.set('REFRESH_TOKEN', sourceData['Admin-Token'])
     // wsCache.set('ACCESS_TOKEN', sourceData['Admin-Token'])
     // sessionStorage.setItem('Admin-Token', sourceData.token)
@@ -23,7 +23,7 @@ export function setUrlToken() {
   }
 }
 export function resetUrlCache() {
-  sessionStorage.removeItem('Admin-Token')
+  sessionStorage.removeItem('Admin-Token');
   // const newUrl = window.location.origin + window.location.pathname
   // window.history.replaceState({}, document.title, newUrl)
 }

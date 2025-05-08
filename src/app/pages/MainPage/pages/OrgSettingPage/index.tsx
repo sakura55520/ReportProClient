@@ -18,7 +18,7 @@ import {
   SPACE_UNIT,
 } from 'styles/StyleConstants';
 import { APIResponse } from 'types';
-import { getToken, getTokenStr } from 'utils/auth';
+import { getTokenStr } from 'utils/auth';
 import { useMainSlice } from '../../slice';
 import {
   selectCurrentOrganization,

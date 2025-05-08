@@ -22,7 +22,7 @@ import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import { BASE_API_URL } from 'globalConstants';
 import { useCallback, useState } from 'react';
 import { APIResponse } from 'types';
-import { getToken, getTokenStr } from 'utils/auth';
+import { getTokenStr } from 'utils/auth';
 
 interface FileUploadProps {
   form?: FormInstance;

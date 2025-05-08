@@ -21,11 +21,11 @@ import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 import { BASE_API_URL } from 'globalConstants';
 import i18next from 'i18next';
 import { APIResponse } from 'types';
-import { getToken, getTokenStr, removeToken, setToken } from './auth';
+import { getTokenStr, removeToken, setToken } from './auth';
 import { setUrlToken } from './setUrlToken';
 
 if (!sessionStorage.getItem('Admin-Token')) {
-  setUrlToken()
+  setUrlToken();
 }
 
 export const instance = axios.create({
