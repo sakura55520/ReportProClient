@@ -22,7 +22,7 @@ import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import { BASE_API_URL } from 'globalConstants';
 import { useCallback, useState } from 'react';
 import { APIResponse } from 'types';
-import { getToken } from 'utils/auth';
+import { getToken, getTokenStr } from 'utils/auth';
 
 interface FileUploadProps {
   form?: FormInstance;
@@ -119,7 +119,7 @@ export function FileUpload({
           accept=".xlsx,.xls,.csv"
           method="post"
           action={`${BASE_API_URL}/files/datasource/?sourceId=${sourceId}`}
-          headers={{ authorization: getToken()! }}
+          headers={{ authorization: getTokenStr()! }}
           showUploadList={false}
           beforeUpload={beforeUpload}
           onChange={uploadChange}

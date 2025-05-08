@@ -62,6 +62,8 @@ import {
   getUserSettings,
 } from './slice/thunks';
 import { MainPageRouteParams } from './types';
+import { syncUser } from 'app/service';
+import { login } from 'app/slice/thunks';
 const { Content } = Layout;
 
 export function MainPage() {
@@ -85,8 +87,28 @@ export function MainPage() {
         .catch(err =>
           console.error('Fail to load customize charts with ', err),
         );
-      dispatch(getUserSettings(organizationMatch?.params.orgId));
-      dispatch(getDataProviders());
+      const portalToken = sessionStorage.getItem('Admin-Token')
+      if (portalToken) {
+        syncUser(portalToken).then((res: any) => {
+          const { username, password } = res.data
+          dispatch(
+            login({
+              params: {
+                username,
+                password,
+              },
+              resolve: () => {
+                dispatch(getUserSettings(organizationMatch?.params.orgId));
+                dispatch(getDataProviders());
+              },
+            }),
+          );
+        })
+      }
+      else {
+        dispatch(getUserSettings(organizationMatch?.params.orgId));
+        dispatch(getDataProviders());
+      }
     },
     () => {
       dispatch(actions.clear());

@@ -30,7 +30,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components/macro';
 import { SPACE_LG, SPACE_MD, SPACE_UNIT } from 'styles/StyleConstants';
 import { APIResponse } from 'types';
-import { getToken } from 'utils/auth';
+import { getToken, getTokenStr } from 'utils/auth';
 
 const FormItem = Form.Item;
 
@@ -119,7 +119,7 @@ export function Profile({ visible, onCancel }: ModalProps) {
           accept=".jpg,.jpeg,.png,.gif"
           method="post"
           action={`${BASE_API_URL}/files/user/avatar?userId=${loggedInUser?.id}`}
-          headers={{ authorization: getToken()! }}
+          headers={{ authorization: getTokenStr()! }}
           className="uploader"
           showUploadList={false}
           onChange={avatarChange}

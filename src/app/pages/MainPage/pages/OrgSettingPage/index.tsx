@@ -18,7 +18,7 @@ import {
   SPACE_UNIT,
 } from 'styles/StyleConstants';
 import { APIResponse } from 'types';
-import { getToken } from 'utils/auth';
+import { getToken, getTokenStr } from 'utils/auth';
 import { useMainSlice } from '../../slice';
 import {
   selectCurrentOrganization,
@@ -105,7 +105,7 @@ export function OrgSettingPage() {
               accept=".jpg,.jpeg,.png,.gif"
               method="post"
               action={`${BASE_API_URL}/files/org/avatar?orgId=${currentOrganization?.id}`}
-              headers={{ authorization: getToken()! }}
+              headers={{ authorization: getTokenStr()! }}
               className="uploader"
               showUploadList={false}
               onChange={avatarChange}

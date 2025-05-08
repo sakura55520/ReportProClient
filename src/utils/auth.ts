@@ -3,6 +3,7 @@ import {
   StorageKeys,
 } from 'globalConstants';
 import Cookies from 'js-cookie';
+import { resetUrlCache } from './setUrlToken';
 
 let tokenExpiration = DEFAULT_AUTHORIZATION_TOKEN_EXPIRATION;
 
@@ -11,6 +12,10 @@ export function setTokenExpiration(expires: number) {
 }
 
 export function getToken() {
+  return Cookies.get(StorageKeys.AuthorizationToken) || sessionStorage.getItem('Admin-Token');
+}
+
+export function getTokenStr() {
   return Cookies.get(StorageKeys.AuthorizationToken);
 }
 
@@ -26,4 +31,5 @@ export function setToken(token: string) {
 
 export function removeToken() {
   Cookies.remove(StorageKeys.AuthorizationToken);
+  resetUrlCache();
 }

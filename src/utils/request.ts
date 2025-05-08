@@ -21,7 +21,12 @@ import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 import { BASE_API_URL } from 'globalConstants';
 import i18next from 'i18next';
 import { APIResponse } from 'types';
-import { getToken, removeToken, setToken } from './auth';
+import { getToken, getTokenStr, removeToken, setToken } from './auth';
+import { setUrlToken } from './setUrlToken';
+
+if (!sessionStorage.getItem('Admin-Token')) {
+  setUrlToken()
+}
 
 export const instance = axios.create({
   baseURL: BASE_API_URL,
@@ -31,7 +36,7 @@ export const instance = axios.create({
 });
 
 instance.interceptors.request.use(config => {
-  const token = getToken();
+  const token = getTokenStr();
   if (token) {
     config.headers.Authorization = token;
   }

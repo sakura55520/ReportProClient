@@ -548,3 +548,11 @@ export const downloadByData = (
   document.body.removeChild(tempLink);
   window.URL.revokeObjectURL(blobURL);
 };
+
+export const sleep = (millisecond) => {
+  return new Promise((resolve: any) => {
+    setTimeout(() => {
+      resolve()
+    }, millisecond)
+  })
+}
