@@ -87,9 +87,11 @@ export function MainPage() {
         .catch(err =>
           console.error('Fail to load customize charts with ', err),
         );
-      const portalToken = sessionStorage.getItem('Admin-Token');
-      if (portalToken) {
-        syncUser(portalToken).then((res: any) => {
+      const token = sessionStorage.getItem('Admin-Token');
+      const userId = sessionStorage.getItem('userId');
+      const userName = sessionStorage.getItem('userName');
+      if (token) {
+        syncUser({ userId, userName, token }).then((res: any) => {
           const { username, password } = res.data;
           dispatch(
             login({

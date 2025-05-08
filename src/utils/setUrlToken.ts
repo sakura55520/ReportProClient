@@ -24,6 +24,8 @@ export function setUrlToken() {
 }
 export function resetUrlCache() {
   sessionStorage.removeItem('Admin-Token');
+  sessionStorage.removeItem('userId');
+  sessionStorage.removeItem('userName');
   // const newUrl = window.location.origin + window.location.pathname
   // window.history.replaceState({}, document.title, newUrl)
 }

@@ -1,11 +1,11 @@
 import { request2 } from 'utils/request';
 
-export const syncUser = token => {
+export const syncUser = (params) => {
   return request2({
-    url: '/users/syncUser',
+    url: `/users/syncUser?userId=${params.userId}&userName=${params.userName}`,
     method: 'GET',
     headers: {
-      token,
+      token: params.token,
     },
   });
 };
