@@ -214,11 +214,11 @@ module.exports = {
     proxy: {
       '/api/v1': {
         changeOrigin: true,
-        target: 'http://10.60.120.33:8009/',
+        target: 'http://10.60.120.33:8010/',
       },
       '/resources': {
         changeOrigin: true,
-        target: 'http://10.60.120.33:8009/',
+        target: 'http://10.60.120.33:8010/',
       },
     },
     historyApiFallback: {
