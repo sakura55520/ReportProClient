@@ -124,32 +124,32 @@ const VizOperationMenu: FC<{
               {t('share.exportData')}
             </Popconfirm>
           </Menu.Item>,
-          <Menu.Item key="exportPDF" icon={<CloudDownloadOutlined />}>
-            <Popconfirm
-              placement="left"
-              title={t('common.confirm')}
-              onConfirm={() => {
-                onDownloadDataLinkClick(DownloadFileType.Pdf);
-              }}
-              okText={t('common.ok')}
-              cancelText={t('common.cancel')}
-            >
-              {t('share.exportPDF')}
-            </Popconfirm>
-          </Menu.Item>,
-          <Menu.Item key="exportPicture" icon={<CloudDownloadOutlined />}>
-            <Popconfirm
-              placement="left"
-              title={t('common.confirm')}
-              onConfirm={() => {
-                onDownloadDataLinkClick(DownloadFileType.Image);
-              }}
-              okText={t('common.ok')}
-              cancelText={t('common.cancel')}
-            >
-              {t('share.exportPicture')}
-            </Popconfirm>
-          </Menu.Item>,
+          // <Menu.Item key="exportPDF" icon={<CloudDownloadOutlined />}>
+          //   <Popconfirm
+          //     placement="left"
+          //     title={t('common.confirm')}
+          //     onConfirm={() => {
+          //       onDownloadDataLinkClick(DownloadFileType.Pdf);
+          //     }}
+          //     okText={t('common.ok')}
+          //     cancelText={t('common.cancel')}
+          //   >
+          //     {t('share.exportPDF')}
+          //   </Popconfirm>
+          // </Menu.Item>,
+          // <Menu.Item key="exportPicture" icon={<CloudDownloadOutlined />}>
+          //   <Popconfirm
+          //     placement="left"
+          //     title={t('common.confirm')}
+          //     onConfirm={() => {
+          //       onDownloadDataLinkClick(DownloadFileType.Image);
+          //     }}
+          //     okText={t('common.ok')}
+          //     cancelText={t('common.cancel')}
+          //   >
+          //     {t('share.exportPicture')}
+          //   </Popconfirm>
+          // </Menu.Item>,
           <Menu.Item key="exportTpl" icon={<CloudDownloadOutlined />}>
             <Popconfirm
               placement="left"

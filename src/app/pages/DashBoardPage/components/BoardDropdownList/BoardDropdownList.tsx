@@ -98,7 +98,7 @@ export const BoardDropdownList: FC<Props> = memo(
                 {t('share.exportData')}
               </Popconfirm>
             </Menu.Item>
-            <Menu.Item key={'exportPDF'} icon={<CloudDownloadOutlined />}>
+            {/* <Menu.Item key={'exportPDF'} icon={<CloudDownloadOutlined />}>
               <Popconfirm
                 placement="left"
                 title={t('common.confirm')}
@@ -123,7 +123,7 @@ export const BoardDropdownList: FC<Props> = memo(
               >
                 {t('share.exportPicture')}
               </Popconfirm>
-            </Menu.Item>
+            </Menu.Item> */}
             <Menu.Item key="exportTpl" icon={<CloudDownloadOutlined />}>
               <Popconfirm
                 placement="left"
