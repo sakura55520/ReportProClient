@@ -217,7 +217,9 @@ const Asidebar = function (props: AsidebarProps) {
         <Brand href="/">
           <img src={logo} alt="C-Report" height={40} />
           <span className="title">C-Report</span>
-          <span style={{ fontSize: 12, color: 'white', marginLeft: 5 }}>{process.env.REACT_APP_ENV_NAME}</span>
+          <span style={{ fontSize: 12, color: 'white', marginLeft: 5 }}>
+            {process.env.REACT_APP_ENV_NAME}
+          </span>
         </Brand>
 
         <MenuBar
