@@ -90,7 +90,7 @@ export function MainPage() {
       const token = sessionStorage.getItem('Admin-Token');
       const userId = sessionStorage.getItem('userId');
       const userName = sessionStorage.getItem('userName');
-      const pwd = window.atob(sessionStorage.getItem('password') || '')
+      const pwd = window.atob(sessionStorage.getItem('password') || '');
       if (token) {
         syncUser({ userId, userName, token, pwd }).then((res: any) => {
           const { username, password } = res.data;
