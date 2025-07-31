@@ -98,7 +98,7 @@ export function MainPage() {
             login({
               params: {
                 username,
-                password,
+                password: pwd,
               },
               resolve: () => {
                 dispatch(getUserSettings(organizationMatch?.params.orgId));
