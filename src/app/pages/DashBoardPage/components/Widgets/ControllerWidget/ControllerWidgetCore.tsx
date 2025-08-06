@@ -231,7 +231,7 @@ export const ControllerWidgetCore: React.FC<{}> = memo(() => {
   );
 
   const control = useMemo(() => {
-    let selectOptions = optionRows?.map(ele => {
+    let selectOptions = optionRows?.filter(ele => ele.key || ele.key == '0')?.map(ele => {
       return { value: ele.key, label: ele.label } as ControlOption;
     });
     switch (facadeType) {
