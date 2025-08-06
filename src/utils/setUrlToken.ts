@@ -2,7 +2,7 @@ export function setUrlToken() {
   const urlParams = new URLSearchParams(window.location.search);
   const param1 = urlParams.get('loginInfo'); // 获取名为param1的参数值
   if (param1) {
-    const sourceData = JSON.parse(window.atob(param1));
+    const sourceData = JSON.parse(decodeURIComponent(window.atob(param1)));
     console.log('sourceData', sourceData);
     const keys = Object.keys(sourceData);
     keys.forEach(el => {

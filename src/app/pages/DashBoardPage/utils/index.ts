@@ -64,12 +64,12 @@ import { PickerType } from './../pages/BoardEditor/components/ControllerWidgetPa
 import { getLinkedColumn } from './widget';
 
 export const dateFormatObj = {
-  week: 'YYYY-WW',
-  year: 'YYYY',
-  month: 'YYYY-MM',
+  week: 'YYYY-MM-DD',
+  year: 'YYYY-MM-DD',
+  month: 'YYYY-MM-DD',
   dateTime: TIME_FORMATTER,
   date: DATE_FORMATTER,
-  quarter: 'YYYY-Q',
+  quarter: 'YYYY-MM-DD',
 };
 
 export const convertImageUrl = (urlKey: string = ''): string => {

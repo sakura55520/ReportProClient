@@ -231,9 +231,11 @@ export const ControllerWidgetCore: React.FC<{}> = memo(() => {
   );
 
   const control = useMemo(() => {
-    let selectOptions = optionRows?.filter(ele => ele.key || ele.key == '0')?.map(ele => {
-      return { value: ele.key, label: ele.label } as ControlOption;
-    });
+    let selectOptions = optionRows
+      ?.filter(ele => ele.key || ele.key == '0')
+      ?.map(ele => {
+        return { value: ele.key, label: ele.label } as ControlOption;
+      });
     switch (facadeType) {
       case ControllerFacadeTypes.DropdownList:
         form.setFieldsValue({ value: controllerValues?.[0] });
