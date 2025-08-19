@@ -61,11 +61,16 @@ export const fetchShareVizInfo = createAsyncThunk(
   ) => {
     const authenticationMode = filterSearchParams?.type?.join();
     const isMatchByName = !!filterSearchParams?.isMatchByName;
+    const searchParams = new URLSearchParams(window.location.search);
+    const mesUserName = searchParams.get('mesUserName') || '';
 
     let data = {} as ShareVizInfo;
     const response = await request2<ShareVizInfo>({
       url: `/shares/${shareToken}/viz`,
       method: 'POST',
+      params: {
+        mesUserName: mesUserName,
+      },
       data: {
         authenticationMode,
         authenticationCode: sharePassword,
