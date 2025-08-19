@@ -389,11 +389,16 @@ export const getChartWidgetDataAsync = createAsyncThunk<
       return null;
     }
     let widgetData;
+    const searchParams = new URLSearchParams(window.location.search);
+    const mesUserName = searchParams.get('mesUserName') || '';
     try {
       if (renderMode === 'read') {
         const { data } = await request2<WidgetData>({
           method: 'POST',
           url: `data-provider/execute`,
+          params: {
+            mesUserName: mesUserName,
+          },
           data: requestParams,
         });
         widgetData = data;
