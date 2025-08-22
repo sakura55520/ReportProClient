@@ -187,12 +187,16 @@ export const fetchShareDataSetByPreviewChartAction = createAsyncThunk(
       .addDrillOption(args?.drillOption)
       .build();
 
+    const searchParams = new URLSearchParams(window.location.search);
+    const mesUserName = searchParams.get('mesUserName') || '';
+
     const response = await request2({
       method: 'POST',
       url: `shares/execute`,
       params: {
         executeToken:
           shareState?.shareToken[executeParam.viewId]['authorizedToken'],
+        mesUserName: mesUserName,
       },
       data: executeParam,
     });

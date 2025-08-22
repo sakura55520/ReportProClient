@@ -389,16 +389,11 @@ export const getChartWidgetDataAsync = createAsyncThunk<
       return null;
     }
     let widgetData;
-    const searchParams = new URLSearchParams(window.location.search);
-    const mesUserName = searchParams.get('mesUserName') || '';
     try {
       if (renderMode === 'read') {
         const { data } = await request2<WidgetData>({
           method: 'POST',
           url: `data-provider/execute`,
-          params: {
-            mesUserName: mesUserName,
-          },
           data: requestParams,
         });
         widgetData = data;
@@ -409,11 +404,16 @@ export const getChartWidgetDataAsync = createAsyncThunk<
         const dataChart = dataChartMap[curWidget.datachartId];
         const viewId = viewMap[dataChart.viewId].id;
         const executeToken = executeTokenMap?.[viewId];
+
+        const searchParams = new URLSearchParams(window.location.search);
+        const mesUserName = searchParams.get('mesUserName') || '';
+
         const { data } = await request2<WidgetData>({
           method: 'POST',
           url: `shares/execute`,
           params: {
             executeToken: executeToken?.authorizedToken,
+            mesUserName: mesUserName,
           },
           data: requestParams,
         });
@@ -523,6 +523,10 @@ export const getControllerOptions = createAsyncThunk<
       return null;
     }
     let widgetData;
+
+    const searchParams = new URLSearchParams(window.location.search);
+    const mesUserName = searchParams.get('mesUserName') || '';
+
     try {
       if (executeToken && renderMode !== 'read') {
         const { data } = await request2<ChartDataSetDTO>({
@@ -530,6 +534,7 @@ export const getControllerOptions = createAsyncThunk<
           url: `shares/execute`,
           params: {
             executeToken: executeToken?.authorizedToken,
+            mesUserName: mesUserName,
           },
           data: requestParams,
         });
