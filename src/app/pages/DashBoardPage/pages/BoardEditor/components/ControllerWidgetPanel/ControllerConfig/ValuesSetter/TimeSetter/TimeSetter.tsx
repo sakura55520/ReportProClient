@@ -15,7 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { Form, FormInstance, Select } from 'antd';
+import { Checkbox, Form, FormInstance, Select } from 'antd';
 import { ControllerFacadeTypes, TimeFilterValueCategory } from 'app/constants';
 import useI18NPrefix from 'app/hooks/useI18NPrefix';
 import { ControllerWidgetContent } from 'app/pages/DashBoardPage/pages/Board/slice/types';
@@ -28,6 +28,7 @@ import {
   EndTimeRelativeName,
   EndTimeROEName,
   PickerTypeName,
+  PreviousDayEightClock,
   StartTimeExactName,
   StartTimeRelativeName,
   StartTimeROEName,
@@ -274,6 +275,14 @@ export const TimeSetter: React.FC<{
                     TimeFilterValueCategory.Relative && (
                     <RelativeTimeSetter relativeName={EndTimeRelativeName} />
                   )}
+                </Form.Item>
+                <Form.Item
+                  label={filterDataT('customRule')}
+                  name={PreviousDayEightClock}
+                  shouldUpdate
+                  valuePropName="checked"
+                >
+                  <Checkbox>{filterDataT('previousDayEightClock')}</Checkbox>
                 </Form.Item>
               </Form.Item>
             )}

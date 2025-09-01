@@ -54,6 +54,8 @@ export const EndTimeDirectionName = [...EndTimeRelativeName, 'direction'];
 export const EndTimeUnitName = [...EndTimeRelativeName, 'unit'];
 export const EndTimeAmountName = [...EndTimeRelativeName, 'amount'];
 
+export const PreviousDayEightClock = [...DateName, 'previousDayEightClock'];
+
 export const ValueOptionsName = ['config', 'valueOptions'];
 export const MaxValueName = ['config', 'maxValue'];
 export const MinValueName = ['config', 'minValue'];

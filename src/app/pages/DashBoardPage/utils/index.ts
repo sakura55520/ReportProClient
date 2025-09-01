@@ -330,14 +330,31 @@ export const getControllerDateValues = (obj: {
   filterDate: ControllerDate;
   execute?: boolean;
 }) => {
-  const { endTime, startTime, pickerType } = obj.filterDate;
+  const { endTime, startTime, pickerType, previousDayEightClock } =
+    obj.filterDate;
   let timeValues: [string, string] = ['', ''];
+  let nowTime = moment();
+  let eightClockTime = moment().set('h', 8).startOf('h');
   if (startTime.relativeOrExact === TimeFilterValueCategory.Exact) {
     timeValues[0] = startTime.exactValue as string;
   } else {
     const { amount, unit, direction } = startTime.relativeValue!;
     const time = getTime(+(direction + amount), unit)(unit, true);
     timeValues[0] = time.format(TIME_FORMATTER);
+    if (previousDayEightClock) {
+      if (nowTime > eightClockTime)
+        timeValues[0] = moment()
+          .subtract(1, 'd')
+          .set('h', 8)
+          .startOf('h')
+          .format(TIME_FORMATTER);
+      else
+        timeValues[0] = moment()
+          .subtract(2, 'd')
+          .set('h', 8)
+          .startOf('h')
+          .format(TIME_FORMATTER);
+    }
   }
   if (endTime) {
     //end 精确时间
@@ -357,6 +374,19 @@ export const getControllerDateValues = (obj: {
       const isStart = !obj.execute;
       const time = getTime(+(direction + amount), unit)(unit, isStart);
       timeValues[1] = time.format(TIME_FORMATTER);
+      if (previousDayEightClock) {
+        if (nowTime > eightClockTime)
+          timeValues[1] = moment()
+            .set('h', 8)
+            .startOf('h')
+            .format(TIME_FORMATTER);
+        else
+          timeValues[1] = moment()
+            .subtract(1, 'd')
+            .set('h', 8)
+            .startOf('h')
+            .format(TIME_FORMATTER);
+      }
     }
   }
 

@@ -375,6 +375,8 @@
           "currentTime": "当前时间",
           "startTime": "开始时间",
           "endTime": "结束时间",
+          "customRule": "自定义规则",
+          "previousDayEightClock": "前一天8点-8点(24小时)(开始时间和结束时间请选择为【相对】)",
           "exact": "精确",
           "relative": "相对"
         },
