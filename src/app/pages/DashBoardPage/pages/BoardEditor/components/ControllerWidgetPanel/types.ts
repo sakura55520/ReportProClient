@@ -56,6 +56,7 @@ export interface ControllerDate {
   pickerType: PickerType;
   startTime: ControllerDateType;
   endTime?: ControllerDateType;
+  previousDayEightClock?: boolean;
 }
 export interface SliderConfig {
   step: number;
