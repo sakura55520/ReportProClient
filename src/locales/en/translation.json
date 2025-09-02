@@ -377,6 +377,8 @@
           "currentTime": "Current Time",
           "startTime": "Start Time",
           "endTime": "End Time",
+          "customRule": "Custom Rule",
+          "previousDayEightClock": "The day before from 8:00 to 8:00 (24-hour format) (Please select 【relative】 for both the start time and the end time.)",
           "exact": "Exact",
           "relative": "Relative"
         },
@@ -462,6 +464,7 @@
         "AGG_DATE_MONTH": "Month",
         "AGG_DATE_WEEK": "Week",
         "AGG_DATE_DAY": "Day",
+        "AGG_DATE_Hour": "Hour",
         "default": "Default",
         "cannotDeleteComputerField": "Calculated fields created in views cannot be deleted",
         "byDataBaseGroup": "Group by database name",
@@ -649,6 +652,7 @@
         "AGG_DATE_MONTH": "Month",
         "AGG_DATE_WEEK": "Week",
         "AGG_DATE_DAY": "Day",
+        "AGG_DATE_Hour": "Hour",
         "drillable": "Drillable",
         "actions": {
           "sort": {

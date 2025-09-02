@@ -61,4 +61,10 @@ export const DATE_LEVELS = [
     name: i18n.t(prefix + 'AGG_DATE_DAY'),
     type: 'DATE',
   },
+  {
+    category: ChartDataViewFieldCategory.DateLevelComputedField,
+    expression: 'AGG_DATE_HOUR',
+    name: i18n.t(prefix + 'AGG_DATE_HOUR'),
+    type: 'DATE',
+  },
 ];

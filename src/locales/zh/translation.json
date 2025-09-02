@@ -462,6 +462,7 @@
         "AGG_DATE_MONTH": "按月",
         "AGG_DATE_WEEK": "按周",
         "AGG_DATE_DAY": "按日",
+        "AGG_DATE_HOUR": "按小时",
         "default": "默认",
         "cannotDeleteComputerField": "视图中创建的计算字段不能删除",
         "byDataBaseGroup": "按数据库名分组",
@@ -649,6 +650,7 @@
         "AGG_DATE_MONTH": "按月",
         "AGG_DATE_WEEK": "按周",
         "AGG_DATE_DAY": "按日",
+        "AGG_DATE_HOUR": "按小时",
         "drillable": "可钻取",
         "actions": {
           "sort": {
