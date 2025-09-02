@@ -28,7 +28,9 @@ import {
   EndTimeRelativeName,
   EndTimeROEName,
   PickerTypeName,
-  PreviousDayEightClock,
+  CustomEnable,
+  CustomHour,
+  CustomMinute,
   StartTimeExactName,
   StartTimeRelativeName,
   StartTimeROEName,
@@ -41,6 +43,9 @@ import {
 } from '../../../types';
 import { RelativeTimeSetter } from './RelativeTimeSetter';
 import { SingleTimeSet } from './SingleTimeSet';
+
+const hours = Array.from({ length: 24 }, (_, i) => i);
+const minutes = Array.from({ length: 60 }, (_, i) => i);
 
 export const TimeSetter: React.FC<{
   form: FormInstance<ControllerWidgetContent> | undefined;
@@ -278,11 +283,46 @@ export const TimeSetter: React.FC<{
                 </Form.Item>
                 <Form.Item
                   label={filterDataT('customRule')}
-                  name={PreviousDayEightClock}
-                  shouldUpdate
-                  valuePropName="checked"
                 >
-                  <Checkbox>{filterDataT('previousDayEightClock')}</Checkbox>
+                  <Form.Item
+                    name={CustomEnable}
+                    shouldUpdate
+                    valuePropName="checked"
+                  >
+                    <Checkbox>{filterDataT('customEnable')}</Checkbox>
+                  </Form.Item>
+                  <div style={{ display: 'flex' }}>
+                    <Form.Item
+                      noStyle
+                      name={CustomHour}
+                      shouldUpdate
+                    >
+                      <Select placeholder="小时">
+                        {hours.map(item => {
+                          return (
+                            <Select.Option key={item} value={item}>
+                              {item}
+                            </Select.Option>
+                          );
+                        })}
+                      </Select>
+                    </Form.Item>
+                    <Form.Item
+                      noStyle
+                      name={CustomMinute}
+                      shouldUpdate
+                    >
+                      <Select placeholder="分钟">
+                        {minutes.map(item => {
+                          return (
+                            <Select.Option key={item} value={item}>
+                              {item}
+                            </Select.Option>
+                          );
+                        })}
+                      </Select>
+                    </Form.Item>
+                  </div>
                 </Form.Item>
               </Form.Item>
             )}

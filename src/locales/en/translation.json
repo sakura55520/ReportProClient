@@ -378,7 +378,7 @@
           "startTime": "Start Time",
           "endTime": "End Time",
           "customRule": "Custom Rule",
-          "previousDayEightClock": "The day before from 8:00 to 8:00 (24-hour format) (Please select 【relative】 for both the start time and the end time.)",
+          "customEnable": "Last Period (Please select 【relative】 for both the start time and the end time.)",
           "exact": "Exact",
           "relative": "Relative"
         },
