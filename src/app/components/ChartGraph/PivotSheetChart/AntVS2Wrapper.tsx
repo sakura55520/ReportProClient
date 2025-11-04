@@ -44,18 +44,18 @@ const AntVS2Wrapper: FC<AndvS2Config> = memo(
     }
 
     const onDataCellHover = ({ event, viewMeta }) => {
-      viewMeta.spreadsheet.tooltip.show({
-        position: {
-          x: event.clientX,
-          y: event.clientY,
-        },
-        content: (
-          <TableDataCellTooltip
-            datas={viewMeta.data}
-            meta={viewMeta.spreadsheet.dataCfg.meta}
-          />
-        ),
-      });
+      // viewMeta.spreadsheet.tooltip.show({
+      //   position: {
+      //     x: event.clientX,
+      //     y: event.clientY,
+      //   },
+      //   content: (
+      //     <TableDataCellTooltip
+      //       datas={viewMeta.data}
+      //       meta={viewMeta.spreadsheet.dataCfg.meta}
+      //     />
+      //   ),
+      // });
     };
 
     return (
