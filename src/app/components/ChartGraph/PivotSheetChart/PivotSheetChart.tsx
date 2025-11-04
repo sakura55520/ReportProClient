@@ -239,7 +239,7 @@ class PivotSheetChart extends ReactChart {
         width: context?.width,
         height: context?.height,
         tooltip: {
-          showTooltip: true,
+          showTooltip: false,
         },
         cornerExtraFieldText: context.translator('summary.number'),
         interaction: {
