@@ -663,6 +663,7 @@
           "chartType": {
             "line": "折线",
             "bar": "柱状",
+            "stack": "堆叠",
             "plato": "柏拉图"
           },
           "groupType": {

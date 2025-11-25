@@ -78,6 +78,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
   chartTypeMap = {
     bar: 'bar',
     line: 'line',
+    stack: 'bar',
     plato: 'line',
   };
 
@@ -564,6 +565,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
       itemStyle: this.getSeriesItemStyle(styleConfigs, {
         color: dataConfig?.color?.start,
       }),
+      stack: dataConfig.chartType == 'stack',
       ...this.getLabelStyle(styleConfigs),
       ...this.getSeriesStyle(styleConfigs),
       ...getReference2(

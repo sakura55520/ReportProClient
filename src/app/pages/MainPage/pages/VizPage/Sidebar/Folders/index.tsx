@@ -69,7 +69,7 @@ export const Folders = memo(
 
     const { filteredData: filteredTreeData, debouncedSearch: treeSearch } =
       useDebouncedSearch(treeData, (keywords, d) =>
-        d.title.toLowerCase().includes(keywords.toLowerCase()),
+        d.title?.toLowerCase().includes(keywords.toLowerCase()),
       );
 
     const selectArchivedDatachartsTree = useMemo(

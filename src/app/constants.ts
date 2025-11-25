@@ -102,6 +102,7 @@ export enum SortActionType {
 export enum ChartActionType {
   BAR = 'bar',
   LINE = 'line',
+  STACK = 'stack',
   PLATO = 'plato',
 }
 

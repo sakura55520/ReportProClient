@@ -64,6 +64,7 @@ const ChartAction: FC<{
           {[
             ChartActionType.BAR,
             ChartActionType.LINE,
+            ChartActionType.STACK,
             ChartActionType.PLATO,
           ].map(type => {
             return (
@@ -94,6 +95,9 @@ const ChartAction: FC<{
               </Radio>
               <Radio key={ChartActionType.LINE} value={ChartActionType.LINE}>
                 {t('chartType.line')}
+              </Radio>
+              <Radio key={ChartActionType.STACK} value={ChartActionType.STACK}>
+                {t('chartType.stack')}
               </Radio>
               <Radio key={ChartActionType.PLATO} value={ChartActionType.PLATO}>
                 {t('chartType.plato')}

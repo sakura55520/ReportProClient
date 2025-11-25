@@ -665,6 +665,7 @@
           "chartType": {
             "line": "Line",
             "bar": "Bar",
+            "stack": "Stack",
             "plato": "Plato"
           },
           "groupType": {

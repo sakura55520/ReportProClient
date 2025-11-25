@@ -37,6 +37,7 @@ export type BarSeriesImpl = {
   itemStyle?: BorderStyle;
   markLine: MarkLine;
   markArea: MarkArea;
+  stack?: string | boolean;
 } & LabelStyle;
 
 export type Series = {

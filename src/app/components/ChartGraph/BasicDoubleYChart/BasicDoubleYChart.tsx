@@ -302,6 +302,7 @@ class BasicDoubleYChart extends Chart {
               itemStyle: this.getSeriesItemStyle(styles, {
                 color: itemStyleColor?.value,
               }),
+              stack: config.chartType == 'stack' ? true : this.getSeriesStyle(styles)?.stack,
             };
           });
         } else {
@@ -334,6 +335,7 @@ class BasicDoubleYChart extends Chart {
             ...this.getLabelStyle(styles, direction),
             ...this.getSeriesStyle(styles),
             ...getReference2(settings, data, config, false),
+            stack: config.chartType == 'stack' ? true : this.getSeriesStyle(styles)?.stack,
           };
         }
       };
