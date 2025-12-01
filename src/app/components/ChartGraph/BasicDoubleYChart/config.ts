@@ -260,6 +260,16 @@ const config: ChartConfig = {
           },
         },
         {
+          label: 'common.min',
+          key: 'min',
+          comType: 'inputNumber',
+        },
+        {
+          label: 'common.max',
+          key: 'max',
+          comType: 'inputNumber',
+        },
+        {
           label: 'yAxis.open',
           key: 'modal',
           comType: 'group',
@@ -336,6 +346,16 @@ const config: ChartConfig = {
             fontStyle: 'normal',
             color: '#495057',
           },
+        },
+        {
+          label: 'common.min',
+          key: 'min',
+          comType: 'inputNumber',
+        },
+        {
+          label: 'common.max',
+          key: 'max',
+          comType: 'inputNumber',
         },
         {
           label: 'yAxis.open',

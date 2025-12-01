@@ -486,10 +486,10 @@ class BasicDoubleYChart extends Chart {
     );
 
     const _yAxisTemplate = (position, name, existPlato): DoubleYChartYAxis => {
-      const [showAxis, inverse, font, showLabel] = getStyles(
+      const [showAxis, inverse, font, showLabel, min, max] = getStyles(
         styles,
         [`${position}Y`],
-        ['showAxis', 'inverseAxis', 'font', 'showLabel'],
+        ['showAxis', 'inverseAxis', 'font', 'showLabel', 'min', 'max'],
       );
       const [format] = getStyles(
         styles,
@@ -509,8 +509,8 @@ class BasicDoubleYChart extends Chart {
           fontFamily: 'PingFang SC',
           fontSize: 12,
         },
-        min: yAxisIntervalConfig[position + 'Min'],
-        max: existPlato ? null : yAxisIntervalConfig[position + 'Max'],
+        min: (min || min == '0') ? min : yAxisIntervalConfig[position + 'Min'],
+        max: (max || max == '0') ? max : (existPlato ? null : yAxisIntervalConfig[position + 'Max']),
         interval: yAxisIntervalConfig[position + 'Interval'],
         inverse,
         axisLine: getAxisLine(showAxis),
