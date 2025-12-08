@@ -511,7 +511,7 @@ class BasicDoubleYChart extends Chart {
         },
         min: (min || min == '0') ? min : yAxisIntervalConfig[position + 'Min'],
         max: (max || max == '0') ? max : (existPlato ? null : yAxisIntervalConfig[position + 'Max']),
-        interval: yAxisIntervalConfig[position + 'Interval'],
+        interval: (min || min == '0' || max || max == '0') ? null : yAxisIntervalConfig[position + 'Interval'],
         inverse,
         axisLine: getAxisLine(showAxis),
         axisLabel: {
