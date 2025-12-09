@@ -297,7 +297,7 @@ export const TimeSetter: React.FC<{
                       name={CustomHour}
                       shouldUpdate
                     >
-                      <Select placeholder="小时">
+                      <Select placeholder="小时" allowClear>
                         {hours.map(item => {
                           return (
                             <Select.Option key={item} value={item}>
@@ -312,7 +312,7 @@ export const TimeSetter: React.FC<{
                       name={CustomMinute}
                       shouldUpdate
                     >
-                      <Select placeholder="分钟">
+                      <Select placeholder="分钟" allowClear>
                         {minutes.map(item => {
                           return (
                             <Select.Option key={item} value={item}>

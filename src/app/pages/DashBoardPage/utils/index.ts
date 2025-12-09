@@ -342,23 +342,24 @@ export const getControllerDateValues = (obj: {
   } else {
     const { amount, unit, direction } = startTime.relativeValue!;
     const time = getTime(+(direction + amount), unit)(unit, true);
-    timeValues[0] = time.format(TIME_FORMATTER);
+    let currentTime = time;
+    if (hour) currentTime = currentTime.set('h', hour);
+    if (minute) currentTime = currentTime.set('m', minute);
     if (customEnable) {
       if (nowTime > customTime)
-        timeValues[0] = moment()
+        currentTime = moment()
           .subtract(1, 'd')
           .set('h', hour)
           .set('m', minute)
-          .startOf('m')
-          .format(TIME_FORMATTER);
+          .startOf('m');
       else
-        timeValues[0] = moment()
+        currentTime = moment()
           .subtract(2, 'd')
           .set('h', hour)
           .set('m', minute)
-          .startOf('m')
-          .format(TIME_FORMATTER);
+          .startOf('m');
     }
+    timeValues[0] = currentTime.format(TIME_FORMATTER);
   }
   if (endTime) {
     //end 精确时间
@@ -377,22 +378,23 @@ export const getControllerDateValues = (obj: {
       const { amount, unit, direction } = endTime.relativeValue!;
       const isStart = !obj.execute;
       const time = getTime(+(direction + amount), unit)(unit, isStart);
-      timeValues[1] = time.format(TIME_FORMATTER);
+      let currentTime = time;
+      if (hour) currentTime = currentTime.set('h', hour);
+      if (minute) currentTime = currentTime.set('m', minute);
       if (customEnable) {
         if (nowTime > customTime)
-          timeValues[1] = moment()
+          currentTime = moment()
             .set('h', hour)
             .set('m', minute)
-            .startOf('m')
-            .format(TIME_FORMATTER);
+            .startOf('m');
         else
-          timeValues[1] = moment()
+          currentTime = moment()
             .subtract(1, 'd')
             .set('h', hour)
             .set('m', minute)
-            .startOf('m')
-            .format(TIME_FORMATTER);
+            .startOf('m');
       }
+      timeValues[1] = currentTime.format(TIME_FORMATTER);
     }
   }
 
