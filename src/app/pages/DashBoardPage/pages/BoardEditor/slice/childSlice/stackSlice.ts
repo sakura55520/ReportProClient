@@ -325,10 +325,10 @@ export const editBoardStackSlice = createSlice({
       targetWidget.config.rect = newRect;
 
       // NOTE: if group is auto, should not adjust all children and itself rect.
-      const isAutoGroupWidget = action.payload.isAutoGroupWidget;
-      if (isAutoGroupWidget) {
-        return;
-      }
+      // const isAutoGroupWidget = action.payload.isAutoGroupWidget;
+      // if (isAutoGroupWidget) {
+      //   return;
+      // }
 
       if (
         !targetWidget.parentId &&

@@ -599,7 +599,7 @@ export const changeGroupRectAction =
       dispatch(changeEditGroupRectAction(args));
     } else {
       // NOTE: it should not be calculate group rect for non edit mode.
-      // dispatch(changeViewGroupRectAction(args));
+      dispatch(changeViewGroupRectAction(args));
     }
   };
 
