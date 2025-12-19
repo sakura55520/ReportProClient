@@ -204,7 +204,7 @@ export const Toolbar = memo(
                     onChange={sourceChange}
                     className="source"
                   >
-                    {sources.map(({ id, name }) => (
+                    {sources.filter(item => item.type !== 'FOLDER').map(({ id, name }) => (
                       <Select.Option key={id} value={id}>
                         {name}
                       </Select.Option>
