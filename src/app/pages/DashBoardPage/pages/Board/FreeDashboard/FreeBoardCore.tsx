@@ -78,7 +78,7 @@ export const FreeBoardCore: React.FC<FreeBoardCoreProps> = memo(
     const { gridRef } = useBoardWidthHeight();
 
     return (
-      <Wrapper id={boardId}>
+      <Wrapper>
         <div className="container" ref={gridRef}>
           <div
             className="grid-background"
@@ -86,13 +86,15 @@ export const FreeBoardCore: React.FC<FreeBoardCoreProps> = memo(
             ref={refGridBackground}
           >
             <SlideBackground scale={scale} slideTranslate={slideTranslate}>
-              {layoutWidgets.length ? (
-                boardChildren
-              ) : (
-                <div className="empty">
-                  <Empty description="" />
-                </div>
-              )}
+              <div id={boardId} style={{ width: '100%', height: '100%' }}>
+                {layoutWidgets.length ? (
+                  boardChildren
+                ) : (
+                  <div className="empty">
+                    <Empty description="" />
+                  </div>
+                )}
+              </div>
             </SlideBackground>
           </div>
           {showZoomCtrl && (

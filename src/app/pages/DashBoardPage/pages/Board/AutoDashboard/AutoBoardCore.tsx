@@ -74,10 +74,10 @@ export const AutoBoardCore: React.FC<{ boardId: string }> = memo(
       });
     }, [boardId, editing, sortedLayoutWidgets]);
     return (
-      <Wrapper id={boardId}>
+      <Wrapper>
         <StyledContainer bg={background}>
           <div className="grid-wrap" ref={gridWrapRef}>
-            <div className="widget-row-height" ref={ref}>
+            <div className="widget-row-height" ref={ref} id={boardId}>
               <ReactGridLayout
                 layout={layoutMap[colsKey]}
                 margin={curMargin}
