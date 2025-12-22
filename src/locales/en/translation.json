@@ -763,7 +763,11 @@
           "constant": "Constant",
           "avg": "Avg",
           "max": "Max",
-          "min": "Min"
+          "min": "Min",
+          "yAxisType": "Y Axis Type",
+          "leftY": "Left",
+          "rightY": "Right",
+          "all": "All"
         },
         "paging": {
           "title": "Common",

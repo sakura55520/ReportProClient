@@ -762,7 +762,11 @@
           "constant": "常量",
           "avg": "平均值",
           "max": "最大值",
-          "min": "最小值"
+          "min": "最小值",
+          "yAxisType": "Y轴类型",
+          "leftY": "左Y轴",
+          "rightY": "右Y轴",
+          "all": "全部"
         },
         "paging": {
           "title": "常规",

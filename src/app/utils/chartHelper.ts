@@ -504,6 +504,7 @@ export function getReference2(
   dataSetRows: IChartDataSet<string>,
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  yAxisType?: string,
 ): { markLine: MarkLine; markArea: MarkArea } {
   const referenceTabs: ChartStyleSectionGroup[] = getValue(
     settingConfigs,
@@ -517,12 +518,14 @@ export function getReference2(
       dataSetRows,
       dataConfig,
       isHorizonDisplay,
+      yAxisType,
     ),
     markArea: getMarkArea2(
       referenceTabs,
       dataSetRows,
       dataConfig,
       isHorizonDisplay,
+      yAxisType,
     ),
   };
 }
@@ -632,6 +635,7 @@ function getMarkLine2(
   dataSetRows: IChartDataSetRow<string>[],
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  yAxisType?: string,
 ): MarkLine {
   const markLineData = refTabs
     ?.reduce((acc, cur) => {
@@ -647,6 +651,7 @@ function getMarkLine2(
         'metric',
         dataConfig,
         isHorizonDisplay,
+        yAxisType,
       );
     })
     .filter(Boolean);
@@ -664,6 +669,7 @@ function getMarkLineData2(
   metricKey: string,
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  currentYAxisType?: string,
 ): MarkDataConfig | null {
   if (!mark) return null;
   const name: string = mark.label;
@@ -678,6 +684,7 @@ function getMarkLineData2(
     valueType,
     metricUid,
     constantValue,
+    yAxisType
   ] = getStyles(
     [mark],
     ['markLine'],
@@ -690,8 +697,11 @@ function getMarkLineData2(
       valueTypeKey,
       metricKey,
       constantValueKey,
+      'yAxisType',
     ],
   );
+
+  if (yAxisType && yAxisType != 'all' && currentYAxisType && currentYAxisType != yAxisType) return null;
 
   if (!enableMarkLine) {
     return null;
@@ -736,6 +746,7 @@ function getMarkAreaData2(
   metricKey: string,
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  currentYAxisType?: string,
 ): MarkDataConfig | null {
   if (!mark) return null;
   const valueKey: 'xAxis' | 'yAxis' = isHorizonDisplay ? 'xAxis' : 'yAxis';
@@ -750,6 +761,7 @@ function getMarkAreaData2(
     backgroundColor,
     valueType,
     constantValue,
+    yAxisType
   ] = getStyles(
     [mark],
     ['markArea'],
@@ -764,8 +776,11 @@ function getMarkAreaData2(
       'backgroundColor',
       valueTypeKey,
       constantValueKey,
+      'yAxisType',
     ],
   );
+
+  if (yAxisType && yAxisType != 'all' && currentYAxisType && currentYAxisType != yAxisType) return null;
 
   const name: string = mark.value;
   const metricDatas =
@@ -925,6 +940,7 @@ function getMarkArea2(
   dataSetRows: IChartDataSetRow<string>[],
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  yAxisType?: string,
 ): MarkArea {
   const refAreas = refTabs?.reduce((acc, cur) => {
     const markLineConfigs = cur?.rows?.filter(r => r.key === 'markArea');
@@ -944,6 +960,7 @@ function getMarkArea2(
               `${prefix}Metric`,
               dataConfig,
               isHorizonDisplay,
+              yAxisType,
             );
           })
           .filter(Boolean);

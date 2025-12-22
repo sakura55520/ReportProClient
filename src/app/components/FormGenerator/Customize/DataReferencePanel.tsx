@@ -50,6 +50,29 @@ const referencePanelConfig = [
               comType: 'checkbox',
             },
             {
+              label: 'viz.palette.setting.reference.yAxisType',
+              key: 'yAxisType',
+              default: 'all',
+              comType: 'select',
+              options: {
+                translateItemLabel: true,
+                items: [
+                  {
+                    label: 'viz.palette.setting.reference.leftY',
+                    value: 'leftY',
+                  },
+                  {
+                    label: 'viz.palette.setting.reference.rightY',
+                    value: 'rightY',
+                  },
+                  {
+                    label: 'viz.palette.setting.reference.all',
+                    value: 'all',
+                  },
+                ],
+              },
+            },
+            {
               label: 'viz.palette.setting.reference.valueType',
               key: 'valueType',
               default: 'constant',
@@ -185,6 +208,29 @@ const referencePanelConfig = [
               key: 'enableMarkArea',
               default: false,
               comType: 'checkbox',
+            },
+            {
+              label: 'viz.palette.setting.reference.yAxisType',
+              key: 'yAxisType',
+              default: 'all',
+              comType: 'select',
+              options: {
+                translateItemLabel: true,
+                items: [
+                  {
+                    label: 'viz.palette.setting.reference.leftY',
+                    value: 'leftY',
+                  },
+                  {
+                    label: 'viz.palette.setting.reference.rightY',
+                    value: 'rightY',
+                  },
+                  {
+                    label: 'viz.palette.setting.reference.all',
+                    value: 'all',
+                  },
+                ],
+              },
             },
             {
               label: 'viz.palette.setting.reference.startValueType',
