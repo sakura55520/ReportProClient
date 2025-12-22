@@ -52,6 +52,7 @@ import { message } from 'antd';
 import domtoimage from 'dom-to-image';
 import { downloadByUrl } from 'utils/utils';
 import moment from 'moment';
+import * as echarts from 'echarts';
 
 export const handleServerBoardAction =
   (params: {
@@ -285,12 +286,51 @@ export const widgetsExportImgAction =
   async (dispatch, getState) => {
     const { boardId, boardName } = params;
     const dom = document.getElementById(boardId);
-    if (dom)
+    if (dom) {
+      const originalDomList: { element: HTMLElement; display: string }[] = [];
+      const iframes = dom.querySelectorAll("iframe");
+      iframes.forEach(iframe => {
+        const chart: any = iframe?.contentDocument?.querySelectorAll("[id^='reportx-']")?.[0];
+        if (!chart) return;
+        const chartInstance = echarts?.getInstanceByDom(chart as HTMLElement);
+        if (!chartInstance) return;
+
+        originalDomList.push({ 
+          element: iframe, 
+          display: iframe.style.display 
+        });
+
+        const base64 = chartInstance.getDataURL({
+          type: 'png',
+          backgroundColor: '#fff',
+          excludeComponents: ['toolbox']
+        });
+
+        // 创建 img 元素替换原图表容器
+        const img = document.createElement('img');
+        img.className = 'iframe-placeholder';
+        img.src = base64;
+        // 保持原有样式
+        const computedStyle = window.getComputedStyle(iframe);
+        img.style.width = computedStyle.width;
+        img.style.height = computedStyle.height;
+        
+        iframe.style.display = 'none';
+        iframe.parentNode?.insertBefore(img, iframe);
+      });
       domtoimage.toPng(dom).then((dataUrl) => {
-        downloadByUrl({ fileName: `${boardName || boardId}_${moment().format('YYYY-MM-DD_HH_mm_ss')}`, url: dataUrl });
+        originalDomList.forEach(({ element, display }) => {
+          element.style.display = display;
+        });
+        dom.querySelectorAll('.iframe-placeholder').forEach(el => el.remove());
+        downloadByUrl({ 
+          fileName: `${boardName || boardId}_${moment().format('YYYY-MM-DD_HH_mm_ss')}`,
+          url: dataUrl 
+        });
       })
-    else
+    } else {
       message.error('获取图表失败');
+    }
   };
 
 export const widgetsExportExcelAction =
