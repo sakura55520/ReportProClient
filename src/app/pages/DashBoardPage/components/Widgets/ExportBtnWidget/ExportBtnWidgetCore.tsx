@@ -25,32 +25,44 @@ import {
   getWidgetTitle,
 } from '../../WidgetManager/utils/utils';
 import { WidgetContext } from '../../WidgetProvider/WidgetProvider';
+import { Dropdown, Menu } from 'antd';
 
 export const ExportBtnWidgetCore: React.FC<{}> = memo(() => {
   const widget = useContext(WidgetContext);
 
-  const { onWidgetsExport } = useContext(WidgetActionContext);
+  const { onWidgetsExportExcel } = useContext(WidgetActionContext);
+  const { onWidgetsExportImg } = useContext(WidgetActionContext);
 
-  const onExport = e => {
-    e.stopPropagation();
-    onWidgetsExport();
-  };
 
   const title = getWidgetTitle(widget.config.customConfig.props);
   title.title = widget.config.name;
   const { background } = getWidgetBaseStyle(widget.config.customConfig.props);
+
+  const dropdownList = () => {
+    return <Menu>
+      <Menu.Item key="excel" onClick={onWidgetsExportExcel}>
+        导出Excel
+      </Menu.Item>
+      <Menu.Item key="img" onClick={onWidgetsExportImg}>
+        导出图片
+      </Menu.Item>
+    </Menu>
+  }
+
   return (
-    <Wrapper color={background.color} onClick={onExport}>
-      <span
-        style={{
-          color: title.font.color,
-          fontSize: title.font.fontSize,
-          fontWeight: title.font.fontWeight,
-          fontFamily: title.font.fontFamily,
-        }}
-      >
-        {title.title}
-      </span>
+    <Wrapper color={background.color}>
+      <Dropdown overlay={dropdownList} placement="bottomCenter" trigger={['click']} arrow>
+        <span
+          style={{
+            color: title.font.color,
+            fontSize: title.font.fontSize,
+            fontWeight: title.font.fontWeight,
+            fontFamily: title.font.fontFamily,
+          }}
+        >
+          {title.title}
+        </span>
+      </Dropdown>
     </Wrapper>
   );
 });

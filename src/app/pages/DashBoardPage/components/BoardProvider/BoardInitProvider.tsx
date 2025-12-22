@@ -82,6 +82,7 @@ export const BoardInitProvider: FC<BoardInitContextProps> = memo(
       <BoardActionProvider boardId={board.id}>
         <WidgetActionProvider
           boardId={board.id}
+          boardName={board.name}
           boardEditing={editing}
           renderMode={renderMode}
           orgId={board.orgId}

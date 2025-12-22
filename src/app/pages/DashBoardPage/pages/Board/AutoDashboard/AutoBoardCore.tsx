@@ -74,7 +74,7 @@ export const AutoBoardCore: React.FC<{ boardId: string }> = memo(
       });
     }, [boardId, editing, sortedLayoutWidgets]);
     return (
-      <Wrapper>
+      <Wrapper id={boardId}>
         <StyledContainer bg={background}>
           <div className="grid-wrap" ref={gridWrapRef}>
             <div className="widget-row-height" ref={ref}>

@@ -48,6 +48,10 @@ import {
   VizRenderMode,
   WidgetData,
 } from './types';
+import { message } from 'antd';
+import domtoimage from 'dom-to-image';
+import { downloadByUrl } from 'utils/utils';
+import moment from 'moment';
 
 export const handleServerBoardAction =
   (params: {
@@ -276,7 +280,20 @@ export const resetControllerAction =
     });
   };
 
-export const widgetsExportAction =
+export const widgetsExportImgAction =
+  (params: { boardId: string; boardName: string, downloadType: DownloadFileType }) =>
+  async (dispatch, getState) => {
+    const { boardId, boardName } = params;
+    const dom = document.getElementById(boardId);
+    if (dom)
+      domtoimage.toPng(dom).then((dataUrl) => {
+        downloadByUrl({ fileName: `${boardName || boardId}_${moment().format('YYYY-MM-DD_HH_mm_ss')}`, url: dataUrl });
+      })
+    else
+      message.error('获取图表失败');
+  };
+
+export const widgetsExportExcelAction =
   (params: { boardId: string; downloadType: DownloadFileType }) =>
   async (dispatch, getState) => {
     const state = getState() as RootState;

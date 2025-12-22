@@ -35,7 +35,8 @@ import { ORIGINAL_TYPE_MAP } from '../../constants';
 import { boardActions } from '../../pages/Board/slice';
 import {
   resetControllerAction,
-  widgetsExportAction,
+  widgetsExportExcelAction,
+  widgetsExportImgAction,
   widgetsFullScreenAction,
   widgetsQueryAction,
 } from '../../pages/Board/slice/asyncActions';
@@ -69,11 +70,12 @@ import { Widget, WidgetConf } from '../../types/widgetTypes';
 export const WidgetActionProvider: FC<{
   orgId: string;
   boardId: string;
+  boardName: string;
   boardEditing: boolean;
   renderMode: VizRenderMode;
   boardType: BoardType;
 }> = memo(
-  ({ boardEditing, boardId, orgId, boardType, renderMode, children }) => {
+  ({ boardEditing, boardId, boardName, orgId, boardType, renderMode, children }) => {
     const dispatch = useDispatch();
     const history = useHistory<any>();
     const methods = useMemo(() => {
@@ -149,13 +151,26 @@ export const WidgetActionProvider: FC<{
             dispatch(resetControllerAction({ boardId, renderMode }));
           }
         }, 500),
-        onWidgetsExport: debounce(() => {
+        onWidgetsExportExcel: debounce(() => {
           if (boardEditing) {
             return;
           } else {
             dispatch(
-              widgetsExportAction({
+              widgetsExportExcelAction({
                 boardId,
+                downloadType: DownloadFileType.Excel,
+              }),
+            );
+          }
+        }, 500),
+        onWidgetsExportImg: debounce(() => {
+          if (boardEditing) {
+            return;
+          } else {
+            dispatch(
+              widgetsExportImgAction({
+                boardId,
+                boardName,
                 downloadType: DownloadFileType.Excel,
               }),
             );
@@ -330,7 +345,8 @@ export interface WidgetActionContextProps {
   onUpdateWidgetConfigByKey: (opt: { wid: string; key: string; val }) => void;
   onRefreshWidgetsByController: (widget: Widget) => void;
   onWidgetsQuery: () => void;
-  onWidgetsExport: () => void;
+  onWidgetsExportExcel: () => void;
+  onWidgetsExportImg: () => void;
   onRenderedWidgetById: (wid: string) => void;
   onChangeGroupRect: (args: {
     wid: string;

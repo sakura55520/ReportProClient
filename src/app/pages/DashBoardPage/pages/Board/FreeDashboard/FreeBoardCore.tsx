@@ -78,7 +78,7 @@ export const FreeBoardCore: React.FC<FreeBoardCoreProps> = memo(
     const { gridRef } = useBoardWidthHeight();
 
     return (
-      <Wrapper>
+      <Wrapper id={boardId}>
         <div className="container" ref={gridRef}>
           <div
             className="grid-background"
