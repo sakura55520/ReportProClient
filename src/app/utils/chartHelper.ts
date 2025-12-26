@@ -712,6 +712,12 @@ function getMarkLineData2(
     ],
   );
 
+  const [YAxisNumberFormat] = getStyles(
+    [mark],
+    ['markLine', 'modal'],
+    ['YAxisNumberFormat'],
+  );
+
   if (yAxisType && yAxisType != 'all' && currentYAxisType && currentYAxisType != yAxisType) return null;
 
   if (!enableMarkLine) {
@@ -737,14 +743,15 @@ function getMarkLineData2(
       yAxis = Math.min(...metricDatas);
       break;
   }
-  console.log(format,toFormattedValue(0.9, format))
   return {
     [valueKey]: yAxis,
     name,
     label: {
       show,
       position,
-      formatter: v => toFormattedValue(v.value, format),
+      formatter: v => {
+        return toFormattedValue(v?.data?.yAxis || v.value, YAxisNumberFormat)
+      },
       ...font,
     },
     lineStyle,
@@ -827,7 +834,6 @@ function getMarkAreaData2(
     label: {
       show,
       position,
-      formatter: v => toFormattedValue(v.value, format),
       ...font,
     },
     itemStyle: {

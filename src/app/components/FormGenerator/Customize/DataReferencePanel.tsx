@@ -175,6 +175,24 @@ const referencePanelConfig = [
               },
             },
             {
+              label: 'viz.palette.setting.reference.open',
+              key: 'modal',
+              comType: 'group',
+              options: {
+                type: 'modal',
+                modalSize: 'middle',
+                flatten: true,
+                title: 'viz.palette.setting.reference.numberFormat',
+              },
+              rows: [
+                {
+                  label: 'viz.palette.setting.reference.open',
+                  key: 'YAxisNumberFormat',
+                  comType: 'YAxisNumberFormatPanel',
+                },
+              ],
+            },
+            {
               label: 'viz.palette.setting.reference.lineStyle',
               key: 'lineStyle',
               comType: 'line',

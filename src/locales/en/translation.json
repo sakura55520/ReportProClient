@@ -767,7 +767,9 @@
           "yAxisType": "Y Axis Type",
           "leftY": "Left",
           "rightY": "Right",
-          "all": "All"
+          "all": "All",
+          "open": "Open",
+          "numberFormat": "Number Format"
         },
         "paging": {
           "title": "Common",

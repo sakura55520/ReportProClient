@@ -766,7 +766,9 @@
           "yAxisType": "Y轴类型",
           "leftY": "左Y轴",
           "rightY": "右Y轴",
-          "all": "全部"
+          "all": "全部",
+          "open": "打开",
+          "numberFormat": "数据格式设置"
         },
         "paging": {
           "title": "常规",
