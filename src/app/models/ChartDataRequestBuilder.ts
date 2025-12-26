@@ -65,6 +65,7 @@ import {
   UniqWith,
 } from 'utils/object';
 import { DrillMode } from './ChartDrillOption';
+import cloneDeep from 'lodash/cloneDeep';
 
 export class ChartDataRequestBuilder {
   extraSorters: ChartDataRequest['orders'] = [];
@@ -304,9 +305,15 @@ export class ChartDataRequestBuilder {
       })
       .map(col => col);
 
-    return this.normalizeFilters(fields)
-      .concat(this.normalizeDrillFilters())
-      .concat(this.normalizeRuntimeFilters());
+    const originalFilters = this.normalizeFilters(fields)
+    .concat(this.normalizeDrillFilters())
+    .concat(this.normalizeRuntimeFilters())
+    const filters = cloneDeep(originalFilters)
+    return filters.filter((item, i) => {
+      const sameItem = originalFilters.find((ele, j) => JSON.stringify(item.column) == JSON.stringify(ele.column) && i != j)
+      if (sameItem && item.sqlOperator == 'BETWEEN' && sameItem.sqlOperator == 'IN') return false
+      return true
+    })
   }
 
   private normalizeFilters = (fields: ChartDataSectionField[]) => {
