@@ -504,8 +504,14 @@ export function getReference2(
   dataSetRows: IChartDataSet<string>,
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  styles?: ChartStyleConfig[],
   yAxisType?: string,
 ): { markLine: MarkLine; markArea: MarkArea } {
+  const [format] = getStyles(
+    (styles || []),
+    [yAxisType || 'yAxis', 'modal'],
+    ['YAxisNumberFormat'],
+  );
   const referenceTabs: ChartStyleSectionGroup[] = getValue(
     settingConfigs,
     ['reference', 'panel', 'configuration'],
@@ -518,6 +524,7 @@ export function getReference2(
       dataSetRows,
       dataConfig,
       isHorizonDisplay,
+      format,
       yAxisType,
     ),
     markArea: getMarkArea2(
@@ -525,6 +532,7 @@ export function getReference2(
       dataSetRows,
       dataConfig,
       isHorizonDisplay,
+      format,
       yAxisType,
     ),
   };
@@ -635,6 +643,7 @@ function getMarkLine2(
   dataSetRows: IChartDataSetRow<string>[],
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  format?: FormatFieldAction,
   yAxisType?: string,
 ): MarkLine {
   const markLineData = refTabs
@@ -651,6 +660,7 @@ function getMarkLine2(
         'metric',
         dataConfig,
         isHorizonDisplay,
+        format,
         yAxisType,
       );
     })
@@ -669,6 +679,7 @@ function getMarkLineData2(
   metricKey: string,
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  format?: FormatFieldAction,
   currentYAxisType?: string,
 ): MarkDataConfig | null {
   if (!mark) return null;
@@ -726,12 +737,14 @@ function getMarkLineData2(
       yAxis = Math.min(...metricDatas);
       break;
   }
+  console.log(format,toFormattedValue(0.9, format))
   return {
     [valueKey]: yAxis,
     name,
     label: {
       show,
       position,
+      formatter: v => toFormattedValue(v.value, format),
       ...font,
     },
     lineStyle,
@@ -746,6 +759,7 @@ function getMarkAreaData2(
   metricKey: string,
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  format?: FormatFieldAction,
   currentYAxisType?: string,
 ): MarkDataConfig | null {
   if (!mark) return null;
@@ -813,6 +827,7 @@ function getMarkAreaData2(
     label: {
       show,
       position,
+      formatter: v => toFormattedValue(v.value, format),
       ...font,
     },
     itemStyle: {
@@ -940,6 +955,7 @@ function getMarkArea2(
   dataSetRows: IChartDataSetRow<string>[],
   dataConfig: ChartDataSectionField,
   isHorizonDisplay: boolean,
+  format?: FormatFieldAction,
   yAxisType?: string,
 ): MarkArea {
   const refAreas = refTabs?.reduce((acc, cur) => {
@@ -960,6 +976,7 @@ function getMarkArea2(
               `${prefix}Metric`,
               dataConfig,
               isHorizonDisplay,
+              format,
               yAxisType,
             );
           })

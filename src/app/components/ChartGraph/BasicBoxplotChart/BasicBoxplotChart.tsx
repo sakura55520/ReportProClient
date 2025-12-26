@@ -481,6 +481,7 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
         chartDataSet,
         dataConfig,
         this.isHorizonDisplay,
+        styleConfigs,
       ),
     };
   }

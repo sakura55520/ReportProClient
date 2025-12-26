@@ -298,7 +298,7 @@ class BasicDoubleYChart extends Chart {
               ...this.getGraphStyle(graphType, graphStyle),
               ...this.getLabelStyle(styles, direction),
               ...this.getSeriesStyle(styles),
-              ...getReference2(settings, data, config, false, direction),
+              ...getReference2(settings, data, config, false, styles, direction),
               itemStyle: this.getSeriesItemStyle(styles, {
                 color: itemStyleColor?.value,
               }),
@@ -334,7 +334,7 @@ class BasicDoubleYChart extends Chart {
             ...this.getGraphStyle(graphType, graphStyle),
             ...this.getLabelStyle(styles, direction),
             ...this.getSeriesStyle(styles),
-            ...getReference2(settings, data, config, false, direction),
+            ...getReference2(settings, data, config, false, styles, direction),
             stack: config.chartType == 'stack' ? true : this.getSeriesStyle(styles)?.stack,
           };
         }

@@ -573,6 +573,7 @@ class BasicBarChart extends Chart implements IChartLifecycle {
         chartDataSet,
         dataConfig,
         this.isHorizonDisplay,
+        styleConfigs,
       ),
     };
   }

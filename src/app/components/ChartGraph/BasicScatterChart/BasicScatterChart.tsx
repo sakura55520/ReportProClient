@@ -312,6 +312,7 @@ class BasicScatterChart extends Chart {
         dataSetRows,
         aggregateConfigs?.[1],
         true,
+        styleConfigs,
       ),
     };
   }
