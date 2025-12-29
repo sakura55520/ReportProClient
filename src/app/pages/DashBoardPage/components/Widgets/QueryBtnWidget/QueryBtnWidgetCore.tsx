@@ -17,7 +17,7 @@
  */
 
 import { darken, getLuminance, lighten } from 'polished';
-import { memo, useContext } from 'react';
+import { memo, useContext, useState } from 'react';
 import styled from 'styled-components/macro';
 import { WidgetActionContext } from '../../ActionProvider/WidgetActionProvider';
 import {
@@ -25,15 +25,24 @@ import {
   getWidgetTitle,
 } from '../../WidgetManager/utils/utils';
 import { WidgetContext } from '../../WidgetProvider/WidgetProvider';
+import { Spin } from 'antd';
 
 export const QueryBtnWidgetCore: React.FC<{}> = memo(() => {
   const widget = useContext(WidgetContext);
 
   const { onWidgetsQuery } = useContext(WidgetActionContext);
 
+  const [loading, setLoading] = useState(false);
+
   const onQuery = e => {
     e.stopPropagation();
-    onWidgetsQuery();
+    setLoading(true);
+    onWidgetsQuery(() => {
+      setLoading(false);
+    });
+    setTimeout(() => {
+      setLoading(false);
+    }, 30000);
   };
 
   const title = getWidgetTitle(widget.config.customConfig.props);
@@ -47,10 +56,13 @@ export const QueryBtnWidgetCore: React.FC<{}> = memo(() => {
           fontSize: title.font.fontSize,
           fontWeight: title.font.fontWeight,
           fontFamily: title.font.fontFamily,
+          opacity: loading ? 0.3 : 1,
+          zIndex: 999,
         }}
       >
         {title.title}
       </span>
+      <Spin spinning={loading} style={{ zIndex: 998, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: '#95CDFE', display: 'flex', alignItems: 'center', justifyContent: 'center' }} />
     </Wrapper>
   );
 });

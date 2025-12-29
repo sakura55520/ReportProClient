@@ -137,11 +137,11 @@ export const WidgetActionProvider: FC<{
         onEditClearActiveWidgets: () => {
           dispatch(clearActiveWidgets());
         },
-        onWidgetsQuery: debounce(() => {
+        onWidgetsQuery: debounce((callBack?: () => void) => {
           if (boardEditing) {
             dispatch(editWidgetsQueryAction());
           } else {
-            dispatch(widgetsQueryAction({ boardId, renderMode }));
+            dispatch(widgetsQueryAction({ boardId, renderMode, callBack }));
           }
         }, 500),
         onWidgetsReset: debounce(() => {
@@ -344,7 +344,7 @@ export interface WidgetActionContextProps {
   onUpdateWidgetConfig: (config: WidgetConf, wid: string) => void;
   onUpdateWidgetConfigByKey: (opt: { wid: string; key: string; val }) => void;
   onRefreshWidgetsByController: (widget: Widget) => void;
-  onWidgetsQuery: () => void;
+  onWidgetsQuery: (callBack?: () => void) => void;
   onWidgetsExportExcel: () => void;
   onWidgetsExportImg: () => void;
   onRenderedWidgetById: (wid: string) => void;

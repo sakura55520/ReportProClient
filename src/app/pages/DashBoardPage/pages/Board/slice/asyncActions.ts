@@ -233,7 +233,7 @@ export const getBoardDownloadParams =
   };
 
 export const widgetsQueryAction =
-  ({ boardId, renderMode }) =>
+  ({ boardId, renderMode, callBack }) =>
   (dispatch, getState) => {
     const pageInfo: Partial<PageInfo> = {
       pageNo: 1,
@@ -241,10 +241,10 @@ export const widgetsQueryAction =
     const boardState = getState() as { board: BoardState };
     const boardMapWidgetMap = boardState.board.widgetRecord;
     const widgetMap = boardMapWidgetMap[boardId];
-    Object.values(widgetMap)
+    const requests = Object.values(widgetMap)
       .filter(it => it.config.type === 'chart')
-      .forEach(it => {
-        dispatch(
+      .map(it => {
+        return dispatch(
           getChartWidgetDataAsync({
             boardId,
             widgetId: it.id,
@@ -252,7 +252,10 @@ export const widgetsQueryAction =
             option: { pageInfo },
           }),
         );
-      });
+      })
+    Promise.all(requests).then(() => {
+      callBack && callBack();
+    });
   };
 
 export const resetControllerAction =
