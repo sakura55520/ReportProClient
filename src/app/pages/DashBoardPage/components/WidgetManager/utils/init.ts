@@ -117,6 +117,13 @@ export const initInteractionTpl = () => {
         },
       ],
     },
+    {
+      label: 'autoClick.title',
+      key: 'autoClick',
+      comType: 'checkboxModal',
+      default: false,
+      options: { modalSize: 'middle' },
+    },
   ];
 };
 

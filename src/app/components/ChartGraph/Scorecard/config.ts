@@ -344,6 +344,13 @@ const config: ChartConfig = {
         },
       ],
     },
+    {
+      label: 'autoClick.title',
+      key: 'autoClick',
+      comType: 'checkboxModal',
+      default: false,
+      options: { modalSize: 'middle' },
+    },
   ],
   i18ns: [
     {

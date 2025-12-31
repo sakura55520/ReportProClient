@@ -137,6 +137,58 @@ class BasicBoxplotChart extends Chart implements IChartLifecycle {
       options.selectedItems,
     );
     this.chart?.setOption(Object.assign({}, newOptions), true);
+    
+    // 数据加载完成后，自动触发最后一列数据的点击操作（仅当图表未处于选中状态时）
+    setTimeout(() => {
+      const autoClick = options?.config?.interactions?.find(item => item.key == 'autoClick')?.value;
+      if (!autoClick) return;
+      this.triggerLastColumnClick();
+    }, 100);
+  }
+
+  private triggerLastColumnClick() {
+    if (!this.chart || !this.selectionManager) {
+      return;
+    }
+    
+    // 检查图表是否已经有选中的项，如果有则不触发自动点击
+    const currentSelectedItems = (this.selectionManager as any)._selectedItems;
+    if (currentSelectedItems && currentSelectedItems.length > 0) {
+      console.log('图表已有选中项，跳过自动点击操作');
+      return;
+    }
+    
+    try {
+      // 获取当前图表选项以确定数据维度
+      const currentOption = this.chart.getOption();
+      if (!currentOption.series || currentOption.series.length === 0) {
+        return;
+      }
+      
+      const series = currentOption.series[0]; // 使用第一个系列的数据
+      if (!series.data || series.data.length === 0) {
+        return;
+      }
+      
+      // 找到最后一列的索引
+      const lastColumnIndex = series.data.length - 1;
+      const seriesIndex = 0; // 使用第一个系列
+      
+      // 模拟点击事件参数
+      const clickParams = {
+        componentIndex: seriesIndex.toString(),
+        dataIndex: lastColumnIndex.toString(),
+        data: series.data[lastColumnIndex],
+        componentType: 'series'
+      };
+      
+      // 手动触发ChartSelectionManager的点击处理器
+      this.selectionManager.echartsClickEventHandler(clickParams);
+      
+      console.log(`已自动触发最后一列数据的点击操作: 列索引 ${lastColumnIndex}`, clickParams);
+    } catch (error) {
+      console.warn('自动触发最后一列点击操作时出错:', error);
+    }
   }
 
   onUnMount(options: BrokerOption, context: BrokerContext) {

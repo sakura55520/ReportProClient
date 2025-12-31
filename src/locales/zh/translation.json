@@ -839,6 +839,9 @@
           "customize": "自定义",
           "summary": "汇总",
           "details": "明细"
+        },
+        "autoClick": {
+          "title": "自动点击最新数据"
         }
       },
       "present": {

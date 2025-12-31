@@ -840,6 +840,9 @@
           "customize": "Customize",
           "summary": "Summary",
           "details": "Details"
+        },
+        "autoClick": {
+          "title": "Automatically click on the latest data"
         }
       },
       "present": {
