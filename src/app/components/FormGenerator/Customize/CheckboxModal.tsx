@@ -28,6 +28,8 @@ import { CollectionLayout } from '../Layout';
 import { ItemLayoutProps } from '../types';
 import { itemLayoutComparer } from '../utils';
 
+const disabledKeys = ['autoClick'];
+
 const CheckboxModal: FC<ItemLayoutProps<ChartStyleConfig>> = memo(
   ({
     ancestors,
@@ -83,7 +85,7 @@ const CheckboxModal: FC<ItemLayoutProps<ChartStyleConfig>> = memo(
         <Checkbox checked={enable} onChange={handleCheckboxClick}></Checkbox>
         <Button
           block
-          disabled={!enable}
+          disabled={!enable || disabledKeys.includes(data.key)}
           size={'middle'}
           type="link"
           onClick={handleOpenModal}
