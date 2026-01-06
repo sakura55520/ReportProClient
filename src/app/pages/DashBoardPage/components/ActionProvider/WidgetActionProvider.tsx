@@ -151,7 +151,7 @@ export const WidgetActionProvider: FC<{
             dispatch(resetControllerAction({ boardId, renderMode }));
           }
         }, 500),
-        onWidgetsExportExcel: debounce(() => {
+        onWidgetsExportExcel: debounce((chartIds?: any[]) => {
           if (boardEditing) {
             return;
           } else {
@@ -159,6 +159,7 @@ export const WidgetActionProvider: FC<{
               widgetsExportExcelAction({
                 boardId,
                 downloadType: DownloadFileType.Excel,
+                chartIds,
               }),
             );
           }
@@ -345,7 +346,7 @@ export interface WidgetActionContextProps {
   onUpdateWidgetConfigByKey: (opt: { wid: string; key: string; val }) => void;
   onRefreshWidgetsByController: (widget: Widget) => void;
   onWidgetsQuery: (chartIds?: any[], callBack?: () => void) => void;
-  onWidgetsExportExcel: () => void;
+  onWidgetsExportExcel: (chartIds?: any[]) => void;
   onWidgetsExportImg: () => void;
   onRenderedWidgetById: (wid: string) => void;
   onChangeGroupRect: (args: {

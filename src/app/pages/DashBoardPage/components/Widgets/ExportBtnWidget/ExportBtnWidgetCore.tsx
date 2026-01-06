@@ -38,9 +38,11 @@ export const ExportBtnWidgetCore: React.FC<{}> = memo(() => {
   title.title = widget.config.name;
   const { background } = getWidgetBaseStyle(widget.config.customConfig.props);
 
+  const referenceCharts = (widget.config.customConfig.interactions || []).find(item => item.key == 'referenceChart')?.rows?.[0]?.value?.rules || [];
+
   const dropdownList = () => {
     return <Menu>
-      <Menu.Item key="excel" onClick={onWidgetsExportExcel}>
+      <Menu.Item key="excel" onClick={() => onWidgetsExportExcel(referenceCharts)}>
         导出Excel
       </Menu.Item>
       <Menu.Item key="img" onClick={onWidgetsExportImg}>

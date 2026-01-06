@@ -53,6 +53,7 @@ import domtoimage from 'dom-to-image';
 import { downloadByUrl } from 'utils/utils';
 import moment from 'moment';
 import * as echarts from 'echarts';
+import cloneDeep from 'lodash/cloneDeep';
 
 export const handleServerBoardAction =
   (params: {
@@ -340,13 +341,14 @@ export const widgetsExportImgAction =
   };
 
 export const widgetsExportExcelAction =
-  (params: { boardId: string; downloadType: DownloadFileType }) =>
+  (params: { boardId: string; downloadType: DownloadFileType; chartIds?: any[] }) =>
   async (dispatch, getState) => {
     const state = getState() as RootState;
-    const { boardId, downloadType } = params;
+    const { boardId, downloadType, chartIds } = params;
     const vizs = state.viz?.vizs;
     const folderId = vizs?.filter(v => v.relId === boardId)[0].id;
     const boardInfoRecord = state.board?.boardInfoRecord;
+    const boardMapWidgetMap = state.board?.widgetRecord;
     let imageWidth = 0;
 
     if (boardInfoRecord) {
@@ -361,11 +363,18 @@ export const widgetsExportExcelAction =
     const searchParams = new URLSearchParams(window.location.search);
     const mesUserName = searchParams.get('mesUserName') || '';
 
+    let currentRequestParams = cloneDeep(requestParams);
+    if (chartIds && chartIds.length > 0) {
+      const widgetMap = boardMapWidgetMap?.[boardId] || {};
+      const referenceCharts = Object.values(widgetMap).filter(it => chartIds.some(item => item.relId == it.datachartId));
+      currentRequestParams = currentRequestParams.filter(item => referenceCharts.some(ele => item.vizId == ele.id));
+    }
+
     dispatch(
       makeDownloadDataExcel({
         downloadParams:
           downloadType === DownloadFileType.Excel
-            ? requestParams
+            ? currentRequestParams
             : [{ analytics: false, vizType: 'dashboard', vizId: folderId }],
         fileName,
         downloadType,
