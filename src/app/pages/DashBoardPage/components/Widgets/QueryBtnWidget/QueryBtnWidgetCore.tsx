@@ -34,10 +34,12 @@ export const QueryBtnWidgetCore: React.FC<{}> = memo(() => {
 
   const [loading, setLoading] = useState(false);
 
+  const referenceCharts = (widget.config.customConfig.interactions || []).find(item => item.key == 'referenceQuery')?.rows?.[0]?.value?.rules || [];
+
   const onQuery = e => {
     e.stopPropagation();
     setLoading(true);
-    onWidgetsQuery(() => {
+    onWidgetsQuery(referenceCharts, () => {
       setLoading(false);
     });
     setTimeout(() => {
