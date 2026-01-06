@@ -61,8 +61,8 @@ export const widgetMeta: WidgetMeta = {
 
         border: { borderGroup: '边框' },
 
-        referenceQuery: {
-          title: '关联查询',
+        referenceChart: {
+          title: '关联图表',
           rule: {
             title: '规则设置',
             header: {
@@ -87,8 +87,8 @@ export const widgetMeta: WidgetMeta = {
 
         border: { borderGroup: 'Border' },
 
-        referenceQuery: {
-          title: 'Reference Query',
+        referenceChart: {
+          title: 'Reference Chart',
           rule: {
             title: 'Rule',
             header: {
@@ -130,8 +130,8 @@ export const widgetToolkit: WidgetToolkit = {
 
     widget.config.customConfig.interactions = [
       {
-        label: "referenceQuery.title",
-        key: "referenceQuery",
+        label: "referenceChart.title",
+        key: "referenceChart",
         comType: "checkboxModal",
         default: false,
         options: {
@@ -139,9 +139,9 @@ export const widgetToolkit: WidgetToolkit = {
         },
         rows: [
           {
-            label: "referenceQuery.title",
+            label: "referenceChart.title",
             key: "setting",
-            comType: "interaction.referenceQuery"
+            comType: "interaction.referenceChart"
           }
         ]
       }

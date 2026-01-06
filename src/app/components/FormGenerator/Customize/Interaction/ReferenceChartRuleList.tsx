@@ -27,7 +27,7 @@ import { uuidv4 } from 'utils/utils';
 import { InteractionFieldRelation } from '../../constants';
 import { CrossFilteringInteractionRule, I18nTranslator } from './types';
 
-const ReferenceQueryRuleList: FC<
+const ReferenceChartRuleList: FC<
   {
     widgetId: string;
     rules?: CrossFilteringInteractionRule[];
@@ -71,7 +71,7 @@ const ReferenceQueryRuleList: FC<
   const columns: ColumnsType<CrossFilteringInteractionRule> = useMemo(
     () => [
       {
-        title: t('referenceQuery.rule.header.relId'),
+        title: t('referenceChart.rule.header.relId'),
         dataIndex: 'relId',
         key: 'relId',
         render: (_, record) => {
@@ -122,4 +122,4 @@ const ReferenceQueryRuleList: FC<
   );
 };
 
-export default ReferenceQueryRuleList;
+export default ReferenceChartRuleList;

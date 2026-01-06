@@ -60,6 +60,19 @@ export const widgetMeta: WidgetMeta = {
         padding: PaddingI18N.zh,
 
         border: { borderGroup: '边框' },
+
+        referenceChart: {
+          title: '关联图表',
+          rule: {
+            title: '规则设置',
+            header: {
+              relId: '关联图表',
+            },
+            operation: {
+              delete: '删除',
+            },
+          },
+        },
       },
     },
     {
@@ -73,6 +86,19 @@ export const widgetMeta: WidgetMeta = {
         padding: PaddingI18N.en,
 
         border: { borderGroup: 'Border' },
+
+        referenceChart: {
+          title: 'Reference Chart',
+          rule: {
+            title: 'Rule',
+            header: {
+              relId: 'Reference Chart',
+            },
+            operation: {
+              delete: 'Delete',
+            },
+          },
+        },
       },
     },
   ],
@@ -101,6 +127,25 @@ export const widgetToolkit: WidgetToolkit = {
       { ...initBorderTpl() },
       { ...initBackgroundTpl(PRIMARY) },
     ];
+
+    widget.config.customConfig.interactions = [
+      {
+        label: "referenceChart.title",
+        key: "referenceChart",
+        comType: "checkboxModal",
+        default: false,
+        options: {
+          "modalSize": "middle"
+        },
+        rows: [
+          {
+            label: "referenceChart.title",
+            key: "setting",
+            comType: "interaction.referenceChart"
+          }
+        ]
+      }
+    ]
 
     return widget;
   },

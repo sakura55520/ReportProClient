@@ -24,10 +24,10 @@ import styled from 'styled-components/macro';
 import { InteractionMouseEvent } from '../../constants';
 import { ItemLayoutProps } from '../../types';
 import { itemLayoutComparer } from '../../utils';
-import ReferenceQueryRuleList from './ReferenceQueryRuleList';
+import ReferenceChartRuleList from './ReferenceChartRuleList';
 import { CrossFilteringInteractionRule, CrossFilteringSetting } from './types';
 
-const ReferenceQueryPanel: FC<ItemLayoutProps<ChartStyleConfig>> = memo(
+const ReferenceChartPanel: FC<ItemLayoutProps<ChartStyleConfig>> = memo(
   ({ ancestors, translate: t = title => title, data, onChange, context }) => {
     const [event, setEvent] = useState<CrossFilteringSetting['event']>(
       data.value?.event || InteractionMouseEvent.Left,
@@ -82,8 +82,8 @@ const ReferenceQueryPanel: FC<ItemLayoutProps<ChartStyleConfig>> = memo(
           size="middle"
           initialValues={{ event }}
         >
-          <Form.Item label={t('referenceQuery.rule.title')} name="rule">
-            <ReferenceQueryRuleList
+          <Form.Item label={t('referenceChart.rule.title')} name="rule">
+            <ReferenceChartRuleList
               widgetId={context?.widgetId}
               boardVizs={context?.boardVizs}
               dataview={context?.dataview}
@@ -100,7 +100,7 @@ const ReferenceQueryPanel: FC<ItemLayoutProps<ChartStyleConfig>> = memo(
   itemLayoutComparer,
 );
 
-export default ReferenceQueryPanel;
+export default ReferenceChartPanel;
 
 const StyledCrossFilteringPanel = styled(Space)`
   width: 100%;

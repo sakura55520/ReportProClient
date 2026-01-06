@@ -246,7 +246,7 @@ export const ChartStyleSectionComponentType = {
   INTERACTION_DRILL_THROUGH_PANEL: 'interaction.drillThrough',
   INTERACTION_CROSS_FILTERING: 'interaction.crossFiltering',
   INTERACTION_VIEW_DETAIL_PANEL: 'interaction.viewDetail',
-  INTERACTION_REFERENCE_QUERY_PANEL: 'interaction.referenceQuery',
+  INTERACTION_REFERENCE_QUERY_PANEL: 'interaction.referenceChart',
   DATA_ZOOM_PANEL: 'dataZoomPanel',
   Y_AXIS_NUMBER_FORMAT_PANEL: 'YAxisNumberFormatPanel',
 };
