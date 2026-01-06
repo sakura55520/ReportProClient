@@ -125,7 +125,6 @@ export const AddController: React.FC<AddControlBtnProps> = () => {
     {
       icon: '',
       type: ORIGINAL_TYPE_MAP.queryBtn,
-      disabled: hasQueryBtn,
     },
     {
       icon: '',

@@ -53,6 +53,7 @@ import {
   CheckboxModal,
   ConditionalStylePanel,
   CrossFilteringPanel,
+  ReferenceQueryPanel,
   DataReferencePanel,
   DataZoomPanel,
   DrillThroughPanel,
@@ -212,6 +213,8 @@ const ItemLayout: FC<FormGeneratorLayoutProps<ChartStyleConfig>> = memo(
           return <CrossFilteringPanel {...props} />;
         case ChartStyleSectionComponentType.INTERACTION_VIEW_DETAIL_PANEL:
           return <ViewDetailPanel {...props} />;
+        case ChartStyleSectionComponentType.INTERACTION_REFERENCE_QUERY_PANEL:
+          return <ReferenceQueryPanel {...props} />;
         case ChartStyleSectionComponentType.DATA_ZOOM_PANEL:
           return <DataZoomPanel {...props} />;
         case ChartStyleSectionComponentType.Y_AXIS_NUMBER_FORMAT_PANEL:
