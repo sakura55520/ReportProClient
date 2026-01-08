@@ -24,7 +24,7 @@ import { WidgetWrapProvider } from '../../WidgetProvider/WidgetWrapProvider';
 
 export const GroupWidgetCore1: React.FC<{ widgetIds: string[] }> = memo(
   ({ widgetIds }) => {
-    const { editing, boardId } = useContext(BoardContext);
+    const { editing, boardId, boardType } = useContext(BoardContext);
     return (
       <>
         {widgetIds.map(wid => {
@@ -35,7 +35,7 @@ export const GroupWidgetCore1: React.FC<{ widgetIds: string[] }> = memo(
                 boardEditing={editing}
                 boardId={boardId}
               >
-                {editing ? <WidgetOfFreeEdit /> : <WidgetOfFree />}
+                {editing ? <WidgetOfFreeEdit isAutoBoard={boardType === 'auto'} /> : <WidgetOfFree />}
               </WidgetWrapProvider>
             </Wrapper>
           );
