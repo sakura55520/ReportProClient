@@ -45,7 +45,9 @@ export enum DragTriggerTypes {
   KeyDown = 'keydown',
 }
 
-export const WidgetOfFreeEdit: React.FC<{}> = () => {
+export const WidgetOfFreeEdit: React.FC<{ isAutoBoard?: boolean }> = (props) => {
+  const { isAutoBoard } = props;
+  const grid: [number, number] = isAutoBoard ? [20, 20] : [1, 1];
   const selectedIds = useSelector(selectSelectedIds);
   const widget = useContext(WidgetContext);
   const { editing: widgetEditing } = useContext(WidgetInfoContext);
@@ -168,7 +170,7 @@ export const WidgetOfFreeEdit: React.FC<{}> = () => {
   return (
     <DraggableCore
       allowAnyClick
-      grid={[1, 1]}
+      grid={grid}
       scale={scale[0]}
       onStart={dragStart}
       onDrag={drag}
@@ -182,7 +184,7 @@ export const WidgetOfFreeEdit: React.FC<{}> = () => {
         height={curH}
         onResize={resize}
         onResizeStop={resizeStop}
-        draggableOpts={{ grid: [1, 1], scale: scale[0], disabled: lock }}
+        draggableOpts={{ grid, scale: scale[0], disabled: lock }}
         minConstraints={[50, 50]}
         handleSize={undefined}
         // handleSize={[20, 20]}

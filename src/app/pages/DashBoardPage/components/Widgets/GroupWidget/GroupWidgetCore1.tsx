@@ -41,7 +41,7 @@ export const GroupWidgetCore1: React.FC<{ widgetIds: string[] }> = memo(
                 boardEditing={editing}
                 boardId={boardId}
               >
-                {editing ? (isAutoBoard ? <WidgetOfAutoEdit groupWidget={widget} /> : <WidgetOfFreeEdit />) : <WidgetOfFree />}
+                {editing ? <WidgetOfFreeEdit isAutoBoard={isAutoBoard} /> : <WidgetOfFree />}
               </WidgetWrapProvider>
             </Wrapper>
           );
