@@ -98,10 +98,7 @@ export const WidgetOfAutoEdit: React.FC<{ groupWidget: Widget }> = (props) => {
   const move = useCallback(
     (selectedIds: string[], deltaX: number, deltaY: number) => {
       if (!selectedIds.includes(widget.id)) return;
-      setCurXY(c => [
-        c[0] + deltaX,
-        c[1] + deltaY
-      ]);
+      setCurXY(c => [c[0] + deltaX, c[1] + deltaY]);
     },
     [widget.id],
   );
@@ -172,7 +169,7 @@ export const WidgetOfAutoEdit: React.FC<{ groupWidget: Widget }> = (props) => {
       };
       onEditFreeWidgetRect(nextRect, widget.id, false);
     },
-    [onEditFreeWidgetRect, widget.config.rect, widget.id, findNearestGridValue, totalWidth, totalHeight],
+    [onEditFreeWidgetRect, widget.config.rect, widget.id, totalWidth, totalHeight],
   );
   const widgetStyle = getFreeWidgetStyle(widget);
   const style: React.CSSProperties = {
