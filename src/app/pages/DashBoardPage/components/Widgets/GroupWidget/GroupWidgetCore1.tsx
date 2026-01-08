@@ -15,16 +15,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import WidgetOfAutoEdit from 'app/pages/DashBoardPage/pages/BoardEditor/AutoEditor/WidgetOfAutoEdit';
 import WidgetOfFree from 'app/pages/DashBoardPage/pages/Board/FreeDashboard/WidgetOfFree';
 import WidgetOfFreeEdit from 'app/pages/DashBoardPage/pages/BoardEditor/FreeEditor/WidgetOfFreeEdit';
 import { memo, useContext } from 'react';
 import styled from 'styled-components/macro';
 import { BoardContext } from '../../BoardProvider/BoardProvider';
 import { WidgetWrapProvider } from '../../WidgetProvider/WidgetWrapProvider';
+import { WidgetContext } from '../../WidgetProvider/WidgetProvider';
 
 export const GroupWidgetCore1: React.FC<{ widgetIds: string[] }> = memo(
   ({ widgetIds }) => {
     const { editing, boardId, boardType } = useContext(BoardContext);
+    const isAutoBoard = boardType === 'auto';
+
+    const widget = useContext(WidgetContext);
+
     return (
       <>
         {widgetIds.map(wid => {
@@ -35,7 +41,7 @@ export const GroupWidgetCore1: React.FC<{ widgetIds: string[] }> = memo(
                 boardEditing={editing}
                 boardId={boardId}
               >
-                {editing ? <WidgetOfFreeEdit isAutoBoard={boardType === 'auto'} /> : <WidgetOfFree />}
+                {editing ? (isAutoBoard ? <WidgetOfAutoEdit groupWidget={widget} /> : <WidgetOfFreeEdit />) : <WidgetOfFree />}
               </WidgetWrapProvider>
             </Wrapper>
           );
