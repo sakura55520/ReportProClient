@@ -248,6 +248,11 @@ class BasicTableChart extends ReactChart {
       ...this.getAntdTableStyleOptions(styleConfigs, settingConfigs, context),
       onChange: (pagination, filters, sorter, extra) => {
         if (extra?.action === 'sort' || extra?.action === 'paginate') {
+
+          // 更新表格选项，立即显示loading状态
+          this.cachedAntTableOptions.loading = true;
+          this.adapter?.updated(this.cachedAntTableOptions, this.cacheContext);
+          
           this.invokePagingRelatedEvents(
             sorter?.column?.colName,
             sorter?.order,
