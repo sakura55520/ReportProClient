@@ -75,7 +75,24 @@ export function request2<T>(
     onRejected?: (error) => any;
   },
 ): Promise<APIResponse<T>> {
-  const defaultFulfilled = response => response.data as APIResponse<T>;
+  const defaultFulfilled = response => {
+    // 将请求参数添加到响应数据中
+    // 如果是POST请求且有data参数，将其添加到响应中
+    if (response.config.method?.toLowerCase() === 'post' && response.config.data) {
+      try {
+        // 解析请求参数（可能是字符串或对象）
+        const requestParams = typeof response.config.data === 'string' 
+          ? JSON.parse(response.config.data)
+          : response.config.data;
+        if (response.data?.data)
+          response.data.data.requestParams = requestParams;
+      } catch (e) {
+        // 如果解析失败，不添加requestParams字段
+        console.error('解析请求参数失败:', e);
+      }
+    }
+    return response.data;
+  };
   const defaultRejected = error => {
     throw standardErrorMessageTransformer(error);
   };

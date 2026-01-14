@@ -58,6 +58,7 @@ export type ChartDataSetDTO = {
   rows?: string[][];
   pageInfo?: ChartDatasetPageInfo;
   script?: string;
+  requestParams?: any;
 };
 
 export type ChartDatasetPageInfo = Partial<PageInfo>;

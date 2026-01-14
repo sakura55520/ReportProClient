@@ -201,6 +201,11 @@ class BasicPieChart extends Chart {
       selectedItems,
     );
 
+    // 从完整过滤条件中提取时间过滤器
+    const filters = dataset?.requestParams?.filters || [];
+    const timeFilter = filters.find(item => item.column?.includes('操作时间') && item.sqlOperator == 'IN');
+    const queryTimeText = timeFilter?.values?.[0]?.value;
+    
     return {
       tooltip: {
         formatter: this.getTooltipFormatterFunc(
@@ -211,6 +216,17 @@ class BasicPieChart extends Chart {
         ),
       },
       legend: this.getLegendStyle(groupConfigs, styleConfigs, series),
+      // 添加标题组件显示查询时间
+      title: {
+        text: queryTimeText,
+        left: 'center',
+        bottom: 24,
+        textStyle: {
+          fontSize: 12,
+          color: '#666',
+          fontWeight: 'normal',
+        },
+      },
       series,
     };
   }
