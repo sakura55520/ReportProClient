@@ -24,8 +24,8 @@ import { BoardContext } from '../../BoardProvider/BoardProvider';
 import { WidgetWrapProvider } from '../../WidgetProvider/WidgetWrapProvider';
 import { WidgetContext } from '../../WidgetProvider/WidgetProvider';
 
-export const GroupWidgetCore1: React.FC<{ widgetIds: string[] }> = memo(
-  ({ widgetIds }) => {
+export const GroupWidgetCore1: React.FC<{ widgetIds: string[], groupRect: any }> = memo(
+  ({ widgetIds, groupRect }) => {
     const { editing, boardId, boardType } = useContext(BoardContext);
     const isAutoBoard = boardType === 'auto';
 
@@ -41,7 +41,7 @@ export const GroupWidgetCore1: React.FC<{ widgetIds: string[] }> = memo(
                 boardEditing={editing}
                 boardId={boardId}
               >
-                {editing ? <WidgetOfFreeEdit isAutoBoard={isAutoBoard} /> : <WidgetOfFree />}
+                {editing ? (isAutoBoard ? <WidgetOfAutoEdit groupRect={groupRect} /> : <WidgetOfFreeEdit isAutoBoard={isAutoBoard} />) : <WidgetOfFree isAutoBoard={isAutoBoard} />}
               </WidgetWrapProvider>
             </Wrapper>
           );

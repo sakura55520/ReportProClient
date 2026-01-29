@@ -50,7 +50,7 @@ export const FreeGroupWidget: React.FC<{}> = memo(() => {
     <StyleWrapper className="group-wrapper" ref={cacheWhRef}>
       <AbsoluteWrapper className="group-absolute" x={rect.x} y={rect.y}>
         <RelativeWrapper className="group-relative">
-          <GroupWidgetCore1 widgetIds={widget.config.children || []} />
+          <GroupWidgetCore1 widgetIds={widget.config.children || []} groupRect={{ width: cacheW, height: cacheH }} />
         </RelativeWrapper>
       </AbsoluteWrapper>
 

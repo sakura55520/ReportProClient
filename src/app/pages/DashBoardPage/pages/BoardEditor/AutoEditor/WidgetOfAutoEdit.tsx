@@ -40,13 +40,12 @@ import { WidgetInfoContext } from '../../../components/WidgetProvider/WidgetInfo
 import { ORIGINAL_TYPE_MAP } from '../../../constants';
 import { widgetMove, widgetMoveEnd } from '../slice/events';
 import { selectEditingWidgetIds, selectSelectedIds } from '../slice/selectors';
-import { Widget } from 'app/pages/DashBoardPage/types/widgetTypes';
 export enum DragTriggerTypes {
   MouseMove = 'mousemove',
   KeyDown = 'keydown',
 }
 
-export const WidgetOfAutoEdit: React.FC<{ groupWidget: Widget }> = (props) => {
+export const WidgetOfAutoEdit: React.FC<{ groupRect: any }> = (props) => {
   const selectedIds = useSelector(selectSelectedIds);
   const widget = useContext(WidgetContext);
   const { editing: widgetEditing } = useContext(WidgetInfoContext);
@@ -54,10 +53,9 @@ export const WidgetOfAutoEdit: React.FC<{ groupWidget: Widget }> = (props) => {
   const editingWidgetIds = useSelector(selectEditingWidgetIds);
   const scale = useContext(BoardScaleContext);
 
-  const { groupWidget } = props;
-  const totalWidth = groupWidget.config.rect.width;
-  const totalHeight = groupWidget.config.rect.height;
-  
+  const { groupRect } = props;
+  const totalWidth = groupRect.width;
+  const totalHeight = groupRect.height;
   const findNearestGridValue = (cur: number, total: number): number => {
     if (total <= 0) return cur; // 如果total为0或负数，直接返回当前值
     
@@ -162,6 +160,8 @@ export const WidgetOfAutoEdit: React.FC<{ groupWidget: Widget }> = (props) => {
   const resizeStop = useCallback(
     (e: React.SyntheticEvent, { size }: ResizeCallbackData) => {
       e.stopPropagation();
+      setCurW(c => findNearestGridValue(size.width, totalWidth));
+      setCurH(c => findNearestGridValue(size.height, totalHeight));
       const nextRect = {
         ...widget.config.rect,
         width: findNearestGridValue(size.width, totalWidth),
@@ -206,7 +206,7 @@ export const WidgetOfAutoEdit: React.FC<{ groupWidget: Widget }> = (props) => {
         onResize={resize}
         onResizeStop={resizeStop}
         draggableOpts={{ grid: [1, 1], scale: scale[0], disabled: lock }}
-        minConstraints={[50, 50]}
+        minConstraints={[1, 1]}
         handleSize={undefined}
         // handleSize={[20, 20]}
         resizeHandles={undefined}
@@ -225,6 +225,7 @@ export default WidgetOfAutoEdit;
 
 const ItemWrap = styled.div<{ hideHandle?: boolean }>`
   box-sizing: border-box;
+  padding: 3px;
 
   & > span:last-child {
     z-index: 999999;

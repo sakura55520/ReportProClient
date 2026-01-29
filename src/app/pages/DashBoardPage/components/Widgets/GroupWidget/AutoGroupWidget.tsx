@@ -18,7 +18,7 @@
 
 import { useCacheWidthHeight } from 'app/hooks/useCacheWidthHeight';
 import { WidgetContext } from 'app/pages/DashBoardPage/components/WidgetProvider/WidgetProvider';
-import { memo, useContext, useEffect } from 'react';
+import { memo, useContext, useEffect, useState } from 'react';
 import styled from 'styled-components/macro';
 import { LEVEL_10 } from 'styles/StyleConstants';
 import { WidgetActionContext } from '../../ActionProvider/WidgetActionProvider';
@@ -46,15 +46,29 @@ export const AutoGroupWidget: React.FC<{}> = memo(() => {
     }
   }, [cacheW, cacheH, wid, onChangeGroupRect, editing, boardType]);
 
+  const [adsorbLineList, setAdsorbLineList] = useState<any>({ x: [], y: [] });
+  useEffect(() => {
+    const widthSize = cacheW / 24;
+    const heightSize = cacheH / 24;
+    const currentAdsorbLineList: any = { x: [], y: [] };
+    for (let i = 1; i < 24; i++) {
+      currentAdsorbLineList.x.push(i * widthSize);
+      currentAdsorbLineList.y.push(i * heightSize);
+    }
+    setAdsorbLineList(currentAdsorbLineList);
+  }, [cacheW, cacheH])
+
   return (
     <StyleWrapper className="group-wrapper" ref={cacheWhRef}>
       <AbsoluteWrapper className="group-absolute" x={0} y={0}>
         <RelativeWrapper className="group-relative">
-          <GroupWidgetCore1 widgetIds={widget.config.children || []} />
+          <GroupWidgetCore1 widgetIds={widget.config.children || []} groupRect={{ width: cacheW, height: cacheH }} />
         </RelativeWrapper>
       </AbsoluteWrapper>
 
       {editing && <EditMask />}
+      {editing && adsorbLineList.x.map(item => <div style={{ position: 'absolute', left: item + 'px', width: 0, height: '100%', borderRight: '1px dashed #1B9AEE' }}></div>)}
+      {editing && adsorbLineList.y.map(item => <div style={{ position: 'absolute', top: item + 'px', width: '100%', height: 0, borderBottom: '1px dashed #1B9AEE' }}></div>)}
     </StyleWrapper>
   );
 });

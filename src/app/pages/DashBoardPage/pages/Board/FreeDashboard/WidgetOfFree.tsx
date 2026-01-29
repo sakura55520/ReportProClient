@@ -21,10 +21,12 @@ import { getFreeWidgetStyle } from 'app/pages/DashBoardPage/utils/widget';
 import React, { memo, useContext } from 'react';
 import styled from 'styled-components/macro';
 
-export const WidgetOfFree: React.FC<{}> = memo(() => {
+export const WidgetOfFree: React.FC<{ isAutoBoard: boolean }> = memo(({ isAutoBoard }) => {
   const widget = useContext(WidgetContext);
 
   const widgetStyle = getFreeWidgetStyle(widget);
+
+  if (isAutoBoard) widgetStyle.padding = '3px';
 
   return (
     <Wrapper style={widgetStyle}>
