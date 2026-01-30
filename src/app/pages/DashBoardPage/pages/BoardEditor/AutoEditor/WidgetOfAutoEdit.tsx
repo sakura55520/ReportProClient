@@ -104,6 +104,7 @@ export const WidgetOfAutoEdit: React.FC<{ groupRect: any }> = (props) => {
     if (!selectedIds.includes(widget.id)) {
       return;
     }
+    setCurXY(c => [findNearestGridValue(curXY[0], totalWidth), findNearestGridValue(curXY[1], totalHeight)]);
     const nextRect = {
       ...widget.config.rect,
       x: findNearestGridValue(curXY[0], totalWidth),
