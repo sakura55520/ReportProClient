@@ -141,6 +141,24 @@ const StyledTable = styled(Table)<{ tableStyleConfig?: TableStyleConfigProps }>`
   .tableHiddle {
     display: none !important;
   }
+
+  .ant-table-body::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .ant-table-body::-webkit-scrollbar-track {
+    border-radius: 5px;
+  }
+
+  .ant-table-body::-webkit-scrollbar-thumb {
+    background: #B2D8B2;
+    border-radius: 5px;
+    
+    &:hover {
+      background: #7FBF7F;
+    }
+  }
 `;
 
 export default AntdTableWrapper;
