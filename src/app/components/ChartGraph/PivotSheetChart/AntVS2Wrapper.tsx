@@ -63,7 +63,14 @@ const AntVS2Wrapper: FC<AndvS2Config> = memo(
         sheetType="pivot"
         dataCfg={dataCfg}
         options={options}
-        themeCfg={{ theme, palette }}
+        themeCfg={{ theme: {
+          ...theme,
+          scrollBar: {
+            thumbHoverColor: '#7FBF7F',
+            thumbColor: '#B2D8B2',
+            size: 10
+          }
+        }, palette }}
         onCollapseRowsAll={onCollapseRowsAll}
         onRowCellCollapseTreeRows={onRowCellCollapseTreeRows}
         onDataCellHover={onDataCellHover}
