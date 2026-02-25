@@ -234,7 +234,7 @@ export const getBoardDownloadParams =
   };
 
 export const widgetsQueryAction =
-  ({ boardId, renderMode, chartIds, callBack }) =>
+  ({ boardId, renderMode, chartIds, callBack }: any) =>
   (dispatch, getState) => {
     const pageInfo: Partial<PageInfo> = {
       pageNo: 1,
