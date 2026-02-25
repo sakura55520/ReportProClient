@@ -70,7 +70,7 @@ export const FreeBoardCore: React.FC<FreeBoardCoreProps> = memo(
             boardEditing={editing}
             boardId={boardId}
           >
-            <WidgetOfFree />
+            <WidgetOfFree isAutoBoard={false} />
           </WidgetWrapProvider>
         );
       });
