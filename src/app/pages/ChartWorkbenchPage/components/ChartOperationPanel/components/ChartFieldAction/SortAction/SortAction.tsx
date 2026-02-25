@@ -63,7 +63,7 @@ const SortAction: FC<{
     if (mode === 'menu') {
       return (
         <>
-          {[SortActionType.None, SortActionType.ASC, SortActionType.DESC].map(
+          {[SortActionType.None, SortActionType.ASC, SortActionType.DESC, SortActionType.TOTAL_ASC, SortActionType.TOTAL_DESC].map(
             sort => {
               return (
                 <Menu.Item

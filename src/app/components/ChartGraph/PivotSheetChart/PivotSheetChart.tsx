@@ -596,6 +596,13 @@ class PivotSheetChart extends ReactChart {
           sortFieldId: chartDataSet.getFieldKey(config),
           sortFunc: params => {
             const { data } = params;
+            if (config.sort?.type === SortActionType.TOTAL_DESC || config.sort?.type === SortActionType.TOTAL_ASC) {
+              return data?.sort((a, b) => {
+                const totalA = Number(chartDataSet.find(item => item[0] == a && item[1] == '总计')?.[2] || 0);
+                const totalB = Number(chartDataSet.find(item => item[0] == b && item[1] == '总计')?.[2] || 0);
+                return config.sort?.type === SortActionType.TOTAL_DESC ? totalB - totalA : totalA - totalB;
+              });
+            }
             return data?.sort((a, b) =>
               isASC ? a?.localeCompare(b) : b?.localeCompare(a),
             );

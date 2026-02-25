@@ -38,7 +38,11 @@ const appIndexes = ['js', 'tsx', 'ts', 'jsx'].map(ext =>
 
 module.exports = {
   babel: {
-    plugins: ['babel-plugin-styled-components'],
+    plugins: [
+      'babel-plugin-styled-components',
+      "@babel/plugin-proposal-optional-chaining",
+      "@babel/plugin-proposal-nullish-coalescing-operator"
+    ],
   },
   webpack: {
     alias: {},

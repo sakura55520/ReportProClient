@@ -97,6 +97,8 @@ export enum SortActionType {
   ASC = 'ASC',
   DESC = 'DESC',
   Customize = 'CUSTOMIZE',
+  TOTAL_DESC = 'TOTAL_DESC',
+  TOTAL_ASC = 'TOTAL_ASC',
 }
 
 export enum ChartActionType {

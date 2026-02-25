@@ -658,7 +658,9 @@
             "none": "默认排序",
             "asc": "升序排列",
             "desc": "降序排列",
-            "customize": "自定义"
+            "customize": "自定义",
+            "total_asc": "根据总计升序排列",
+            "total_desc": "根据总计降序排列"
           },
           "chartType": {
             "line": "折线",

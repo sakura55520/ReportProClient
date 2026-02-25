@@ -660,7 +660,9 @@
             "none": "Default",
             "asc": "Ascending",
             "desc": "Descending",
-            "customize": "Customized"
+            "customize": "Customized",
+            "total_asc": "Ascending By Total",
+            "total_desc": "Descending By Total"
           },
           "chartType": {
             "line": "Line",
